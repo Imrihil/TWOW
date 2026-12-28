@@ -45,7 +45,8 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
      z rezerwy i wtasowywana w pulę; pomyłkę cofa „Cofnij”).
      Gdy rezerwa jest pusta, „+” jest nieaktywny.
    - **„Zakończ walkę”** jest w nagłówku, obok „Cofnij”, i pyta o potwierdzenie —
-     chyba że pula życia potwora jest już pusta, wtedy kończy od razu.
+     chyba że pula życia potwora jest już pusta: wtedy kończy od razu, a ten sam
+     przycisk zajmuje też całą górną połowę pustej talii.
      Po zakończeniu na ekranie głównym jest przycisk **„Wznów walkę”**, który
      wraca do tej samej walki (z historią cofania), dopóki nie rozpoczniesz nowej.
 4. Karta specjalna odkryta przy ataku = atak specjalny o danym numerze
@@ -67,6 +68,12 @@ dobierany jest z języka przeglądarki). Nowy język dodaje się jako kolejny
 pakiet w obiekcie `I18N` w `index.html` (te same klucze) wraz
 z tłumaczeniami treści kart w liście `BASIC_CARDS` — przełącznik buduje
 się sam z pakietów.
+
+Przycisk pełnego ekranu w pasku na górze (obok „Cofnij” i wyboru języka)
+włącza pełny ekran: w walce zostaje tylko talia
+i odkryta karta, a na ekranie głównym tylko przycisk wznowienia walki
+i rzędy przycisków HP — rozciągnięte na całą wysokość ekranu (powrót
+przyciskiem ze strzałkami do środka w tym samym pasku).
 
 Dodatki: przycisk „Cofnij” na pomyłki, stan walki zapisywany w przeglądarce
 (odświeżenie strony nie kasuje walki), ekran nie gaśnie w trakcie walki

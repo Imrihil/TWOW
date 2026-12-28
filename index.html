@@ -74,18 +74,22 @@
           padding:12px 14px; font-size:clamp(15px,4vw,18px); line-height:1.4; margin-bottom:14px}
   .banner b{color:var(--accent)}
   .banner.warn{border-color:var(--accent2); background:#2b1713}
-  .cards{display:flex; justify-content:center; gap:clamp(10px,4vw,28px)}
-  .slot{width:var(--card-w)}
-  /* Na telefonie karta odkryta jest szersza od talii — to na niej są ikony
-     efektów, a grupy poziomów I/II/III nie mieszczą się w połowie wąskiej karty. */
+  /* talia i odkryta karta mają tę samą wysokość i są wyrównane;
+     talia jest węższa tylko na bardzo wąskich ekranach, gdzie ikony
+     efektów nie zmieściłyby się na odkrytej karcie przy równych szerokościach */
+  .cards{display:flex; justify-content:center; align-items:stretch; gap:clamp(10px,4vw,28px)}
+  .slot{width:var(--card-w); display:flex; flex-direction:column}
   @media (max-width:560px){
     .cards{gap:3vw}
-    .slot:first-child{width:40vw}
-    .slot:last-child{width:52vw}
+    .slot{flex:1; width:auto; min-width:0}
+  }
+  @media (max-width:380px){
+    .slot:first-child{flex:40}
+    .slot:last-child{flex:52}
   }
   .slot .cap{text-align:center; color:var(--muted); font-size:13px; text-transform:uppercase;
              letter-spacing:.08em; margin-bottom:8px}
-  .card{position:relative; width:100%; aspect-ratio:5/7; border-radius:14px; overflow:hidden;
+  .card{position:relative; width:100%; flex:1; aspect-ratio:5/7; border-radius:14px; overflow:hidden;
         border:2px solid var(--line); box-shadow:0 14px 30px rgba(0,0,0,.5); background:#201913}
   button.card{padding:0; text-align:center}
   .cardback{
@@ -129,15 +133,22 @@
         border:0; border-radius:0; padding:0; z-index:2}
   .zone.top{top:0} .zone.bottom{bottom:0}
   .zone:disabled{cursor:default}
+  /* dolna połowa talii = dodawanie karty; sam „+” jest duży i półprzezroczysty */
   .addzone{position:absolute; left:0; right:0; bottom:0; height:50%; width:100%;
            background:transparent; border:0; border-radius:0; padding:0; z-index:2;
-           display:flex; align-items:flex-end; justify-content:center}
-  .addzone .plus{margin-bottom:14px; width:54px; height:54px; border-radius:50%;
-                 background:rgba(23,19,16,.72); border:2px solid var(--accent);
-                 color:var(--accent); font-size:34px; font-weight:300; line-height:50px; text-align:center}
-  .addzone:active .plus{background:var(--accent); color:#241a0d}
+           display:flex; align-items:center; justify-content:center}
+  .addzone .plus{color:rgba(200,155,74,.45); font-size:clamp(72px,20vw,120px);
+                 font-weight:300; line-height:1; text-align:center; pointer-events:none}
+  .addzone:active .plus{color:rgba(200,155,74,.85)}
   .addzone:disabled{cursor:default}
-  .addzone:disabled .plus{opacity:.35; border-color:var(--line); color:var(--muted)}
+  .addzone:disabled .plus{color:rgba(184,168,143,.18)}
+  /* pusta pula: górna połowa talii = przycisk zakończenia walki */
+  .endzone{position:absolute; left:0; right:0; top:0; height:50%; width:100%;
+           background:rgba(140,47,38,.28); border:0; border-bottom:2px dashed var(--line);
+           border-radius:0; padding:10px; z-index:2;
+           display:flex; align-items:center; justify-content:center; text-align:center;
+           font-size:clamp(18px,5vw,26px); font-weight:800; color:#f3d9d2}
+  .endzone:active{background:rgba(140,47,38,.5)}
   .placeholder{height:100%; display:flex; flex-direction:column}
   .placeholder .half{position:relative; height:50%; color:var(--muted)}
   .special{background:linear-gradient(180deg,#3a1d16,#2b1713)}
@@ -146,6 +157,64 @@
   .hint{text-align:center; color:var(--muted); font-size:14px; margin:14px 4px 0; line-height:1.5}
   .log{margin-top:16px; color:var(--muted); font-size:13px; line-height:1.6}
   .log div{border-top:1px solid #33291d; padding:5px 2px}
+
+  /* --- tryb pełnoekranowy: tylko talia i odkryta karta --- */
+  .topactions{display:flex; align-items:center; gap:8px; flex:none}
+  #fsBtn{padding:7px 11px; line-height:0}
+  #fsBtn svg{width:17px; height:17px}
+  #undoBtn{padding:7px 12px; font-size:13px; font-weight:700}
+  html:has(body.focus){height:100%}
+  body.focus{padding:0; overflow:hidden; height:100%}
+  body.focus .wrap{max-width:none; height:100dvh; display:flex; flex-direction:column}
+  body.focus .topbar{margin:0}
+  body.focus .sub, body.focus .fighthead, body.focus .banner,
+  body.focus .hint, body.focus .log, body.focus .slot .cap,
+  body.focus .langswitch{display:none}
+  /* ekran główny na pełnym ekranie: tylko wznowienie walki i rzędy HP,
+     rozciągnięte na całą wysokość pod paskiem; reszta opcji ukryta */
+  body.focus #setup{flex:1 1 0; min-height:0; height:100%; display:flex;
+                    flex-direction:column; gap:10px;
+                    padding:10px; border:0; background:none; box-shadow:none}
+  body.focus #setup .lbl, body.focus #setup .toggle,
+  body.focus #setup .poolinfo{display:none}
+  body.focus #resumeBtn{flex:1 1 0; min-height:0; margin:0; font-size:clamp(22px,5vh,44px)}
+  body.focus #hpRows{flex:3 1 0; min-height:0; height:100%; display:flex; flex-direction:column; gap:10px}
+  body.focus .hprow{flex:1 1 0; min-height:0; margin:0; gap:10px;
+                    grid-template-columns:clamp(46px,12vw,90px) repeat(3,1fr)}
+  body.focus .hprow .roman{display:flex; align-items:center; justify-content:center;
+                           height:100%; padding:0; font-size:clamp(20px,5vh,44px)}
+  body.focus .hp-btn{height:100%; padding:0; font-size:clamp(28px,8vh,72px)}
+  body.focus #fight{flex:1; min-height:0; display:flex; flex-direction:column; padding:10px}
+  body.focus .cards{flex:1; min-height:0; align-items:stretch}
+  body.focus .slot{height:100%; display:flex; min-width:0}
+  body.focus .slot{flex:1}
+  @media (max-width:380px){
+    body.focus .slot:first-child{flex:40}
+    body.focus .slot:last-child{flex:52}
+  }
+  body.focus .card{height:100%; aspect-ratio:auto}
+  /* tekst i ikony rosną razem z wysokością karty */
+  body.focus .half{gap:1.2vh; padding:2vh 12px}
+  body.focus .half .kind{font-size:clamp(16px,3.2vh,32px)}
+  body.focus .half .kind svg{width:clamp(22px,4vh,40px); height:clamp(22px,4vh,40px)}
+  body.focus .half .txt{font-size:clamp(13px,2.4vh,24px)}
+  body.focus .ico{min-height:0}
+  body.focus .ico svg{width:clamp(44px,9vh,110px); height:clamp(44px,9vh,110px)}
+  body.focus .ico .eq{font-size:clamp(26px,4.5vh,52px)}
+  body.focus .ico .down{font-size:clamp(28px,5vh,56px)}
+  body.focus .ico .mult{font-size:clamp(22px,3.8vh,44px)}
+  body.focus .ico .lvl{font-size:clamp(16px,2.8vh,30px)}
+  body.focus .ico .lvl b{font-size:clamp(13px,2.2vh,24px)}
+  body.focus .slash{width:clamp(12px,2.4vh,28px); height:clamp(40px,8vh,96px)}
+  body.focus .slash.sm{width:clamp(6px,1.2vh,14px); height:clamp(20px,4vh,48px)}
+  body.focus .cardback .wolf{font-size:clamp(40px,10vh,110px)}
+  body.focus .cardback .count{font-size:clamp(56px,14vh,160px)}
+  body.focus .cardback .of{font-size:clamp(14px,2.6vh,26px)}
+  body.focus .cardback .reserve{font-size:clamp(12px,2.2vh,22px)}
+  body.focus .addzone .plus{font-size:clamp(90px,24vh,240px)}
+  body.focus .endzone{font-size:clamp(22px,5vh,48px)}
+  body.focus .special .claws{font-size:clamp(36px,9vh,100px)}
+  body.focus .special .big{font-size:clamp(22px,5vh,54px)}
 
   /* --- popup --- */
   .overlay{position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex;
@@ -163,7 +232,11 @@
 <div class="wrap">
   <header class="topbar">
     <h1 data-i18n="heading">Wiedźmin: Stary Świat</h1>
-    <div class="langswitch" id="langSwitch" role="group" aria-label="Language / Język"></div>
+    <div class="topactions">
+      <button type="button" id="undoBtn" data-i18n="undo" hidden>↩ Cofnij</button>
+      <div class="langswitch" id="langSwitch" role="group" aria-label="Language / Język"></div>
+      <button type="button" id="fsBtn" aria-label="Pełny ekran"></button>
+    </div>
   </header>
   <p class="sub" data-i18n="sub">Talia walki potwora — każdy walczy na własnym telefonie</p>
 
@@ -182,7 +255,7 @@
     <p class="poolinfo" id="poolInfo"></p>
 
     <label class="lbl" data-i18n="hpLabel">Punkty życia potwora — kliknij, aby rozpocząć walkę</label>
-    <div>
+    <div id="hpRows">
       <div class="hprow"><span class="roman" aria-hidden="true">I</span>
         <button type="button" class="hp-btn" data-hp="10" aria-label="Rozpocznij walkę: potwór poziomu I ma 10 punktów życia">10</button>
         <button type="button" class="hp-btn" data-hp="11" aria-label="Rozpocznij walkę: potwór poziomu I ma 11 punktów życia">11</button>
@@ -206,7 +279,6 @@
     <div class="fighthead">
       <div class="meta" id="fightMeta"></div>
       <div class="actions">
-        <button type="button" id="undoBtn" data-i18n="undo">↩ Cofnij</button>
         <button type="button" id="endBtn" data-i18n="end">🏁 Zakończ walkę</button>
       </div>
     </div>
@@ -391,6 +463,8 @@ const I18N = {
       "Kliknij <b>dolną połowę</b> = odrzuć kartę za obrażenia zadane potworowi.<br>" +
       "„+” w dolnej połowie talii = dodaj kartę do puli życia.",
     modalTitle: "Talia walki", yes: "Tak", back: "Wróć",
+    fullscreen: "Pełny ekran — tylko talia i karty",
+    exitFullscreen: "Wróć do normalnego widoku",
     charge: "Szarża", bite: "Ugryzienie",
     placeholderAttack: "Atak potwora", placeholderDamage: "Obrażenia",
     clickHere: "kliknij tutaj",
@@ -449,6 +523,8 @@ const I18N = {
       "Tap the <b>bottom half</b> = discard a card for damage dealt to the monster.<br>" +
       "“+” in the bottom half of the deck = add a card to the life pool.",
     modalTitle: "Fight deck", yes: "Yes", back: "Back",
+    fullscreen: "Full screen — deck and cards only",
+    exitFullscreen: "Back to normal view",
     charge: "Charge", bite: "Bite",
     placeholderAttack: "Monster attack", placeholderDamage: "Damage",
     clickHere: "tap here",
@@ -509,6 +585,8 @@ function renderLang() {
        aria-pressed="${code === settings.lang}">${pack.label}</button>`).join("");
   $("langSwitch").querySelectorAll("button").forEach(b =>
     b.onclick = () => setLang(b.dataset.lang));
+  $("fsBtn").setAttribute("aria-label",
+    t(document.body.classList.contains("focus") ? "exitFullscreen" : "fullscreen"));
 }
 function setLang(lang) {
   if (!I18N[lang]) return;
@@ -529,6 +607,7 @@ function renderSetup() {
   document.querySelectorAll(".hp-btn").forEach(b =>
     b.classList.toggle("last", Number(b.dataset.hp) === settings.hp));
   $("resumeBtn").hidden = !fight;
+  $("undoBtn").hidden = true; // na ekranie głównym nie ma czego cofać
   if (fight) $("resumeBtn").textContent = t("resumePool", { n: fight.lifePool.length });
 }
 $("trailSwitch").onclick  = () => { settings.trail = !settings.trail; renderSetup(); save(); };
@@ -656,6 +735,7 @@ function halfHTML(cls, icon, label, effect, level) {
 
 function renderFight() {
   $("fightMeta").textContent = fight.trail ? "Monster Trail" : "";
+  $("undoBtn").hidden = false;
   $("undoBtn").disabled = history.length === 0;
 
   const b = bannerFor();
@@ -669,6 +749,16 @@ function renderFight() {
     <div class="reserve">${t("deckReserve", { n: fight.reserve.length })}</div>`;
   $("deckCard").classList.toggle("empty", fight.lifePool.length === 0);
   $("deckCard").querySelector(".addzone")?.remove();
+  $("deckCard").querySelector(".endzone")?.remove();
+  if (fight.lifePool.length === 0) {
+    const endZone = document.createElement("button");
+    endZone.type = "button";
+    endZone.className = "endzone";
+    endZone.id = "endZone";
+    endZone.textContent = t("end");
+    endZone.onclick = endFight; // pusta pula: bez pytania o potwierdzenie
+    $("deckCard").appendChild(endZone);
+  }
   const addBtn = document.createElement("button");
   addBtn.type = "button";
   addBtn.className = "addzone";
@@ -755,6 +845,34 @@ $("endBtn").onclick = () => {
   if (!fight || fight.lifePool.length === 0) { endFight(); return; }
   openConfirm(t("endTitle"), t("endText"), t("endConfirm"), endFight);
 };
+
+/* tryb pełnoekranowy: maksymalizuje okno i zostawia tylko talię i karty
+   (plus pasek z tytułem i przyciskiem powrotu). Tam, gdzie przeglądarka
+   nie pozwala na fullscreen elementu (np. iPhone), działa sam widok skupienia. */
+const FS_ICON_EXPAND = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>`;
+const FS_ICON_COMPRESS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>`;
+function setFocus(on) {
+  document.body.classList.toggle("focus", on);
+  $("fsBtn").innerHTML = on ? FS_ICON_COMPRESS : FS_ICON_EXPAND;
+  $("fsBtn").setAttribute("aria-label", t(on ? "exitFullscreen" : "fullscreen"));
+  if (on) {
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  } else if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+$("fsBtn").innerHTML = FS_ICON_EXPAND;
+$("fsBtn").onclick = () => setFocus(!document.body.classList.contains("focus"));
+document.addEventListener("fullscreenchange", () => {
+  // wyjście z fullscreen poza przyciskiem (Esc, gest) kończy też widok skupienia
+  if (!document.fullscreenElement && document.body.classList.contains("focus"))
+    setFocus(false);
+});
 
 /* ekran nie gaśnie w trakcie walki (jeśli przeglądarka pozwala) */
 async function requestWakeLock() {

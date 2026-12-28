@@ -48,8 +48,9 @@ description is read from the large monster card.
      (drawn from the reserve and shuffled into the pool; "Undo" fixes
      mistakes). When the reserve is empty, "+" is inactive.
    - **"End fight"** sits in the header, next to "Undo", and asks for
-     confirmation — unless the monster's life pool is already empty, in
-     which case it ends immediately. After ending, the main screen has a
+     confirmation — unless the monster's life pool is already empty: then
+     it ends immediately, and the same button also occupies the whole top
+     half of the empty deck. After ending, the main screen has a
      **"Resume fight"** button that returns to the same fight (with its
      undo history) until you start a new one.
 4. A special card revealed during an attack = the special attack with that
@@ -71,6 +72,12 @@ first launch the language is taken from the browser language). A new
 language is added as another pack in the `I18N` object in `index.html`
 (the same keys) together with card text translations in the `BASIC_CARDS`
 list — the switcher builds itself from the packs.
+
+The full-screen button in the top bar (next to "Undo" and the language
+switcher) switches to full screen: during a fight only
+the deck and the revealed card remain, and on the main screen only the
+resume button and the HP button rows — stretched to the full height of
+the screen (the inward-arrows button in the same bar returns to the normal view).
 
 Extras: an "Undo" button for mistakes, fight state saved in the browser
 (refreshing the page does not erase the fight), and the screen stays awake

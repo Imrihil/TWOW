@@ -1,71 +1,77 @@
-# Wiedźmin: Stary Świat — talia walki potwora
+# The Witcher: Old World — monster fight deck
 
-Jednoplikowa apka (`index.html`, czysty HTML + CSS + JS, bez builda), która zastępuje
-fizyczną talię kart walki potwora. Każdy współgracz otwiera ją na własnym telefonie
-i ma własną, pełną, niezależną talię — dzięki temu walki mogą toczyć się równolegle,
-zamiast czekać na jedną talię przy stole. (Ta sama karta może więc wystąpić
-w równoległych walkach różnych graczy; to świadomy wybór, nie błąd.)
+[Wersja polska](README_PL.md)
 
-## Publikacja
+A single-file app (`index.html`, plain HTML + CSS + JS, no build step) that
+replaces the physical monster fight deck. Each player opens it on their own
+phone and gets their own full, independent deck — so fights can run in
+parallel instead of waiting for the one deck at the table. (The same card
+can therefore appear in different players' parallel fights; that is a
+deliberate choice, not a bug.)
 
-Wrzuć `index.html` do repozytorium i włącz GitHub Pages — tyle. Działa też lokalnie
-po otwarciu pliku w przeglądarce.
+## Publishing
 
-## Treść kart
+Drop `index.html` into a repository and enable GitHub Pages — that's it.
+It also works locally by opening the file in a browser.
 
-W `index.html`, na górze skryptu, jest lista `BASIC_CARDS` z efektami szarży
-i ugryzienia 20 kart podstawowych, przepisanymi z fizycznych kart.
-Karty specjalne z Monster Trail nie potrzebują treści — apka pokazuje numer
-ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
+## Card contents
 
-## Jak działa
+At the top of the script in `index.html` there is a `BASIC_CARDS` list with
+the charge and bite effects of the 20 basic cards, transcribed from the
+physical cards. The special cards from Monster Trail need no contents —
+the app shows the special attack number / passive attack, and the
+description is read from the large monster card.
 
-1. Na ekranie głównym ewentualnie włączasz Monster Trail — ustawienie
-   pamięta się w przeglądarce.
-   Walkę rozpoczynasz jednym kliknięciem przycisku z punktami życia
-   potwora, pogrupowanego wg poziomu potwora: I = 10–12, II = 13–15,
-   III = 17–19 (ostatnio użyta wartość jest podświetlona).
-   Nie ma wyboru, kto zaczyna:
-   pierwszą kartę odkrywasz tak, jak wynika z przebiegu walki.
-2. Z talii walki losowana jest pula życia potwora (tyle kart, ile ma HP),
-   pozostałe karty czekają w rezerwie.
-3. Panel walki:
-   - po lewej zakryta pula życia z licznikiem kart,
-   - po prawej ostatnia odkryta karta (szarża na górze, ugryzienie na dole).
-     Efekt pokazuje głównie ikona w stylu kart (kreski obrażeń, atrybuty,
-     płonąca karta), a pod nią mały opis tekstowy. Karty zależne od poziomu
-     potwora pokazują tylko wariant dla poziomu tego potwora, z plakietką
-     I/II/III.
-   - **Górna połowa** odkrytej karty = atak potwora: odkrywa kolejną kartę
-     i losuje rodzaj ataku (szarża / ugryzienie), podświetlając właściwy efekt.
-   - **Dolna połowa** = odrzucenie karty za obrażenia, bez losowania ataku.
-   - **„+” w dolnej połowie talii** = dodanie karty do puli (losowana
-     z rezerwy i wtasowywana w pulę; pomyłkę cofa „Cofnij”).
-     Gdy rezerwa jest pusta, „+” jest nieaktywny.
-   - **„Zakończ walkę”** jest w nagłówku, obok „Cofnij”, i pyta o potwierdzenie —
-     chyba że pula życia potwora jest już pusta, wtedy kończy od razu.
-     Po zakończeniu na ekranie głównym jest przycisk **„Wznów walkę”**, który
-     wraca do tej samej walki (z historią cofania), dopóki nie rozpoczniesz nowej.
-4. Karta specjalna odkryta przy ataku = atak specjalny o danym numerze
-   (niezależnie od szarży/ugryzienia); odrzucona za obrażenia = atak pasywny.
+## How it works
 
-Skład talii przy Monster Trail zależy tylko od puli życia: pula 10–15 kart
-losowana jest z talii 12 zwykłych + 4 specjalne = 16, a pula 17–19 kart
-z talii 16 zwykłych + 4 specjalne = 20 (jak po dołożeniu odłożonych kart
-przy potworze III poziomu). Talia jest składana od nowa przed każdą walką:
-karty wchodzące do talii losują się za każdym razem spośród wszystkich
-20 kart podstawowych, więc żadne ataki nie wypadają na całą rozgrywkę.
-Karty zwykłe spoza talii — także te, które w fizycznej grze odkłada się
-do pudełka — trafiają do rezerwy, więc przycisk „+” może dołożyć do puli
-każdą kartę.
+1. On the main screen you can enable Monster Trail — the setting is
+   remembered in the browser.
+   You start a fight with a single tap on a button with the monster's hit
+   points, grouped by monster level: I = 10–12, II = 13–15, III = 17–19
+   (the most recently used value is highlighted).
+   There is no choice of who starts: you reveal the first card however the
+   fight plays out.
+2. The monster's life pool is drawn from the fight deck (as many cards as
+   it has HP); the remaining cards wait in reserve.
+3. The fight panel:
+   - on the left, the face-down life pool with a card counter,
+   - on the right, the most recently revealed card (charge on top, bite at
+     the bottom). Each effect is shown mainly as an icon in the style of
+     the cards (damage slashes, attributes, a burning card) with a small
+     text description below it. Cards that depend on the monster's level
+     show only the variant for that monster's level, with an I/II/III badge.
+   - **Top half** of the revealed card = monster attack: reveals the next
+     card and draws the attack type (charge / bite), highlighting the
+     matching effect.
+   - **Bottom half** = discard a card for damage, without drawing an attack.
+   - **"+" in the bottom half of the deck** = add a card to the pool
+     (drawn from the reserve and shuffled into the pool; "Undo" fixes
+     mistakes). When the reserve is empty, "+" is inactive.
+   - **"End fight"** sits in the header, next to "Undo", and asks for
+     confirmation — unless the monster's life pool is already empty, in
+     which case it ends immediately. After ending, the main screen has a
+     **"Resume fight"** button that returns to the same fight (with its
+     undo history) until you start a new one.
+4. A special card revealed during an attack = the special attack with that
+   number (regardless of charge/bite); discarded for damage = passive attack.
 
-Język interfejsu i kart przełączasz przyciskami PL/ENG pod nagłówkiem
-(wybór pamięta się w przeglądarce; przy pierwszym uruchomieniu język
-dobierany jest z języka przeglądarki). Nowy język dodaje się jako kolejny
-pakiet w obiekcie `I18N` w `index.html` (te same klucze) wraz
-z tłumaczeniami treści kart w liście `BASIC_CARDS` — przełącznik buduje
-się sam z pakietów.
+With Monster Trail, the deck composition depends only on the life pool:
+a pool of 10–15 cards is drawn from a deck of 12 regular + 4 special = 16,
+and a pool of 17–19 cards from a deck of 16 regular + 4 special = 20 (as
+after adding the set-aside cards for a level III monster). The deck is
+assembled anew before every fight: the cards entering the deck are drawn
+each time from all 20 basic cards, so no attacks drop out for the whole
+game. Regular cards from outside the deck — including the ones set aside
+into the box in the physical game — go to the reserve, so the "+" button
+can add any card to the pool.
 
-Dodatki: przycisk „Cofnij” na pomyłki, stan walki zapisywany w przeglądarce
-(odświeżenie strony nie kasuje walki), ekran nie gaśnie w trakcie walki
-(jeśli przeglądarka na to pozwala).
+The interface and card language is switched with the PL/ENG buttons in the
+bar at the top of the page (the choice is remembered in the browser; on
+first launch the language is taken from the browser language). A new
+language is added as another pack in the `I18N` object in `index.html`
+(the same keys) together with card text translations in the `BASIC_CARDS`
+list — the switcher builds itself from the packs.
+
+Extras: an "Undo" button for mistakes, fight state saved in the browser
+(refreshing the page does not erase the fight), and the screen stays awake
+during a fight (if the browser allows it).

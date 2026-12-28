@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%0A%3Cpath%20d%3D%27M32%203%2055%209v21c0%2015-9.5%2025.5-23%2031C18.5%2055.5%209%2045%209%2030V9Z%27%20fill%3D%27%23201913%27%20stroke%3D%27%23c89b4a%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%2F%3E%0A%3Cg%20fill%3D%27%23f0d9a8%27%3E%0A%3Cpath%20d%3D%27M25.5%2014c3.5%208%203.5%2018-1.5%2030-2.5-11-1.5-22%201.5-30z%27%20transform%3D%27rotate%2816%2025.5%2029%29%27%2F%3E%0A%3Cpath%20d%3D%27M38.5%2014c3.5%208%203.5%2018-1.5%2030-2.5-11-1.5-22%201.5-30z%27%20transform%3D%27rotate%2816%2038.5%2029%29%27%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E">
+<title>Wiedźmin: Stary Świat — talia walki potwora</title>
+<style>
+  :root{
+    --bg:#171310; --panel:#241d17; --panel2:#2e251c; --ink:#f0e6d6; --muted:#b8a88f;
+    --accent:#c89b4a; --accent2:#8c2f26; --good:#7da05c; --line:#4a3b2a;
+    --card-w:min(44vw,300px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:radial-gradient(1200px 700px at 50% -10%, #332619 0%, var(--bg) 60%);
+    color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100dvh; padding:16px 12px calc(20px + env(safe-area-inset-bottom));
+  }
+  /* pasek z tytułem i wyborem języka: przyklejony do góry, zostaje przy scrollu */
+  .topbar{position:sticky; top:0; z-index:20; display:flex; align-items:center;
+          justify-content:space-between; gap:12px;
+          margin:-16px -12px 12px; padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+          background:rgba(23,19,16,.94); backdrop-filter:blur(6px);
+          border-bottom:1px solid var(--line)}
+  h1{font-family:Georgia,"Times New Roman",serif; font-weight:600; letter-spacing:.02em;
+     font-size:clamp(17px,4.6vw,26px); margin:0; text-align:left; min-width:0}
+  .sub{color:var(--muted); text-align:center; margin:0 0 14px; font-size:14px}
+  .langswitch{display:flex; flex:none; margin:0}
+  .langswitch button{padding:7px 16px; font-size:13px; font-weight:700; letter-spacing:.06em;
+                     border-radius:0}
+  .langswitch button:first-child{border-radius:9px 0 0 9px}
+  .langswitch button:last-child{border-radius:0 9px 9px 0; border-left:0}
+  .langswitch button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
+  .wrap{max-width:760px; margin:0 auto}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+         border-radius:16px; padding:18px; box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  label.lbl{display:block; font-size:13px; text-transform:uppercase; letter-spacing:.08em;
+            color:var(--muted); margin:16px 0 8px}
+  label.lbl:first-child{margin-top:0}
+  .hprow{display:grid; grid-template-columns:46px repeat(3,1fr); gap:8px;
+         align-items:center; margin-bottom:8px}
+  .hprow:last-child{margin-bottom:0}
+  .hprow .roman{font-family:Georgia,serif; font-weight:700; font-size:17px;
+                text-align:center; color:var(--accent);
+                border:2px solid var(--line); border-radius:8px; padding:13px 0}
+  .hp-btn{padding:16px 0; font-size:19px; font-weight:700}
+  .hp-btn.last{border-color:var(--accent); color:var(--accent)}
+  button{font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--line);
+         background:#3a2e20; color:var(--ink); padding:12px 14px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45; cursor:default}
+  .toggle{display:flex; align-items:center; justify-content:space-between; gap:14px;
+          background:#1d1712; border:1px solid var(--line); border-radius:12px; padding:14px}
+  .toggle .t{font-weight:600} .toggle .d{color:var(--muted); font-size:13px; margin-top:2px}
+  .switch{position:relative; width:58px; height:32px; flex:0 0 auto; border-radius:999px;
+          background:#4a3b2a; border:1px solid var(--line); padding:0}
+  .switch::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px;
+                 border-radius:50%; background:#d8c9a8; transition:left .15s}
+  .switch[aria-checked="true"]{background:var(--accent)}
+  .switch[aria-checked="true"]::after{left:29px; background:#241a0d}
+  .poolinfo{color:var(--muted); font-size:14px; margin-top:12px; line-height:1.45}
+  .start{width:100%; margin-top:14px; padding:16px; font-size:19px; font-weight:700;
+         background:linear-gradient(180deg,#d9ae5f,var(--accent)); color:#241a0d; border-color:#d9ae5f}
+
+  /* --- walka --- */
+  .fighthead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .fighthead .meta{color:var(--muted); font-size:14px}
+  .fighthead .actions{display:flex; gap:8px}
+  #endBtn{border-color:var(--accent2); color:#e8a49a}
+  .banner{border:1px solid var(--line); background:#1d1712; border-radius:12px;
+          padding:12px 14px; font-size:clamp(15px,4vw,18px); line-height:1.4; margin-bottom:14px}
+  .banner b{color:var(--accent)}
+  .banner.warn{border-color:var(--accent2); background:#2b1713}
+  .cards{display:flex; justify-content:center; gap:clamp(10px,4vw,28px)}
+  .slot{width:var(--card-w)}
+  /* Na telefonie karta odkryta jest szersza od talii — to na niej są ikony
+     efektów, a grupy poziomów I/II/III nie mieszczą się w połowie wąskiej karty. */
+  @media (max-width:560px){
+    .cards{gap:3vw}
+    .slot:first-child{width:40vw}
+    .slot:last-child{width:52vw}
+  }
+  .slot .cap{text-align:center; color:var(--muted); font-size:13px; text-transform:uppercase;
+             letter-spacing:.08em; margin-bottom:8px}
+  .card{position:relative; width:100%; aspect-ratio:5/7; border-radius:14px; overflow:hidden;
+        border:2px solid var(--line); box-shadow:0 14px 30px rgba(0,0,0,.5); background:#201913}
+  button.card{padding:0; text-align:center}
+  .cardback{
+    background:
+      radial-gradient(circle at 50% 42%, rgba(200,155,74,.28) 0 18%, transparent 19%),
+      repeating-linear-gradient(45deg,#2b2118 0 10px,#251c14 10px 20px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; height:100%; padding-bottom:58px}
+  .cardback .wolf{font-size:clamp(34px,10vw,54px); line-height:1}
+  .cardback .count{font-size:clamp(44px,13vw,72px); font-weight:800; line-height:1; color:var(--ink)}
+  .cardback .of{color:var(--muted); font-size:14px}
+  .cardback .reserve{color:var(--muted); font-size:12px; margin-top:8px}
+  .card.empty .cardback{opacity:.55}
+  .half{position:absolute; left:0; right:0; height:50%; padding:8px 10px; overflow:auto;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+        text-align:center; transition:opacity .15s, background .15s}
+  .half.top{top:0; border-bottom:2px dashed var(--line)}
+  .half.bottom{bottom:0}
+  .half .kind{display:flex; align-items:center; gap:8px; font-weight:800; letter-spacing:.06em;
+              text-transform:uppercase; font-size:clamp(14px,4vw,18px)}
+  .half .kind svg{width:26px; height:26px; flex:0 0 auto}
+  .half .txt{font-size:clamp(10px,2.9vw,12px); line-height:1.3; color:var(--muted)}
+  .half .kind{font-size:clamp(12px,3.4vw,15px)}
+  .half .kind svg{width:20px; height:20px}
+  .ico{display:flex; align-items:center; justify-content:center; gap:4px 5px;
+       color:var(--ink); min-height:38px; flex-wrap:wrap}
+  .half.active .ico{color:#f0d9a8}
+  .ico svg{width:38px; height:38px; flex:0 0 auto}
+  .ico .eq{font-size:24px; font-weight:700}
+  .ico .down{font-size:26px; font-weight:800; color:var(--accent2); margin-left:-4px}
+  .ico .lvl{display:flex; align-items:center; gap:2px; font-weight:800; font-size:14px}
+  .ico .lvl b{border:2px solid currentColor; border-radius:4px; padding:0 2px;
+              font-family:Georgia,"Times New Roman",serif;
+              font-size:11px; margin-right:1px}
+  .ico .mult{font-size:20px; font-weight:800}
+  .slash{display:inline-block; width:10px; height:34px; background:currentColor; margin:0 2px;
+         clip-path:polygon(50% 0,100% 32%,50% 100%,0 68%); transform:rotate(38deg)}
+  .slash.sm{width:5px; height:18px; margin:0 1px}
+  .half.dim{opacity:.38}
+  .half.active{background:rgba(200,155,74,.16); box-shadow:inset 0 0 0 2px var(--accent)}
+  .zone{position:absolute; left:0; right:0; height:50%; width:100%; background:transparent;
+        border:0; border-radius:0; padding:0; z-index:2}
+  .zone.top{top:0} .zone.bottom{bottom:0}
+  .zone:disabled{cursor:default}
+  .addzone{position:absolute; left:0; right:0; bottom:0; height:50%; width:100%;
+           background:transparent; border:0; border-radius:0; padding:0; z-index:2;
+           display:flex; align-items:flex-end; justify-content:center}
+  .addzone .plus{margin-bottom:14px; width:54px; height:54px; border-radius:50%;
+                 background:rgba(23,19,16,.72); border:2px solid var(--accent);
+                 color:var(--accent); font-size:34px; font-weight:300; line-height:50px; text-align:center}
+  .addzone:active .plus{background:var(--accent); color:#241a0d}
+  .addzone:disabled{cursor:default}
+  .addzone:disabled .plus{opacity:.35; border-color:var(--line); color:var(--muted)}
+  .placeholder{height:100%; display:flex; flex-direction:column}
+  .placeholder .half{position:relative; height:50%; color:var(--muted)}
+  .special{background:linear-gradient(180deg,#3a1d16,#2b1713)}
+  .special .claws{font-size:clamp(30px,9vw,46px); letter-spacing:.1em; color:#e0a458; line-height:1}
+  .special .big{font-family:Georgia,serif; font-size:clamp(19px,5.5vw,26px); font-weight:700}
+  .hint{text-align:center; color:var(--muted); font-size:14px; margin:14px 4px 0; line-height:1.5}
+  .log{margin-top:16px; color:var(--muted); font-size:13px; line-height:1.6}
+  .log div{border-top:1px solid #33291d; padding:5px 2px}
+
+  /* --- popup --- */
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex;
+           align-items:center; justify-content:center; padding:18px; z-index:10}
+  .modal{background:var(--panel2); border:1px solid var(--line); border-radius:16px;
+         padding:20px; width:min(420px,100%); box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .modal h2{margin:0 0 6px; font-family:Georgia,serif; font-size:21px}
+  .modal p{color:var(--muted); margin:0 0 14px; line-height:1.45; font-size:14px}
+  .modal button{display:block; width:100%; margin-top:10px; padding:15px; font-size:17px; font-weight:600}
+  .modal .danger{background:var(--accent2); border-color:var(--accent2); color:#fff}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1 data-i18n="heading">Wiedźmin: Stary Świat</h1>
+    <div class="langswitch" id="langSwitch" role="group" aria-label="Language / Język"></div>
+  </header>
+  <p class="sub" data-i18n="sub">Talia walki potwora — każdy walczy na własnym telefonie</p>
+
+  <!-- ============ USTAWIENIA WALKI ============ -->
+  <section id="setup" class="panel">
+    <button type="button" class="start" id="resumeBtn" style="margin-top:0" hidden>▶ Wznów walkę</button>
+    <label class="lbl" data-i18n="expansion">Dodatek</label>
+    <div class="toggle">
+      <div>
+        <div class="t">Monster Trail</div>
+        <div class="d" data-i18n="trailDesc">4 karty ataków specjalnych w talii walki</div>
+      </div>
+      <button type="button" class="switch" id="trailSwitch" role="switch" aria-checked="false" aria-label="Monster Trail"></button>
+    </div>
+
+    <p class="poolinfo" id="poolInfo"></p>
+
+    <label class="lbl" data-i18n="hpLabel">Punkty życia potwora — kliknij, aby rozpocząć walkę</label>
+    <div>
+      <div class="hprow"><span class="roman" aria-hidden="true">I</span>
+        <button type="button" class="hp-btn" data-hp="10" aria-label="Rozpocznij walkę: potwór poziomu I ma 10 punktów życia">10</button>
+        <button type="button" class="hp-btn" data-hp="11" aria-label="Rozpocznij walkę: potwór poziomu I ma 11 punktów życia">11</button>
+        <button type="button" class="hp-btn" data-hp="12" aria-label="Rozpocznij walkę: potwór poziomu I ma 12 punktów życia">12</button>
+      </div>
+      <div class="hprow"><span class="roman" aria-hidden="true">II</span>
+        <button type="button" class="hp-btn" data-hp="13" aria-label="Rozpocznij walkę: potwór poziomu II ma 13 punktów życia">13</button>
+        <button type="button" class="hp-btn" data-hp="14" aria-label="Rozpocznij walkę: potwór poziomu II ma 14 punktów życia">14</button>
+        <button type="button" class="hp-btn" data-hp="15" aria-label="Rozpocznij walkę: potwór poziomu II ma 15 punktów życia">15</button>
+      </div>
+      <div class="hprow"><span class="roman" aria-hidden="true">III</span>
+        <button type="button" class="hp-btn" data-hp="17" aria-label="Rozpocznij walkę: potwór poziomu III ma 17 punktów życia">17</button>
+        <button type="button" class="hp-btn" data-hp="18" aria-label="Rozpocznij walkę: potwór poziomu III ma 18 punktów życia">18</button>
+        <button type="button" class="hp-btn" data-hp="19" aria-label="Rozpocznij walkę: potwór poziomu III ma 19 punktów życia">19</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL WALKI ============ -->
+  <section id="fight" hidden>
+    <div class="fighthead">
+      <div class="meta" id="fightMeta"></div>
+      <div class="actions">
+        <button type="button" id="undoBtn" data-i18n="undo">↩ Cofnij</button>
+        <button type="button" id="endBtn" data-i18n="end">🏁 Zakończ walkę</button>
+      </div>
+    </div>
+    <div class="banner" id="banner"></div>
+
+    <div class="cards">
+      <div class="slot">
+        <div class="cap" data-i18n="poolCap">Pula życia potwora</div>
+        <div class="card" id="deckCard">
+          <div class="cardback" id="deckBack"></div>
+        </div>
+      </div>
+      <div class="slot">
+        <div class="cap" data-i18n="revealedCap">Odkryta karta</div>
+        <div class="card" id="revealedCard"></div>
+      </div>
+    </div>
+
+    <p class="hint" data-i18n-html="hint">Kliknij <b>górną połowę</b> odkrytej karty = atak potwora (losuje szarżę / ugryzienie).<br>
+       Kliknij <b>dolną połowę</b> = odrzuć kartę za obrażenia zadane potworowi.<br>
+       „+” w dolnej połowie talii = dodaj kartę do puli życia.</p>
+    <div class="log" id="log"></div>
+  </section>
+</div>
+
+<!-- ============ POPUP POTWIERDZENIA ============ -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle" data-i18n="modalTitle">Talia walki</h2>
+    <p id="modalText"></p>
+    <div id="modalConfirm">
+      <button type="button" id="confirmBtn" class="danger" data-i18n="yes">Tak</button>
+      <button type="button" id="backBtn" data-i18n="back">Wróć</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   TREŚĆ KART PODSTAWOWYCH (przepisana z fizycznych kart)
+   Każda z 20 kart występuje raz (dwie pary kart mają identyczną treść:
+   szarża 3 / ugryzienie 5 oraz odrzucanie kart / ugryzienie 4).
+   Kolejność na liście jest dowolna, talia i tak jest tasowana.
+   Karty specjalne (Monster Trail) nie potrzebują treści — ich efekt
+   czyta się z dużej karty potwora, apka pokazuje tylko numer ataku.
+   Treść każdej karty jest w językach z pakietów I18N poniżej; nowy język
+   to nowy pakiet I18N + tłumaczenia w tej liście.
+   ===================================================================== */
+const BASIC_CARDS = [
+  { charge: { pl: "Gracz odrzuca tyle losowych kart ze swojej ręki, ile wynosi poziom potwora (jeśli nie ma kart na ręce, odrzuca wierzchnie karty ze swojej talii wytrzymałości).", en: "The player discards as many random cards from their hand as the monster's level (if they have no cards in hand, they discard the top cards of their endurance deck)." }, bite: { pl: "Gracz otrzymuje 3, 4 albo 5 obrażeń w zależności od poziomu potwora.", en: "The player takes 3, 4 or 5 damage depending on the monster's level." } },
+  { charge: { pl: "Gracz odrzuca tyle losowych kart ze swojej ręki, ile wynosi poziom potwora (jeśli nie ma kart na ręce, odrzuca wierzchnie karty ze swojej talii wytrzymałości).", en: "The player discards as many random cards from their hand as the monster's level (if they have no cards in hand, they discard the top cards of their endurance deck)." }, bite: { pl: "Gracz otrzymuje 3 obrażenia.", en: "The player takes 3 damage." } },
+  { charge: { pl: "Gracz otrzymuje 3 obrażenia.", en: "The player takes 3 damage." }, bite: { pl: "Gracz otrzymuje tyle obrażeń, ile wynosi jego poziom obrony.", en: "The player takes damage equal to their defense level." } },
+  { charge: { pl: "Gracz otrzymuje 2 obrażenia.", en: "The player takes 2 damage." }, bite: { pl: "Gracz otrzymuje 3 obrażenia.", en: "The player takes 3 damage." } },
+  { charge: { pl: "Gracz otrzymuje 5 obrażeń.", en: "The player takes 5 damage." }, bite: { pl: "Gracz otrzymuje 2 obrażenia.", en: "The player takes 2 damage." } },
+  { charge: { pl: "Gracz otrzymuje 3 obrażenia.", en: "The player takes 3 damage." }, bite: { pl: "Gracz otrzymuje 5 obrażeń.", en: "The player takes 5 damage." } },
+  { charge: { pl: "Gracz usuwa 1 kartę ze swojej ręki (jeśli nie ma kart na ręce, usuwa wierzchnią kartę ze swojej talii wytrzymałości).", en: "The player removes 1 card from their hand (if they have no cards in hand, they remove the top card of their endurance deck)." }, bite: { pl: "Gracz otrzymuje 2 obrażenia.", en: "The player takes 2 damage." } },
+  { charge: { pl: "Gracz usuwa 1 kartę ze swojej ręki (jeśli nie ma kart na ręce, usuwa wierzchnią kartę ze swojej talii wytrzymałości).", en: "The player removes 1 card from their hand (if they have no cards in hand, they remove the top card of their endurance deck)." }, bite: { pl: "Gracz otrzymuje 3 obrażenia.", en: "The player takes 3 damage." } },
+  { charge: { pl: "Gracz otrzymuje 4 obrażenia.", en: "The player takes 4 damage." }, bite: { pl: "Gracz otrzymuje tyle obrażeń, ile wynosi jego poziom zdolności specjalnej.", en: "The player takes damage equal to their special ability level." } },
+  { charge: { pl: "Gracz otrzymuje 2 obrażenia.", en: "The player takes 2 damage." }, bite: { pl: "Gracz otrzymuje 4 obrażenia.", en: "The player takes 4 damage." } },
+  { charge: { pl: "Gracz otrzymuje 3 obrażenia.", en: "The player takes 3 damage." }, bite: { pl: "Gracz otrzymuje 5 obrażeń.", en: "The player takes 5 damage." } },
+  { charge: { pl: "Gracz otrzymuje 3, 4 albo 5 obrażeń w zależności od poziomu potwora.", en: "The player takes 3, 4 or 5 damage depending on the monster's level." }, bite: { pl: "Gracz obniża swój poziom obrony o 1 oraz otrzymuje 0, 1 albo 2 obrażenia w zależności od poziomu potwora.", en: "The player lowers their defense level by 1 and takes 0, 1 or 2 damage depending on the monster's level." } },
+  { charge: { pl: "Gracz otrzymuje 5 obrażeń.", en: "The player takes 5 damage." }, bite: { pl: "Gracz otrzymuje tyle obrażeń, ile wynosi jego poziom alchemii.", en: "The player takes damage equal to their alchemy level." } },
+  { charge: { pl: "Gracz odrzuca tyle losowych kart ze swojej ręki, ile wynosi poziom potwora (jeśli nie ma kart na ręce, odrzuca wierzchnie karty ze swojej talii wytrzymałości).", en: "The player discards as many random cards from their hand as the monster's level (if they have no cards in hand, they discard the top cards of their endurance deck)." }, bite: { pl: "Gracz otrzymuje 4 obrażenia.", en: "The player takes 4 damage." } },
+  { charge: { pl: "Gracz odrzuca tyle losowych kart ze swojej ręki, ile wynosi poziom potwora (jeśli nie ma kart na ręce, odrzuca wierzchnie karty ze swojej talii wytrzymałości).", en: "The player discards as many random cards from their hand as the monster's level (if they have no cards in hand, they discard the top cards of their endurance deck)." }, bite: { pl: "Gracz otrzymuje 4 obrażenia.", en: "The player takes 4 damage." } },
+  { charge: { pl: "Gracz otrzymuje 4 obrażenia.", en: "The player takes 4 damage." }, bite: { pl: "Gracz obniża swój poziom ataku o 1 oraz otrzymuje 0, 1 albo 2 obrażenia w zależności od poziomu potwora.", en: "The player lowers their attack level by 1 and takes 0, 1 or 2 damage depending on the monster's level." } },
+  { charge: { pl: "Gracz otrzymuje 2 obrażenia.", en: "The player takes 2 damage." }, bite: { pl: "Gracz obniża swój poziom alchemii o 1 oraz otrzymuje 0, 1 albo 2 obrażenia w zależności od poziomu potwora.", en: "The player lowers their alchemy level by 1 and takes 0, 1 or 2 damage depending on the monster's level." } },
+  { charge: { pl: "Gracz otrzymuje 4 obrażenia.", en: "The player takes 4 damage." }, bite: { pl: "Gracz otrzymuje 2 obrażenia.", en: "The player takes 2 damage." } },
+  { charge: { pl: "Gracz usuwa 1 kartę ze swojej ręki (jeśli nie ma kart na ręce, usuwa wierzchnią kartę ze swojej talii wytrzymałości).", en: "The player removes 1 card from their hand (if they have no cards in hand, they remove the top card of their endurance deck)." }, bite: { pl: "Gracz otrzymuje tyle obrażeń, ile wynosi jego poziom ataku.", en: "The player takes damage equal to their attack level." } },
+  { charge: { pl: "Gracz otrzymuje 3 obrażenia.", en: "The player takes 3 damage." }, bite: { pl: "Gracz otrzymuje 4 obrażenia.", en: "The player takes 4 damage." } },
+];
+
+/* Skład talii walki, z której losowana jest pula życia potwora.
+   Podstawowa: 20 zwykłych.
+   Monster Trail: pula 10–15 kart losowana jest z talii 12 zwykłych
+   + 4 specjalne = 16, a pula 17–19 z talii 16 zwykłych + 4 specjalne = 20
+   (jak po dołożeniu odłożonych kart przy potworze III poziomu).
+   Karty zwykłe, które nie weszły do talii, nie znikają: trafiają do
+   rezerwy, z której przycisk „+” dokłada karty do puli życia. */
+function deckComposition(trail, hp) {
+  if (!trail) return { basic: 20, special: 0 };
+  return hp > 16 ? { basic: 16, special: 4 } : { basic: 12, special: 4 };
+}
+
+/* ---------------- ikony (rysowane, w duchu żetonu szarża/ugryzienie) ---------------- */
+const ICON_CHARGE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+  <path d="M5 3c3 5 3 11 0 18"/><path d="M12 3c3 5 3 11 0 18"/><path d="M19 3c3 5 3 11 0 18"/></svg>`;
+const ICON_BITE = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M3 4h18l-2.2 7L15 6.5 12 12 9 6.5 5.2 11z"/><path d="M5 20h14l-1.8-5L14 18.5 12 15l-2 3.5L6.8 15z" opacity=".65"/></svg>`;
+
+/* ---------------- stan ---------------- */
+const $ = id => document.getElementById(id);
+const settings = { hp: 10, trail: false, lang: "pl" };
+/* Poziom potwora wynika z puli życia: I = 10–12, II = 13–15, III = 17–19. */
+function levelForHp(hp) { return hp <= 12 ? 1 : hp <= 15 ? 2 : 3; }
+const HP_VALUES = [10, 11, 12, 13, 14, 15, 17, 18, 19];
+const ROMAN = ["I", "II", "III"];
+let fight = null;      // { lifePool:[], reserve:[], revealed:null|{card,kind,attack}, log:[], trail }
+let history = [];      // migawki do cofania
+let paused = false;    // walka zakończona przyciskiem, ale możliwa do wznowienia z ekranu głównego
+let confirmAction = null;
+let wakeLock = null;
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function buildDeck(hp) {
+  const { basic, special } = deckComposition(settings.trail, hp);
+  /* Talia składana od nowa przed każdą walką, zgodnie z przygotowaniem
+     z instrukcji: z 20 kart podstawowych losowo wybieramy te, które wchodzą
+     do talii (przy puli 10–15: 12, przy puli 17–19: 16). Pozostałe karty
+     podstawowe — także te „odłożone do pudełka” — trafiają do rezerwy,
+     więc przycisk „+” może dołożyć do puli każdą kartę. W kolejnej walce
+     losowanie zaczyna się od pełnych 20 kart, więc żadne ataki nie
+     wypadają na całą rozgrywkę.
+     Zwraca tablicę: najpierw potasowana talia walki, potem rezerwa
+     z kart spoza talii. */
+  const allBasic = shuffle(BASIC_CARDS.map((c, i) => ({ id: "B" + (i + 1), special: 0, ...c })));
+  const deck = allBasic.slice(0, basic);
+  for (let n = 1; n <= special; n++) deck.push({ id: "S" + n, special: n, charge: { pl: "", en: "" }, bite: { pl: "", en: "" } });
+  return shuffle(deck).concat(allBasic.slice(basic));
+}
+function snapshot() { history.push(JSON.stringify(fight)); if (history.length > 60) history.shift(); }
+function save() {
+  try {
+    localStorage.setItem("witcher-fight", JSON.stringify({ settings, fight, history, paused }));
+  } catch (e) { /* tryb prywatny itp. — gra działa dalej bez zapisu */ }
+}
+function restore() {
+  try {
+    const raw = localStorage.getItem("witcher-fight");
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    Object.assign(settings, data.settings || {});
+    delete settings.starter; // starsze zapisy
+    delete settings.level3;  // usunięta opcja potwora III poziomu
+    if (!I18N[settings.lang])
+      settings.lang = (navigator.language || "pl").startsWith("pl") ? "pl" : "en";
+    fight = data.fight || null;
+    if (fight) { // starsze zapisy: treść kart jako sam polski tekst
+      const byPl = new Map(BASIC_CARDS.flatMap(c => [[c.charge.pl, c.charge], [c.bite.pl, c.bite]]));
+      const fix = card => { for (const side of ["charge", "bite"])
+        if (typeof card[side] === "string") card[side] = byPl.get(card[side]) || { pl: card[side] }; };
+      [...fight.lifePool, ...fight.reserve].forEach(fix);
+      if (fight.revealed) fix(fight.revealed.card);
+    }
+    history = data.history || [];
+    paused = !!data.paused;
+  } catch (e) { fight = null; }
+}
+
+
+/* =====================================================================
+   JĘZYKI — pakiety tłumaczeń. Nowy język: dopisz pakiet tutaj (te same
+   klucze), tłumaczenia kart w BASIC_CARDS i gotowe; przełącznik PL/ENG
+   buduje się sam z kluczy tego obiektu. Napisy z {nazwa} podstawia t(),
+   a krótkie opisy efektów to funkcje (odmiana zależy od języka).
+   ===================================================================== */
+const I18N = {
+  pl: {
+    label: "PL", htmlLang: "pl",
+    title: "Wiedźmin: Stary Świat — talia walki potwora",
+    heading: "Wiedźmin: Stary Świat",
+    sub: "Talia walki potwora — każdy walczy na własnym telefonie",
+    expansion: "Dodatek",
+    trailDesc: "4 karty ataków specjalnych w talii walki",
+    hpLabel: "Punkty życia potwora — kliknij, aby rozpocząć walkę",
+    hpAria: "Rozpocznij walkę: potwór poziomu {level} ma {hp} punktów życia",
+    resume: "▶ Wznów walkę",
+    resumePool: "▶ Wznów walkę (w puli: {n} kart)",
+    poolInfoBase: "Talia walki: 20 kart zwykłych. Z niej losowana jest pula życia potwora, reszta czeka w rezerwie.",
+    poolInfoTrail: "Talia walki: przy puli 10–15 kart 12 zwykłych + 4 specjalne = 16, " +
+      "przy puli 17–19 kart 16 zwykłych + 4 specjalne = 20. " +
+      "W rezerwie do dokładania kart są też karty spoza talii.",
+    undo: "↩ Cofnij", end: "🏁 Zakończ walkę",
+    poolCap: "Pula życia potwora", revealedCap: "Odkryta karta",
+    hint: "Kliknij <b>górną połowę</b> odkrytej karty = atak potwora (losuje szarżę / ugryzienie).<br>" +
+      "Kliknij <b>dolną połowę</b> = odrzuć kartę za obrażenia zadane potworowi.<br>" +
+      "„+” w dolnej połowie talii = dodaj kartę do puli życia.",
+    modalTitle: "Talia walki", yes: "Tak", back: "Wróć",
+    charge: "Szarża", bite: "Ugryzienie",
+    placeholderAttack: "Atak potwora", placeholderDamage: "Obrażenia",
+    clickHere: "kliknij tutaj",
+    specialAttack: "Atak specjalny", specialPassive: "Atak pasywny",
+    specialDesc: "nr {n} — opis na dużej karcie potwora",
+    specialDescPassive: "opis na dużej karcie potwora",
+    bannerEmpty: "Pula życia potwora jest pusta — <b>potwór pokonany</b> (o ile to Ty zadałeś ostatnie obrażenia). Rozpatrz jeszcze efekt odkrytej karty, jeśli jakiś działa.",
+    bannerStart: "Kliknij <b>górną połowę</b> karty po prawej, żeby wykonać atak potwora, albo <b>dolną</b>, żeby odrzucić kartę za obrażenia.",
+    bannerSpecial: "<b>Atak specjalny nr {n}</b> — działa niezależnie od szarży/ugryzienia. Rozpatrz opis z dużej karty potwora.",
+    bannerPassive: "<b>Atak pasywny!</b> Rozpatrz go z dużej karty potwora, a potem kontynuuj odrzucanie kart za pozostałe obrażenia.",
+    bannerCharge: "Potwór wykonuje <b>szarżę</b> — rozpatrz górny efekt karty.",
+    bannerBite: "Potwór wykonuje <b>ugryzienie</b> — rozpatrz dolny efekt karty.",
+    bannerDamage: "Karta odrzucona w wyniku <b>obrażeń</b> — bez efektu ataku.",
+    deckOf: "kart w puli życia", deckReserve: "rezerwa: {n}",
+    addCard: "Dodaj kartę do puli życia",
+    addCardEmpty: "Dodaj kartę do puli życia — rezerwa jest pusta",
+    zoneAttackAria: "Atak potwora — odkryj kartę i wylosuj szarżę albo ugryzienie",
+    zoneDamageAria: "Obrażenia — odkryj i odrzuć kartę bez ataku",
+    logStart: "Walka rozpoczęta. Pula życia: {hp} kart.",
+    logSpecial: "Atak specjalny nr {n}.",
+    logPassive: "Atak pasywny (karta specjalna odrzucona za obrażenia).",
+    logAttackCharge: "Atak potwora: szarża.",
+    logAttackBite: "Atak potwora: ugryzienie.",
+    logDamage: "Karta odrzucona za obrażenia.",
+    logAdded: "Dodano kartę do puli życia (teraz {n}).",
+    endTitle: "Zakończyć walkę?",
+    endText: "Wrócisz do ekranu głównego. Tę walkę będzie można jeszcze wznowić przyciskiem „Wznów walkę”, dopóki nie rozpoczniesz nowej.",
+    endConfirm: "Tak, zakończ walkę",
+    attr: { "obrony": "obrony", "ataku": "ataku", "alchemii": "alchemii",
+            "zdolności specjalnej": "zdolności specjalnej" },
+    shortDiscard: level => `odrzuć ${level} ${level === 1 ? "losową kartę" : "losowe karty"} z ręki`,
+    shortRemove: () => "usuń 1 kartę z ręki",
+    shortLower: (attr, level) => `obniż poziom ${attr} o 1` +
+      (level === 1 ? "" : ` + ${level - 1} ${level === 2 ? "obrażenie" : "obrażenia"}`),
+    shortDmg: n => `${n} ${n === 5 ? "obrażeń" : "obrażenia"}`,
+    shortStat: attr => `obrażenia = poziom ${attr}`,
+  },
+  en: {
+    label: "ENG", htmlLang: "en",
+    title: "The Witcher: Old World — monster fight deck",
+    heading: "The Witcher: Old World",
+    sub: "Monster fight deck — everyone fights on their own phone",
+    expansion: "Expansion",
+    trailDesc: "4 special attack cards in the fight deck",
+    hpLabel: "Monster hit points — tap to start the fight",
+    hpAria: "Start the fight: level {level} monster with {hp} hit points",
+    resume: "▶ Resume fight",
+    resumePool: "▶ Resume fight ({n} cards in the pool)",
+    poolInfoBase: "Fight deck: 20 regular cards. The monster's life pool is drawn from it, the rest waits in reserve.",
+    poolInfoTrail: "Fight deck: for a pool of 10–15 cards, 12 regular + 4 special = 16; " +
+      "for a pool of 17–19 cards, 16 regular + 4 special = 20. " +
+      "The reserve for adding cards also holds cards from outside the deck.",
+    undo: "↩ Undo", end: "🏁 End fight",
+    poolCap: "Monster life pool", revealedCap: "Revealed card",
+    hint: "Tap the <b>top half</b> of the revealed card = monster attack (draws charge / bite).<br>" +
+      "Tap the <b>bottom half</b> = discard a card for damage dealt to the monster.<br>" +
+      "“+” in the bottom half of the deck = add a card to the life pool.",
+    modalTitle: "Fight deck", yes: "Yes", back: "Back",
+    charge: "Charge", bite: "Bite",
+    placeholderAttack: "Monster attack", placeholderDamage: "Damage",
+    clickHere: "tap here",
+    specialAttack: "Special attack", specialPassive: "Passive attack",
+    specialDesc: "no. {n} — see the large monster card",
+    specialDescPassive: "see the large monster card",
+    bannerEmpty: "The monster's life pool is empty — <b>monster defeated</b> (if you dealt the last damage). Resolve the revealed card's effect if it still applies.",
+    bannerStart: "Tap the <b>top half</b> of the card on the right to make the monster attack, or the <b>bottom half</b> to discard a card for damage.",
+    bannerSpecial: "<b>Special attack no. {n}</b> — applies regardless of charge/bite. Resolve it from the large monster card.",
+    bannerPassive: "<b>Passive attack!</b> Resolve it from the large monster card, then keep discarding cards for the remaining damage.",
+    bannerCharge: "The monster <b>charges</b> — resolve the card's top effect.",
+    bannerBite: "The monster <b>bites</b> — resolve the card's bottom effect.",
+    bannerDamage: "Card discarded for <b>damage</b> — no attack effect.",
+    deckOf: "cards in the life pool", deckReserve: "reserve: {n}",
+    addCard: "Add a card to the life pool",
+    addCardEmpty: "Add a card to the life pool — the reserve is empty",
+    zoneAttackAria: "Monster attack — reveal a card and draw charge or bite",
+    zoneDamageAria: "Damage — reveal and discard a card without an attack",
+    logStart: "Fight started. Life pool: {hp} cards.",
+    logSpecial: "Special attack no. {n}.",
+    logPassive: "Passive attack (special card discarded for damage).",
+    logAttackCharge: "Monster attack: charge.",
+    logAttackBite: "Monster attack: bite.",
+    logDamage: "Card discarded for damage.",
+    logAdded: "Card added to the life pool (now {n}).",
+    endTitle: "End the fight?",
+    endText: "You will return to the main screen. This fight can still be resumed with the “Resume fight” button until you start a new one.",
+    endConfirm: "Yes, end the fight",
+    attr: { "obrony": "defense", "ataku": "attack", "alchemii": "alchemy",
+            "zdolności specjalnej": "special ability" },
+    shortDiscard: level => `discard ${level} random card${level === 1 ? "" : "s"} from your hand`,
+    shortRemove: () => "remove 1 card from your hand",
+    shortLower: (attr, level) => `lower your ${attr} level by 1` +
+      (level === 1 ? "" : ` + ${level - 1} damage`),
+    shortDmg: n => `${n} damage`,
+    shortStat: attr => `damage = ${attr} level`,
+  },
+};
+function langPack() { return I18N[settings.lang] || I18N.pl; }
+function t(key, vars) {
+  let text = langPack()[key] ?? I18N.pl[key] ?? key;
+  if (vars) for (const [k, v] of Object.entries(vars))
+    text = text.replaceAll(`{${k}}`, v);
+  return text;
+}
+function renderLang() {
+  document.documentElement.lang = langPack().htmlLang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el =>
+    el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el =>
+    el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll(".hp-btn").forEach(b =>
+    b.setAttribute("aria-label", t("hpAria",
+      { level: ROMAN[levelForHp(Number(b.dataset.hp)) - 1], hp: b.dataset.hp })));
+  $("langSwitch").innerHTML = Object.entries(I18N).map(([code, pack]) =>
+    `<button type="button" data-lang="${code}" class="${code === settings.lang ? "active" : ""}"
+       aria-pressed="${code === settings.lang}">${pack.label}</button>`).join("");
+  $("langSwitch").querySelectorAll("button").forEach(b =>
+    b.onclick = () => setLang(b.dataset.lang));
+}
+function setLang(lang) {
+  if (!I18N[lang]) return;
+  settings.lang = lang;
+  renderLang();
+  renderSetup();
+  if (fight) renderFight();
+  save();
+}
+
+/* ---------------- ekran ustawień ---------------- */
+function renderSetup() {
+  if (!HP_VALUES.includes(settings.hp)) // ostatnio użyta pula (starsze zapisy: 16, 20)
+    settings.hp = HP_VALUES.reduce((a, b) =>
+      Math.abs(b - (settings.hp || 10)) < Math.abs(a - (settings.hp || 10)) ? b : a);
+  $("trailSwitch").setAttribute("aria-checked", settings.trail);
+  $("poolInfo").textContent = t(settings.trail ? "poolInfoTrail" : "poolInfoBase");
+  document.querySelectorAll(".hp-btn").forEach(b =>
+    b.classList.toggle("last", Number(b.dataset.hp) === settings.hp));
+  $("resumeBtn").hidden = !fight;
+  if (fight) $("resumeBtn").textContent = t("resumePool", { n: fight.lifePool.length });
+}
+$("trailSwitch").onclick  = () => { settings.trail = !settings.trail; renderSetup(); save(); };
+
+function startFight(hp) {
+  settings.hp = hp;
+  const deck = buildDeck(hp);
+  fight = {
+    lifePool: deck.slice(0, hp),   // wierzch puli = koniec tablicy
+    reserve: deck.slice(hp),
+    revealed: null,
+    trail: settings.trail,
+    level: levelForHp(hp),
+    log: [{ k: "logStart", vars: { hp } }],
+  };
+  history = [];
+  paused = false;
+  showFight();
+  save();
+  requestWakeLock();
+}
+// Kliknięcie liczby od razu rozpoczyna nową walkę, także gdy poprzednią
+// można by jeszcze wznowić — bez pytania o potwierdzenie zastąpienia.
+document.querySelectorAll(".hp-btn").forEach(btn => {
+  btn.onclick = () => startFight(Number(btn.dataset.hp));
+});
+$("resumeBtn").onclick = () => {
+  paused = false;
+  showFight();
+  save();
+  requestWakeLock();
+};
+
+/* ---------------- panel walki ---------------- */
+function showFight() {
+  $("setup").hidden = true;
+  $("fight").hidden = false;
+  renderFight();
+}
+function bannerFor() {
+  const r = fight.revealed;
+  if (fight.lifePool.length === 0 && r)
+    return { warn: true, html: t("bannerEmpty") };
+  if (!r)
+    return { html: t("bannerStart") };
+  if (r.card.special && r.kind === "attack")
+    return { warn: true, html: t("bannerSpecial", { n: r.card.special }) };
+  if (r.card.special && r.kind === "damage")
+    return { warn: true, html: t("bannerPassive") };
+  if (r.kind === "attack")
+    return { html: r.attack === "charge"
+      ? t("bannerCharge") : t("bannerBite") };
+  return { html: t("bannerDamage") };
+}
+function cardFaceHTML() {
+  const r = fight.revealed;
+  if (!r) return `<div class="placeholder">
+      <div class="half top"><div class="kind">${ICON_CHARGE} ${t("placeholderAttack")}</div><div class="txt">${t("clickHere")}</div></div>
+      <div class="half bottom"><div class="kind">${ICON_BITE} ${t("placeholderDamage")}</div><div class="txt">${t("clickHere")}</div></div>
+    </div>`;
+  if (r.card.special) {
+    const claws = "✦".repeat(r.card.special);
+    return `<div class="placeholder special">
+      <div class="half top" style="height:100%">
+        <div class="claws">${claws}</div>
+        <div class="big">${t(r.kind === "attack" ? "specialAttack" : "specialPassive")}</div>
+        <div class="txt">${r.kind === "attack"
+          ? t("specialDesc", { n: r.card.special })
+          : t("specialDescPassive")}</div>
+      </div></div>`;
+  }
+  const chargeCls = r.kind === "attack" ? (r.attack === "charge" ? "active" : "dim") : "dim";
+  const biteCls   = r.kind === "attack" ? (r.attack === "bite"   ? "active" : "dim") : "dim";
+  const level = fight.level || levelForHp(settings.hp); // starsze zapisy bez poziomu
+  return halfHTML(`top ${chargeCls}`, ICON_CHARGE, t("charge"), r.card.charge, level) +
+         halfHTML(`bottom ${biteCls}`, ICON_BITE, t("bite"), r.card.bite, level);
+}
+
+/* Ikony efektów, uproszczone na wzór tych z kart: kreski obrażeń,
+   poziomy potwora I/II/III, atrybuty gracza, płonąca karta.
+   Tekst pod ikoną jest tylko krótkim dopiskiem; pełna treść karty
+   zostaje w BASIC_CARDS i w podpowiedzi (title). */
+const ATTR_ICONS = {
+  "obrony": `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 4 40 10v14c0 11-7 17-16 20C15 41 8 35 8 24V10Z"/><path d="M24 15l2.2 5.3L32 21l-4.3 3.8L29 30l-5-3-5 3 1.3-5.2L16 21l5.8-.7Z" fill="currentColor" stroke="none"/></svg>`,
+  "ataku": `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M37 5 17 25l4 4L41 9V5Z" fill="currentColor" stroke="none"/><path d="M13 27l8 8M17 23l8 8M11 37l-4 4M15 33l-6 6"/></svg>`,
+  "alchemii": `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5h8M22 5v11l-8 14a7 7 0 0 0 6 10h8a7 7 0 0 0 6-10l-8-14V5"/><circle cx="21" cy="33" r="1.8" fill="currentColor" stroke="none"/><circle cx="27" cy="28" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+  "zdolności specjalnej": `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 4 43 24 24 44 5 24Z"/><text x="24" y="32" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor" stroke="none">?</text></svg>`,
+};
+const slashes = (n, sm) => `<span>${`<span class="slash${sm ? " sm" : ""}"></span>`.repeat(n)}</span>`;
+const levelGroup = (level, inner) =>
+  `<span class="lvl"><b>${ROMAN[level - 1]}</b>${inner}</span>`;
+function effectHTML(effect, level) {
+  const text = effect.pl; // klasyfikacja efektu po polskiej treści karty
+  const pack = langPack();
+  let m;
+  if (/odrzuca tyle losowych kart/.test(text))
+    return { ico: levelGroup(level, `<span class="mult">×${level}</span>`),
+             short: pack.shortDiscard(level) };
+  if (/usuwa 1 kartę/.test(text))
+    return { ico: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="12" width="22" height="32" rx="3"/><path d="M15 22l10 12M25 22L15 34"/><path d="M37 4c3 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-8 1 2 2 3 3 3 0-3 0-5 0-7Z" fill="currentColor" stroke="none"/></svg>`,
+             short: pack.shortRemove() };
+  if ((m = text.match(/obniża swój poziom (.+?) o 1/)))
+    return { ico: `${ATTR_ICONS[m[1]]}<span class="down">↓</span>` +
+               levelGroup(level, level === 1 ? "–" : slashes(level - 1)),
+             short: pack.shortLower(pack.attr[m[1]], level) };
+  if (/3, 4 albo 5 obrażeń/.test(text))
+    return { ico: levelGroup(level, slashes(level + 2)),
+             short: pack.shortDmg(level + 2) };
+  if ((m = text.match(/tyle obrażeń, ile wynosi jego poziom (.+?)\./)))
+    return { ico: `${slashes(1)}<span class="eq">=</span>${ATTR_ICONS[m[1]]}`,
+             short: pack.shortStat(pack.attr[m[1]]) };
+  if ((m = text.match(/otrzymuje (\d+) obraż/)))
+    return { ico: slashes(Number(m[1])),
+             short: pack.shortDmg(Number(m[1])) };
+  return { ico: "", short: effect[settings.lang] || text };
+}
+function halfHTML(cls, icon, label, effect, level) {
+  const e = effectHTML(effect, level);
+  return `<div class="half ${cls}" title="${effect[settings.lang] || effect.pl}">
+      <div class="kind">${icon} ${label}</div>
+      <div class="ico">${e.ico}</div>
+      <div class="txt">${e.short}</div>
+    </div>`;
+}
+
+function renderFight() {
+  $("fightMeta").textContent = fight.trail ? "Monster Trail" : "";
+  $("undoBtn").disabled = history.length === 0;
+
+  const b = bannerFor();
+  $("banner").innerHTML = b.html;
+  $("banner").classList.toggle("warn", !!b.warn);
+
+  $("deckBack").innerHTML = `
+    <div class="wolf">🐺</div>
+    <div class="count">${fight.lifePool.length}</div>
+    <div class="of">${t("deckOf")}</div>
+    <div class="reserve">${t("deckReserve", { n: fight.reserve.length })}</div>`;
+  $("deckCard").classList.toggle("empty", fight.lifePool.length === 0);
+  $("deckCard").querySelector(".addzone")?.remove();
+  const addBtn = document.createElement("button");
+  addBtn.type = "button";
+  addBtn.className = "addzone";
+  addBtn.id = "addZone";
+  addBtn.disabled = fight.reserve.length === 0;
+  addBtn.setAttribute("aria-label", t(fight.reserve.length ? "addCard" : "addCardEmpty"));
+  addBtn.innerHTML = `<span class="plus">+</span>`;
+  addBtn.onclick = addCard;
+  $("deckCard").appendChild(addBtn);
+
+  const empty = fight.lifePool.length === 0;
+  $("revealedCard").innerHTML = cardFaceHTML() + `
+    <button type="button" class="zone top" id="zoneTop" ${empty ? "disabled" : ""}
+      aria-label="${t("zoneAttackAria")}"></button>
+    <button type="button" class="zone bottom" id="zoneBottom" ${empty ? "disabled" : ""}
+      aria-label="${t("zoneDamageAria")}"></button>`;
+  $("zoneTop").onclick = () => reveal("attack");
+  $("zoneBottom").onclick = () => reveal("damage");
+
+  $("log").innerHTML = fight.log.slice(-6).reverse()
+    .map(l => `<div>${typeof l === "string" ? l : t(l.k, l.vars)}</div>`).join("");
+}
+function reveal(kind) {
+  if (!fight || fight.lifePool.length === 0) return;
+  snapshot();
+  const card = fight.lifePool.pop();
+  const attack = kind === "attack" && !card.special
+    ? (Math.random() < 0.5 ? "charge" : "bite") : null;
+  fight.revealed = { card, kind, attack };
+  fight.log.push(
+    card.special
+      ? (kind === "attack" ? { k: "logSpecial", vars: { n: card.special } } : { k: "logPassive" })
+      : kind === "attack"
+        ? { k: attack === "charge" ? "logAttackCharge" : "logAttackBite" }
+        : { k: "logDamage" });
+  if (navigator.vibrate) navigator.vibrate(25);
+  renderFight(); save();
+}
+$("undoBtn").onclick = () => {
+  if (!history.length) return;
+  fight = JSON.parse(history.pop());
+  renderFight(); save();
+};
+
+/* dodanie karty: „+” w dolnej połowie talii, od razu, bez potwierdzenia
+   (karta losowana z rezerwy i wtasowywana w pulę; pomyłkę cofa „Cofnij”) */
+function addCard() {
+  if (!fight || !fight.reserve.length) return;
+  snapshot();
+  const card = fight.reserve.splice(Math.floor(Math.random() * fight.reserve.length), 1)[0];
+  const at = Math.floor(Math.random() * (fight.lifePool.length + 1));
+  fight.lifePool.splice(at, 0, card);
+  fight.log.push({ k: "logAdded", vars: { n: fight.lifePool.length } });
+  if (navigator.vibrate) navigator.vibrate(25);
+  renderFight(); save();
+}
+
+/* ---------------- popup potwierdzenia ---------------- */
+function closeModal() { $("overlay").hidden = true; }
+$("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeModal(); });
+function openConfirm(title, text, confirmLabel, action) {
+  $("modalTitle").textContent = title;
+  $("modalText").textContent = text;
+  $("confirmBtn").textContent = confirmLabel;
+  confirmAction = action;
+  $("overlay").hidden = false;
+}
+$("backBtn").onclick = closeModal;
+$("confirmBtn").onclick = () => {
+  const action = confirmAction;
+  confirmAction = null;
+  closeModal();
+  if (action) action();
+};
+function endFight() {
+  paused = true;
+  $("fight").hidden = true;
+  $("setup").hidden = false;
+  renderSetup(); save();
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+}
+$("endBtn").onclick = () => {
+  // pusta pula życia: walka i tak jest rozstrzygnięta, bez pytania
+  if (!fight || fight.lifePool.length === 0) { endFight(); return; }
+  openConfirm(t("endTitle"), t("endText"), t("endConfirm"), endFight);
+};
+
+/* ekran nie gaśnie w trakcie walki (jeśli przeglądarka pozwala) */
+async function requestWakeLock() {
+  try { wakeLock = await navigator.wakeLock.request("screen"); } catch (e) { /* opcjonalne */ }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && fight && !paused) requestWakeLock();
+});
+
+/* ---------------- start ---------------- */
+restore();
+renderLang();
+renderSetup();
+if (fight && !paused) showFight();
+</script>
+</body>
+</html>

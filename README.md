@@ -40,14 +40,14 @@ description is read from the large monster card.
      the cards (damage slashes, attributes, a burning card) with a small
      text description below it. Cards that depend on the monster's level
      show only the variant for that monster's level, with an I/II/III badge.
-   - **Top half** of the revealed card = monster attack: reveals the next
-     card and draws the attack type (charge / bite), highlighting the
-     matching effect.
-   - **Bottom-right quarter** = discard a card for damage, **bottom-left** =
-     discard without damage (potion / ability) — no passive attack.
+   - The revealed card has four tap zones: **top-left corner** = discard
+     a card without damage (when a potion or ability effect tells you to discard a card from the fight deck) — no passive attack,
+     **bottom-left corner** = discard a card for damage,
+     **top-right corner** = charge (player control) / random (app),
+     **bottom-right corner** = bite (player) / random (app).
    - **👁 in the top half of the deck** = peek at 1–4 cards from the top
      (potions, Viper school): tap to mark a card for discarding (max. 2,
-     no passive attack), drag by the handle to reorder the rest on top.
+     no passive attack), drag the cards to reorder the rest on top.
    - **"+" in the bottom half of the deck** = add a card to the pool
      (drawn from the reserve and shuffled into the pool; "Undo" fixes
      mistakes). When the reserve is empty, "+" is inactive.

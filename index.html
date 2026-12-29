@@ -183,16 +183,19 @@
   .slash.sm{width:5px; height:18px; margin:0 1px}
   .half.dim{opacity:.38}
   .half.active{background:rgba(200,155,74,.16); box-shadow:inset 0 0 0 2px var(--accent)}
-  .zone{position:absolute; left:0; right:0; height:50%; width:100%; background:transparent;
+  .zone{position:absolute; height:50%; width:50%; background:transparent;
         border:0; border-radius:0; padding:0; z-index:2}
   .zone.top{top:0} .zone.bottom{bottom:0}
-  .zone.bottom-left{left:0; right:auto; width:50%;
-                    border-right:2px dashed rgba(184,168,143,.35)}
-  .zone.bottom-right{left:auto; right:0; width:50%}
-  .zone .zone-label{position:absolute; bottom:6px; left:0; right:0; text-align:center;
-                    font-size:11px; font-weight:700; letter-spacing:.04em;
-                    color:rgba(184,168,143,.75); pointer-events:none}
-  body.focus .zone .zone-label{font-size:clamp(12px,2vh,20px); bottom:1.2vh}
+  .zone.left{left:0; border-right:2px dashed rgba(184,168,143,.35)}
+  .zone.right{right:0}
+  .zone .zone-label{position:absolute; font-size:11px; font-weight:700;
+                    letter-spacing:.04em; color:rgba(184,168,143,.8);
+                    pointer-events:none; white-space:nowrap}
+  .zone.top .zone-label{top:6px} .zone.bottom .zone-label{bottom:6px}
+  .zone.left .zone-label{left:8px} .zone.right .zone-label{right:8px}
+  body.focus .zone .zone-label{font-size:clamp(12px,2vh,20px)}
+  body.focus .zone.top .zone-label{top:1.2vh}
+  body.focus .zone.bottom .zone-label{bottom:1.2vh}
   .zone:disabled{cursor:default}
   /* dolna połowa talii = dodawanie karty; sam „+” jest duży i półprzezroczysty */
   .addzone{position:absolute; left:0; right:0; bottom:0; height:50%; width:100%;
@@ -445,7 +448,7 @@
       </div>
     </div>
 
-    <p class="hint" data-i18n-html="hint">Kliknij <b>górną połowę</b> odkrytej karty = atak potwora (losuje szarżę / ugryzienie).<br>
+    <p class="hint" id="hint">Kliknij <b>górną połowę</b> odkrytej karty = atak potwora (losuje szarżę / ugryzienie).<br>
        Kliknij <b>dolną połowę</b> = odrzuć kartę za obrażenia zadane potworowi.<br>
        „+” w dolnej połowie talii = dodaj kartę do puli życia.</p>
     <div class="log" id="log"></div>
@@ -672,17 +675,22 @@ const I18N = {
       "W rezerwie do dokładania kart są też karty spoza talii.",
     undo: "↩ Cofnij", end: "🏁 Zakończ walkę",
     poolCap: "Pula życia potwora", revealedCap: "Odkryta karta",
-    hint: "Talia walki: <b>👁 w górnej połowie</b> = podejrzyj karty z wierzchu (eliksir, szkoła Żmii), " +
+    hintApp: "Talia walki: <b>👁 w górnej połowie</b> = podejrzyj karty z wierzchu (eliksir, szkoła Żmii), " +
       "<b>„+” w dolnej połowie</b> = dodaj kartę do puli życia.<br>" +
-      "Odkryta karta: <b>górna połowa</b> = atak potwora (losuje szarżę / ugryzienie), " +
-      "<b>lewa dolna ćwiartka</b> = odrzuć bez obrażeń (eliksir, zdolność) — bez ataku pasywnego, " +
-      "<b>prawa dolna ćwiartka</b> = odrzuć kartę za obrażenia.",
+      "Odkryta karta: <b>lewy górny róg</b> = odrzucenie karty bez obrażeń (gdy efekt eliksiru lub zdolności każe odrzucić kartę z talii walki) — bez ataku pasywnego, " +
+      "<b>lewy dolny róg</b> = odrzuć kartę za obrażenia, " +
+      "<b>prawa strona</b> = atak potwora (losuje szarżę / ugryzienie).",
+    hintPlayer: "Talia walki: <b>👁 w górnej połowie</b> = podejrzyj karty z wierzchu (eliksir, szkoła Żmii), " +
+      "<b>„+” w dolnej połowie</b> = dodaj kartę do puli życia.<br>" +
+      "Odkryta karta: <b>lewy górny róg</b> = odrzucenie karty bez obrażeń (gdy efekt eliksiru lub zdolności każe odrzucić kartę z talii walki) — bez ataku pasywnego, " +
+      "<b>lewy dolny róg</b> = odrzuć kartę za obrażenia, " +
+      "<b>prawy górny róg</b> = szarża, <b>prawy dolny róg</b> = ugryzienie.",
     modalTitle: "Talia walki", yes: "Tak", back: "Wróć",
     fullscreen: "Pełny ekran — tylko talia i karty",
     exitFullscreen: "Wróć do normalnego widoku",
     charge: "Szarża", bite: "Ugryzienie",
-    placeholderAttack: "Atak potwora", placeholderDamage: "Obrażenia",
-    clickHere: "kliknij tutaj",
+    placeholderTitle: "Brak odrzuconej karty",
+    placeholderText: "Kliknij róg tej karty, aby odkryć kartę z talii walki.",
     specialAttack: "Atak specjalny", specialPassive: "Atak pasywny",
     specialDesc: "nr {n} — opis na dużej karcie potwora",
     specialDescPassive: "opis na dużej karcie potwora",
@@ -695,13 +703,16 @@ const I18N = {
     bannerDamage: "Karta odrzucona w wyniku <b>obrażeń</b> — bez efektu ataku.",
     bannerDiscard: "Karta odrzucona <b>bez obrażeń</b> (eliksir / zdolność) — bez efektu ataku.",
     bannerSpecialDiscard: "Karta specjalna odrzucona <b>bez obrażeń</b> — atak pasywny się nie aktywuje.",
-    discardLabel: "🧪 eliksir / zdolność", damageLabel: "⚔ obrażenia",
+    discardLabel: "✕ odrzucenie", damageLabel: "⚔ obrażenia",
     deckOf: "kart w puli życia", deckReserve: "rezerwa: {n}",
     addCard: "Dodaj kartę do puli życia",
     addCardEmpty: "Dodaj kartę do puli życia — rezerwa jest pusta",
     zoneAttackAria: "Atak potwora — odkryj kartę i wylosuj szarżę albo ugryzienie",
+    zoneChargeAria: "Szarża — odkryj kartę, atak szarży",
+    zoneBiteAria: "Ugryzienie — odkryj kartę, atak ugryzienia",
+    randomLabel: "🎲 losowy atak",
     zoneDamageAria: "Obrażenia — odkryj i odrzuć kartę bez ataku",
-    zoneDiscardAria: "Eliksir lub zdolność — odrzuć kartę bez obrażeń i bez ataku pasywnego",
+    zoneDiscardAria: "Odrzucenie — odrzuć kartę bez obrażeń i bez ataku pasywnego",
     logStart: "Walka rozpoczęta. Pula życia: {hp} kart.",
     logSpecial: "Atak specjalny nr {n}.",
     logPassive: "Atak pasywny (karta specjalna odrzucona za obrażenia).",
@@ -762,17 +773,22 @@ const I18N = {
       "The reserve for adding cards also holds cards from outside the deck.",
     undo: "↩ Undo", end: "🏁 End fight",
     poolCap: "Monster life pool", revealedCap: "Revealed card",
-    hint: "Fight deck: <b>👁 in the top half</b> = peek at cards from the top (potion, Viper school), " +
+    hintApp: "Fight deck: <b>👁 in the top half</b> = peek at cards from the top (potion, Viper school), " +
       "<b>“+” in the bottom half</b> = add a card to the life pool.<br>" +
-      "Revealed card: <b>top half</b> = monster attack (draws charge / bite), " +
-      "<b>bottom-left quarter</b> = discard without damage (potion, ability) — no passive attack, " +
-      "<b>bottom-right quarter</b> = discard a card for damage.",
+      "Revealed card: <b>top-left corner</b> = discard a card without damage (when a potion or ability effect tells you to discard a card from the fight deck) — no passive attack, " +
+      "<b>bottom-left corner</b> = discard a card for damage, " +
+      "<b>right side</b> = monster attack (draws charge / bite).",
+    hintPlayer: "Fight deck: <b>👁 in the top half</b> = peek at cards from the top (potion, Viper school), " +
+      "<b>“+” in the bottom half</b> = add a card to the life pool.<br>" +
+      "Revealed card: <b>top-left corner</b> = discard a card without damage (when a potion or ability effect tells you to discard a card from the fight deck) — no passive attack, " +
+      "<b>bottom-left corner</b> = discard a card for damage, " +
+      "<b>top-right corner</b> = charge, <b>bottom-right corner</b> = bite.",
     modalTitle: "Fight deck", yes: "Yes", back: "Back",
     fullscreen: "Full screen — deck and cards only",
     exitFullscreen: "Back to normal view",
     charge: "Charge", bite: "Bite",
-    placeholderAttack: "Monster attack", placeholderDamage: "Damage",
-    clickHere: "tap here",
+    placeholderTitle: "No discarded card yet",
+    placeholderText: "Tap a corner of this card to reveal a card from the fight deck.",
     specialAttack: "Special attack", specialPassive: "Passive attack",
     specialDesc: "no. {n} — see the large monster card",
     specialDescPassive: "see the large monster card",
@@ -785,13 +801,16 @@ const I18N = {
     bannerDamage: "Card discarded for <b>damage</b> — no attack effect.",
     bannerDiscard: "Card discarded <b>without damage</b> (potion / ability) — no attack effect.",
     bannerSpecialDiscard: "Special card discarded <b>without damage</b> — the passive attack does not trigger.",
-    discardLabel: "🧪 potion / ability", damageLabel: "⚔ damage",
+    discardLabel: "✕ discard", damageLabel: "⚔ damage",
     deckOf: "cards in the life pool", deckReserve: "reserve: {n}",
     addCard: "Add a card to the life pool",
     addCardEmpty: "Add a card to the life pool — the reserve is empty",
     zoneAttackAria: "Monster attack — reveal a card and draw charge or bite",
+    zoneChargeAria: "Charge — reveal a card, charge attack",
+    zoneBiteAria: "Bite — reveal a card, bite attack",
+    randomLabel: "🎲 random attack",
     zoneDamageAria: "Damage — reveal and discard a card without an attack",
-    zoneDiscardAria: "Potion or ability — discard a card without damage and without a passive attack",
+    zoneDiscardAria: "Discard — discard a card without damage and without a passive attack",
     logStart: "Fight started. Life pool: {hp} cards.",
     logSpecial: "Special attack no. {n}.",
     logPassive: "Passive attack (special card discarded for damage).",
@@ -932,9 +951,10 @@ function bannerFor() {
 function cardFaceHTML() {
   const r = fight.revealed;
   if (!r) return `<div class="placeholder">
-      <div class="half top"><div class="kind">${ICON_CHARGE} ${t("placeholderAttack")}</div><div class="txt">${t("clickHere")}</div></div>
-      <div class="half bottom"><div class="kind">${ICON_BITE} ${t("placeholderDamage")}</div><div class="txt">${t("discardLabel")} &nbsp;|&nbsp; ${t("damageLabel")}</div></div>
-    </div>`;
+      <div class="half top" style="height:100%">
+        <div class="big">${t("placeholderTitle")}</div>
+        <div class="txt">${t("placeholderText")}</div>
+      </div></div>`;
   if (r.card.special) {
     const claws = "✦".repeat(r.card.special);
     return `<div class="placeholder special">
@@ -1053,26 +1073,33 @@ function renderFight() {
   $("deckCard").appendChild(addBtn);
 
   const empty = fight.lifePool.length === 0;
+  const player = settings.control === "player";
   $("revealedCard").innerHTML = cardFaceHTML() + `
-    <button type="button" class="zone top" id="zoneTop" ${empty ? "disabled" : ""}
-      aria-label="${t("zoneAttackAria")}"></button>
-    <button type="button" class="zone bottom bottom-left" id="zoneDiscard" ${empty ? "disabled" : ""}
+    <button type="button" class="zone top left" id="zoneDiscard" ${empty ? "disabled" : ""}
       aria-label="${t("zoneDiscardAria")}"><span class="zone-label">${t("discardLabel")}</span></button>
-    <button type="button" class="zone bottom bottom-right" id="zoneDamage" ${empty ? "disabled" : ""}
-      aria-label="${t("zoneDamageAria")}"><span class="zone-label">${t("damageLabel")}</span></button>`;
-  $("zoneTop").onclick = () => reveal("attack");
+    <button type="button" class="zone bottom left" id="zoneDamage" ${empty ? "disabled" : ""}
+      aria-label="${t("zoneDamageAria")}"><span class="zone-label">${t("damageLabel")}</span></button>
+    <button type="button" class="zone top right" id="zoneCharge" ${empty ? "disabled" : ""}
+      aria-label="${t(player ? "zoneChargeAria" : "zoneAttackAria")}">
+      <span class="zone-label">${player ? "🐾 " + t("charge") : t("randomLabel")}</span></button>
+    <button type="button" class="zone bottom right" id="zoneBite" ${empty ? "disabled" : ""}
+      aria-label="${t(player ? "zoneBiteAria" : "zoneAttackAria")}">
+      <span class="zone-label">${player ? "🦷 " + t("bite") : t("randomLabel")}</span></button>`;
   $("zoneDiscard").onclick = () => reveal("discard");
   $("zoneDamage").onclick = () => reveal("damage");
+  $("zoneCharge").onclick = () => reveal("attack", player ? "charge" : null);
+  $("zoneBite").onclick = () => reveal("attack", player ? "bite" : null);
 
+  $("hint").innerHTML = t(settings.control === "player" ? "hintPlayer" : "hintApp");
   $("log").innerHTML = fight.log.slice(-6).reverse()
     .map(l => `<div>${typeof l === "string" ? l : t(l.k, l.vars)}</div>`).join("");
 }
-function reveal(kind) {
+function reveal(kind, chosenAttack = null) {
   if (!fight || fight.lifePool.length === 0) return;
   snapshot();
   const card = fight.lifePool.pop();
   const attack = kind === "attack" && !card.special
-    ? (Math.random() < 0.5 ? "charge" : "bite") : null;
+    ? (chosenAttack || (Math.random() < 0.5 ? "charge" : "bite")) : null;
   fight.revealed = { card, kind, attack, restoreUsed: false };
   fight.discarded = fight.discarded || [];
   fight.discarded.push(card);
@@ -1262,7 +1289,11 @@ $("peekConfirmBtn").onclick = () => {
   fight.lifePool.splice(fight.lifePool.length - peek.length, peek.length);
   const kept = peek.filter(x => !x.discard).map(x => x.card);
   fight.discarded = fight.discarded || [];
-  peek.filter(x => x.discard).forEach(x => fight.discarded.push(x.card));
+  const dropped = peek.filter(x => x.discard).map(x => x.card);
+  dropped.forEach(card => fight.discarded.push(card));
+  if (dropped.length)
+    fight.revealed = { card: dropped[dropped.length - 1], kind: "discard",
+                       attack: null, restoreUsed: false };
   fight.lifePool.push(...kept.reverse()); // pierwsza na liście = wierzch talii
   fight.log.push({ k: "logPeek",
                    vars: { n: peek.length, d: peek.filter(x => x.discard).length } });

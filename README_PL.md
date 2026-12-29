@@ -38,13 +38,14 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
      płonąca karta), a pod nią mały opis tekstowy. Karty zależne od poziomu
      potwora pokazują tylko wariant dla poziomu tego potwora, z plakietką
      I/II/III.
-   - **Górna połowa** odkrytej karty = atak potwora: odkrywa kolejną kartę
-     i losuje rodzaj ataku (szarża / ugryzienie), podświetlając właściwy efekt.
-   - **Prawa dolna ćwiartka** = odrzucenie karty za obrażenia, **lewa** =
-     odrzucenie bez obrażeń (eliksir / zdolność) — bez ataku pasywnego.
+   - Odkryta karta ma cztery strefy klikania: **lewy górny róg** =
+     odrzucenie karty bez obrażeń (gdy efekt eliksiru lub zdolności każe odrzucić kartę z talii walki) — bez ataku pasywnego,
+     **lewy dolny róg** = odrzucenie karty za obrażenia,
+     **prawy górny róg** = szarża (kontrola gracza) / losowo (aplikacja),
+     **prawy dolny róg** = ugryzienie (gracz) / losowo (aplikacja).
    - **👁 w górnej połowie talii** = podejrzenie 1–4 kart z wierzchu
      (eliksiry, szkoła Żmii): kliknięcie zaznacza kartę do odrzucenia
-     (maks. 2, bez ataku pasywnego), przeciąganie za uchwyt ustawia
+     (maks. 2, bez ataku pasywnego), przeciąganie kart ustawia
      kolejność pozostałych na wierzchu talii.
    - **„+” w dolnej połowie talii** = dodanie karty do puli (losowana
      z rezerwy i wtasowywana w pulę; pomyłkę cofa „Cofnij”).

@@ -43,7 +43,11 @@ description is read from the large monster card.
    - **Top half** of the revealed card = monster attack: reveals the next
      card and draws the attack type (charge / bite), highlighting the
      matching effect.
-   - **Bottom half** = discard a card for damage, without drawing an attack.
+   - **Bottom-right quarter** = discard a card for damage, **bottom-left** =
+     discard without damage (potion / ability) — no passive attack.
+   - **👁 in the top half of the deck** = peek at 1–4 cards from the top
+     (potions, Viper school): tap to mark a card for discarding (max. 2,
+     no passive attack), drag by the handle to reorder the rest on top.
    - **"+" in the bottom half of the deck** = add a card to the pool
      (drawn from the reserve and shuffled into the pool; "Undo" fixes
      mistakes). When the reserve is empty, "+" is inactive.
@@ -55,6 +59,11 @@ description is read from the large monster card.
      undo history) until you start a new one.
 4. A special card revealed during an attack = the special attack with that
    number (regardless of charge/bite); discarded for damage = passive attack.
+   The Troll's passive (19 HP): when a special card is discarded for damage,
+   the app asks "Are you fighting the Troll?". On "Yes" a non-special
+   discarded card returns to the top of the deck — random when the app
+   controls the monster (solo, a setting on the main screen), or picked by
+   the player from mini-cards when a player controls it.
 
 With Monster Trail, the deck composition depends only on the life pool:
 a pool of 10–15 cards is drawn from a deck of 12 regular + 4 special = 16,

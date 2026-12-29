@@ -40,7 +40,12 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
      I/II/III.
    - **Górna połowa** odkrytej karty = atak potwora: odkrywa kolejną kartę
      i losuje rodzaj ataku (szarża / ugryzienie), podświetlając właściwy efekt.
-   - **Dolna połowa** = odrzucenie karty za obrażenia, bez losowania ataku.
+   - **Prawa dolna ćwiartka** = odrzucenie karty za obrażenia, **lewa** =
+     odrzucenie bez obrażeń (eliksir / zdolność) — bez ataku pasywnego.
+   - **👁 w górnej połowie talii** = podejrzenie 1–4 kart z wierzchu
+     (eliksiry, szkoła Żmii): kliknięcie zaznacza kartę do odrzucenia
+     (maks. 2, bez ataku pasywnego), przeciąganie za uchwyt ustawia
+     kolejność pozostałych na wierzchu talii.
    - **„+” w dolnej połowie talii** = dodanie karty do puli (losowana
      z rezerwy i wtasowywana w pulę; pomyłkę cofa „Cofnij”).
      Gdy rezerwa jest pusta, „+” jest nieaktywny.
@@ -51,6 +56,11 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
      wraca do tej samej walki (z historią cofania), dopóki nie rozpoczniesz nowej.
 4. Karta specjalna odkryta przy ataku = atak specjalny o danym numerze
    (niezależnie od szarży/ugryzienia); odrzucona za obrażenia = atak pasywny.
+   Pasyw Trolla (19 HP): po odrzuceniu karty specjalnej za obrażenia
+   aplikacja pyta „Czy walczysz z Trollem?”. Po „Tak” na wierzch talii wraca
+   niespecjalna karta spośród odrzuconych — losowa, gdy potwora kontroluje
+   aplikacja (solo, ustawienie na ekranie głównym), albo wybrana przez
+   gracza z mini-kart, gdy kontroluje go gracz.
 
 Skład talii przy Monster Trail zależy tylko od puli życia: pula 10–15 kart
 losowana jest z talii 12 zwykłych + 4 specjalne = 16, a pula 17–19 kart

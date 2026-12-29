@@ -4,19 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171310">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%0A%3Cpath%20d%3D%27M32%203%2055%209v21c0%2015-9.5%2025.5-23%2031C18.5%2055.5%209%2045%209%2030V9Z%27%20fill%3D%27%23201913%27%20stroke%3D%27%23c89b4a%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%2F%3E%0A%3Cg%20fill%3D%27%23f0d9a8%27%3E%0A%3Cpath%20d%3D%27M25.5%2014c3.5%208%203.5%2018-1.5%2030-2.5-11-1.5-22%201.5-30z%27%20transform%3D%27rotate%2816%2025.5%2029%29%27%2F%3E%0A%3Cpath%20d%3D%27M38.5%2014c3.5%208%203.5%2018-1.5%2030-2.5-11-1.5-22%201.5-30z%27%20transform%3D%27rotate%2816%2038.5%2029%29%27%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E">
 <title>Wiedźmin: Stary Świat — talia walki potwora</title>
 <style>
   :root{
     --bg:#171310; --panel:#241d17; --panel2:#2e251c; --ink:#f0e6d6; --muted:#b8a88f;
     --accent:#c89b4a; --accent2:#8c2f26; --good:#7da05c; --line:#4a3b2a;
+    --font-display:"Cinzel",Georgia,"Times New Roman",serif;
+    --font-body:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --card-w:min(44vw,300px);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0; padding:0}
   body{
     background:radial-gradient(1200px 700px at 50% -10%, #332619 0%, var(--bg) 60%);
-    color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink); font-family:var(--font-body);
     min-height:100dvh; padding:16px 12px calc(20px + env(safe-area-inset-bottom));
   }
   /* pasek z tytułem i wyborem języka: przyklejony do góry, zostaje przy scrollu */
@@ -25,7 +30,7 @@
           margin:-16px -12px 12px; padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
           background:rgba(23,19,16,.94); backdrop-filter:blur(6px);
           border-bottom:1px solid var(--line)}
-  h1{font-family:Georgia,"Times New Roman",serif; font-weight:600; letter-spacing:.02em;
+  h1{font-family:var(--font-display); font-weight:600; letter-spacing:.02em;
      font-size:clamp(17px,4.6vw,26px); margin:0; text-align:left; min-width:0}
   .sub{color:var(--muted); text-align:center; margin:0 0 14px; font-size:14px}
   .langswitch{display:flex; flex:none; margin:0}
@@ -43,10 +48,10 @@
   .hprow{display:grid; grid-template-columns:46px repeat(3,1fr); gap:8px;
          align-items:center; margin-bottom:8px}
   .hprow:last-child{margin-bottom:0}
-  .hprow .roman{font-family:Georgia,serif; font-weight:700; font-size:17px;
+  .hprow .roman{font-family:var(--font-display); font-weight:700; font-size:17px;
                 text-align:center; color:var(--accent);
                 border:2px solid var(--line); border-radius:8px; padding:13px 0}
-  .hp-btn{padding:16px 0; font-size:19px; font-weight:700}
+  .hp-btn{padding:16px 0; font-size:19px; font-weight:700; font-family:var(--font-display)}
   .hp-btn.last{border-color:var(--accent); color:var(--accent)}
   button{font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--line);
          background:#3a2e20; color:var(--ink); padding:12px 14px}
@@ -62,8 +67,47 @@
   .switch[aria-checked="true"]{background:var(--accent)}
   .switch[aria-checked="true"]::after{left:29px; background:#241a0d}
   .poolinfo{color:var(--muted); font-size:14px; margin-top:12px; line-height:1.45}
+  .segmented{display:flex}
+  .segmented button{flex:1; padding:11px 8px; font-size:15px; font-weight:700; border-radius:0}
+  .segmented button:first-child{border-radius:12px 0 0 12px}
+  .segmented button:last-child{border-radius:0 12px 12px 0; border-left:0}
+  .segmented button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
+  .options{margin-top:14px}
+  .options summary{cursor:pointer; font-weight:700}
+  .options summary .opt-summary{color:var(--muted); font-weight:400; font-size:14px}
+  .links-footer{margin-top:18px; border-top:1px solid var(--line); padding-top:10px;
+                color:var(--muted); font-size:14px}
+  .links-footer summary{cursor:pointer; font-weight:700; color:var(--ink)}
+  .links-footer ul{margin:10px 0 4px; padding-left:18px; line-height:1.9}
+  .links-footer a{color:var(--accent)}
+  .discard-list{max-height:58dvh; overflow:auto; margin-top:12px; display:grid;
+                grid-template-columns:1fr 1fr; gap:10px}
+  .modal .mini-card{display:block; width:100%; margin:0; padding:0; text-align:left;
+                    background:linear-gradient(160deg,#2b241c,#1e1a15);
+                    border:2px solid var(--line); border-radius:14px; overflow:hidden}
+  .mini-card .mhalf{padding:8px 10px}
+  .mini-card .mhalf + .mhalf{border-top:2px dashed var(--line)}
+  .mini-card .kind{display:flex; align-items:center; gap:6px; font-size:11px;
+                   font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+                   color:var(--muted)}
+  .mini-card .kind svg{width:16px; height:16px; flex:0 0 auto}
+  .mini-card .ico{display:flex; align-items:center; gap:4px; min-height:34px;
+                  font-size:20px; color:#f0d9a8}
+  .mini-card .ico svg{width:28px; height:28px}
+  .mini-card .ico .slash{width:6px; height:26px}
+  .mini-card .txt{font-size:11px; line-height:1.3; color:var(--muted)}
+  /* mini-karty w popupie nie skalują się z trybem pełnoekranowym */
+  body.focus .mini-card .ico{min-height:34px; font-size:20px}
+  body.focus .mini-card .ico svg{width:28px; height:28px}
+  body.focus .mini-card .ico .eq{font-size:18px}
+  body.focus .mini-card .ico .down{font-size:20px}
+  body.focus .mini-card .ico .mult{font-size:16px}
+  body.focus .mini-card .ico .lvl{font-size:12px}
+  body.focus .mini-card .ico .lvl b{font-size:11px}
   .start{width:100%; margin-top:14px; padding:16px; font-size:19px; font-weight:700;
          background:linear-gradient(180deg,#d9ae5f,var(--accent)); color:#241a0d; border-color:#d9ae5f}
+  .start .resume-sub{display:block; margin-top:3px; font-size:.58em; font-weight:500;
+                     opacity:.62; letter-spacing:.02em}
 
   /* --- walka --- */
   .fighthead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
@@ -98,7 +142,7 @@
       repeating-linear-gradient(45deg,#2b2118 0 10px,#251c14 10px 20px);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; height:100%; padding-bottom:58px}
   .cardback .wolf{font-size:clamp(34px,10vw,54px); line-height:1}
-  .cardback .count{font-size:clamp(44px,13vw,72px); font-weight:800; line-height:1; color:var(--ink)}
+  .cardback .count{font-size:clamp(44px,13vw,72px); font-weight:700; font-family:var(--font-display); line-height:1; color:var(--ink)}
   .cardback .of{color:var(--muted); font-size:14px}
   .cardback .reserve{color:var(--muted); font-size:12px; margin-top:8px}
   .card.empty .cardback{opacity:.55}
@@ -107,7 +151,8 @@
         text-align:center; transition:opacity .15s, background .15s}
   .half.top{top:0; border-bottom:2px dashed var(--line)}
   .half.bottom{bottom:0}
-  .half .kind{display:flex; align-items:center; gap:8px; font-weight:800; letter-spacing:.06em;
+  .half .kind{display:flex; align-items:center; gap:8px; font-weight:700; letter-spacing:.06em;
+              font-family:var(--font-display);
               text-transform:uppercase; font-size:clamp(14px,4vw,18px)}
   .half .kind svg{width:26px; height:26px; flex:0 0 auto}
   .half .txt{font-size:clamp(10px,2.9vw,12px); line-height:1.3; color:var(--muted)}
@@ -121,7 +166,7 @@
   .ico .down{font-size:26px; font-weight:800; color:var(--accent2); margin-left:-4px}
   .ico .lvl{display:flex; align-items:center; gap:2px; font-weight:800; font-size:14px}
   .ico .lvl b{border:2px solid currentColor; border-radius:4px; padding:0 2px;
-              font-family:Georgia,"Times New Roman",serif;
+              font-family:var(--font-display);
               font-size:11px; margin-right:1px}
   .ico .mult{font-size:20px; font-weight:800}
   .slash{display:inline-block; width:10px; height:34px; background:currentColor; margin:0 2px;
@@ -132,6 +177,13 @@
   .zone{position:absolute; left:0; right:0; height:50%; width:100%; background:transparent;
         border:0; border-radius:0; padding:0; z-index:2}
   .zone.top{top:0} .zone.bottom{bottom:0}
+  .zone.bottom-left{left:0; right:auto; width:50%;
+                    border-right:2px dashed rgba(184,168,143,.35)}
+  .zone.bottom-right{left:auto; right:0; width:50%}
+  .zone .zone-label{position:absolute; bottom:6px; left:0; right:0; text-align:center;
+                    font-size:11px; font-weight:700; letter-spacing:.04em;
+                    color:rgba(184,168,143,.75); pointer-events:none}
+  body.focus .zone .zone-label{font-size:clamp(12px,2vh,20px); bottom:1.2vh}
   .zone:disabled{cursor:default}
   /* dolna połowa talii = dodawanie karty; sam „+” jest duży i półprzezroczysty */
   .addzone{position:absolute; left:0; right:0; bottom:0; height:50%; width:100%;
@@ -143,6 +195,44 @@
   .addzone:disabled{cursor:default}
   .addzone:disabled .plus{color:rgba(184,168,143,.18)}
   /* pusta pula: górna połowa talii = przycisk zakończenia walki */
+  .peekzone{position:absolute; left:0; right:0; top:0; height:50%; width:100%;
+            background:transparent; border:0; border-radius:0; padding:0}
+  .peekzone .eye{position:absolute; top:8px; left:0; right:0; text-align:center;
+                 font-size:20px; opacity:.55}
+  body.focus .peekzone .eye{font-size:clamp(20px,3.5vh,36px)}
+  .peek-count{display:flex; gap:8px; margin:4px 0 12px}
+  .peek-count button{flex:1; margin:0; padding:10px 0}
+  .peek-count button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
+  .peek-wrap{display:flex; flex-direction:column; gap:4px}
+  .peek-edge{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+             color:var(--muted); text-align:center}
+  /* rozmiar karty w popupie jest stały (jak przy 4 kartach), niezależny od
+     liczby wyświetlanych kart; 4 karty zawsze mieszczą się w popupie */
+  .peek-list{display:flex; flex-direction:column; gap:8px; align-items:center}
+  .peek-row{display:flex; background:linear-gradient(160deg,#2b241c,#1e1a15);
+            border:2px solid var(--line); border-radius:12px; overflow:hidden;
+            touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none;
+            width:min(100%, 360px, calc((52dvh - 24px) / 4 * 1.4))}
+  .peek-row .mini-card{position:relative; flex:1; aspect-ratio:7/5; border:0;
+                       border-radius:0; background:transparent;
+                       display:flex; flex-direction:column}
+  .peek-row .mini-card .mhalf{flex:1 1 0; min-height:0; overflow:hidden}
+  /* przekątna karty: stały kąt w całej aplikacji, niezależny od rozmiaru */
+  .mini-card{position:relative}
+  .mini-card::after, #revealedCard::after{content:""; position:absolute;
+    left:50%; top:50%; width:160%; height:2px; background:var(--line);
+    transform:translate(-50%,-50%) rotate(-35.5deg); pointer-events:none}
+  #revealedCard{position:relative; overflow:hidden}
+  @media (min-width:760px){
+    #peekOverlay .modal{max-width:880px}
+    .peek-wrap{flex-direction:row; align-items:center}
+    .peek-edge{writing-mode:vertical-rl}
+    .peek-list{flex:1; flex-direction:row; align-items:stretch}
+    .peek-row{flex:1 1 0; min-width:0; width:auto}
+  }
+  .peek-row.discarded{opacity:.45; border-color:var(--accent2)}
+  .peek-row.discarded .mini-card{text-decoration:line-through}
+  .peek-row.dragging{opacity:.85; border-color:var(--accent); position:relative; z-index:2}
   .endzone{position:absolute; left:0; right:0; top:0; height:50%; width:100%;
            background:rgba(140,47,38,.28); border:0; border-bottom:2px dashed var(--line);
            border-radius:0; padding:10px; z-index:2;
@@ -153,7 +243,7 @@
   .placeholder .half{position:relative; height:50%; color:var(--muted)}
   .special{background:linear-gradient(180deg,#3a1d16,#2b1713)}
   .special .claws{font-size:clamp(30px,9vw,46px); letter-spacing:.1em; color:#e0a458; line-height:1}
-  .special .big{font-family:Georgia,serif; font-size:clamp(19px,5.5vw,26px); font-weight:700}
+  .special .big{font-family:var(--font-display); font-size:clamp(19px,5.5vw,26px); font-weight:700}
   .hint{text-align:center; color:var(--muted); font-size:14px; margin:14px 4px 0; line-height:1.5}
   .log{margin-top:16px; color:var(--muted); font-size:13px; line-height:1.6}
   .log div{border-top:1px solid #33291d; padding:5px 2px}
@@ -168,15 +258,24 @@
   body.focus .wrap{max-width:none; height:100dvh; display:flex; flex-direction:column}
   body.focus .topbar{margin:0}
   body.focus .sub, body.focus .fighthead, body.focus .banner,
-  body.focus .hint, body.focus .log, body.focus .slot .cap,
-  body.focus .langswitch{display:none}
+  body.focus .hint, body.focus .log, body.focus .slot .cap{display:none}
+  /* wybór języka zostaje w pasku także na pełnym ekranie, w swoim miejscu;
+     na wąskich ekranach tytuł się skraca, a przyciski języka zwężają */
+  body.focus h1{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  @media (max-width:460px){
+    body.focus .langswitch button{padding:7px 9px}
+    body.focus #undoBtn{padding:7px 8px}
+  }
+  @media (max-width:340px){
+    body.focus .langswitch{display:none}
+  }
   /* ekran główny na pełnym ekranie: tylko wznowienie walki i rzędy HP,
      rozciągnięte na całą wysokość pod paskiem; reszta opcji ukryta */
   body.focus #setup{flex:1 1 0; min-height:0; height:100%; display:flex;
                     flex-direction:column; gap:10px;
                     padding:10px; border:0; background:none; box-shadow:none}
-  body.focus #setup .lbl, body.focus #setup .toggle,
-  body.focus #setup .poolinfo{display:none}
+  body.focus #setup .lbl, body.focus #setup .options,
+  body.focus #setup .links-footer{display:none}
   body.focus #resumeBtn{flex:1 1 0; min-height:0; margin:0; font-size:clamp(22px,5vh,44px)}
   body.focus #hpRows{flex:3 1 0; min-height:0; height:100%; display:flex; flex-direction:column; gap:10px}
   body.focus .hprow{flex:1 1 0; min-height:0; margin:0; gap:10px;
@@ -221,7 +320,7 @@
            align-items:center; justify-content:center; padding:18px; z-index:10}
   .modal{background:var(--panel2); border:1px solid var(--line); border-radius:16px;
          padding:20px; width:min(420px,100%); box-shadow:0 20px 50px rgba(0,0,0,.6)}
-  .modal h2{margin:0 0 6px; font-family:Georgia,serif; font-size:21px}
+  .modal h2{margin:0 0 6px; font-family:var(--font-display); font-size:21px}
   .modal p{color:var(--muted); margin:0 0 14px; line-height:1.45; font-size:14px}
   .modal button{display:block; width:100%; margin-top:10px; padding:15px; font-size:17px; font-weight:600}
   .modal .danger{background:var(--accent2); border-color:var(--accent2); color:#fff}
@@ -242,7 +341,14 @@
 
   <!-- ============ USTAWIENIA WALKI ============ -->
   <section id="setup" class="panel">
-    <button type="button" class="start" id="resumeBtn" style="margin-top:0" hidden>▶ Wznów walkę</button>
+    <details class="options" id="optionsBox">
+      <summary><span data-i18n="optionsTitle">Opcje gry</span>
+        <span class="opt-summary" id="optionsSummary"></span></summary>
+    <label class="lbl" data-i18n="controlLabel">Kto kontroluje potwora</label>
+    <div class="segmented" id="controlSwitch" role="group">
+      <button type="button" data-control="app" data-i18n="controlApp">Aplikacja (solo)</button>
+      <button type="button" data-control="player" data-i18n="controlPlayer">Gracz</button>
+    </div>
     <label class="lbl" data-i18n="expansion">Dodatek</label>
     <div class="toggle">
       <div>
@@ -253,6 +359,7 @@
     </div>
 
     <p class="poolinfo" id="poolInfo"></p>
+    </details>
 
     <label class="lbl" data-i18n="hpLabel">Punkty życia potwora — kliknij, aby rozpocząć walkę</label>
     <div id="hpRows">
@@ -272,6 +379,21 @@
         <button type="button" class="hp-btn" data-hp="19" aria-label="Rozpocznij walkę: potwór poziomu III ma 19 punktów życia">19</button>
       </div>
     </div>
+
+    <details class="links-footer">
+      <summary data-i18n="linksTitle">Instrukcje i FAQ</summary>
+      <ul>
+        <li><a href="https://boardgamegeek.com/boardgame/331106/the-witcher-old-world/files"
+               target="_blank" rel="noopener" data-i18n="linkBaseFiles">Instrukcja gry podstawowej (pliki na BGG)</a></li>
+        <li><a href="https://boardgamegeek.com/boardgameexpansion/341023/the-witcher-old-world-monster-trail/files"
+               target="_blank" rel="noopener" data-i18n="linkTrailFiles">Instrukcja Monster Trail (pliki na BGG)</a></li>
+        <li><a href="https://boardgamegeek.com/wiki/page/thing:331106"
+               target="_blank" rel="noopener" data-i18n="linkFaq">FAQ i wyjaśnienia zasad (BGG Wiki)</a></li>
+        <li><a href="https://boardgamegeek.com/boardgame/331106/the-witcher-old-world/forums/66"
+               target="_blank" rel="noopener" data-i18n="linkRulesForum">Forum zasad na BGG</a></li>
+      </ul>
+    </details>
+    <button type="button" class="start" id="resumeBtn" hidden>▶ Wznów walkę</button>
   </section>
 
   <!-- ============ PANEL WALKI ============ -->
@@ -302,6 +424,45 @@
        „+” w dolnej połowie talii = dodaj kartę do puli życia.</p>
     <div class="log" id="log"></div>
   </section>
+</div>
+
+<!-- ============ POPUP TROLLA ============ -->
+<div class="overlay" id="trollOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="trollTitle">
+    <h2 id="trollTitle" data-i18n="trollTitle">Czy walczysz z Trollem?</h2>
+    <p id="trollText">Atak pasywny Trolla przywraca losową odrzuconą kartę
+       na wierzch talii walki.</p>
+    <button type="button" id="trollYesBtn" class="danger" data-i18n="yes">Tak</button>
+    <button type="button" id="trollNoBtn" data-i18n="no">Nie</button>
+  </div>
+</div>
+
+<!-- ============ WYBÓR ODRZUCONEJ KARTY ============ -->
+<div class="overlay" id="discardOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="discardTitle">
+    <h2 id="discardTitle" data-i18n="restoreTitle">Przywróć odrzuconą kartę</h2>
+    <p data-i18n="restoreHint">Wybrana karta wróci na wierzch talii walki.</p>
+    <div class="discard-list" id="discardList"></div>
+    <button type="button" id="discardBackBtn" data-i18n="back">Wróć</button>
+  </div>
+</div>
+
+<!-- ============ PODEJRZENIE KART ============ -->
+<div class="overlay" id="peekOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="peekTitle">
+    <h2 id="peekTitle" data-i18n="peekTitle">Podejrzyj karty</h2>
+    <p data-i18n="peekHint">Kliknij karty, które odrzucasz (maks. 2). Kolejność
+       pozostałych ustaw przeciąganiem za uchwyt — pierwsza karta będzie na
+       wierzchu talii. Odrzucenie nie aktywuje ataku pasywnego.</p>
+    <div class="peek-count" id="peekCount"></div>
+    <div class="peek-wrap">
+      <div class="peek-edge" data-i18n="peekTop">góra talii</div>
+      <div class="peek-list" id="peekList"></div>
+      <div class="peek-edge" data-i18n="peekBottom">dół</div>
+    </div>
+    <button type="button" id="peekConfirmBtn" class="danger" data-i18n="peekConfirm">Zatwierdź</button>
+    <button type="button" id="peekBackBtn" data-i18n="back">Wróć</button>
+  </div>
 </div>
 
 <!-- ============ POPUP POTWIERDZENIA ============ -->
@@ -371,7 +532,7 @@ const ICON_BITE = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="tru
 
 /* ---------------- stan ---------------- */
 const $ = id => document.getElementById(id);
-const settings = { hp: 10, trail: false, lang: "pl" };
+const settings = { hp: 10, trail: false, lang: "pl", control: "app" };
 /* Poziom potwora wynika z puli życia: I = 10–12, II = 13–15, III = 17–19. */
 function levelForHp(hp) { return hp <= 12 ? 1 : hp <= 15 ? 2 : 3; }
 const HP_VALUES = [10, 11, 12, 13, 14, 15, 17, 18, 19];
@@ -419,6 +580,7 @@ function restore() {
     Object.assign(settings, data.settings || {});
     delete settings.starter; // starsze zapisy
     delete settings.level3;  // usunięta opcja potwora III poziomu
+    if (!["app", "player"].includes(settings.control)) settings.control = "app";
     if (!I18N[settings.lang])
       settings.lang = (navigator.language || "pl").startsWith("pl") ? "pl" : "en";
     fight = data.fight || null;
@@ -426,7 +588,10 @@ function restore() {
       const byPl = new Map(BASIC_CARDS.flatMap(c => [[c.charge.pl, c.charge], [c.bite.pl, c.bite]]));
       const fix = card => { for (const side of ["charge", "bite"])
         if (typeof card[side] === "string") card[side] = byPl.get(card[side]) || { pl: card[side] }; };
-      [...fight.lifePool, ...fight.reserve].forEach(fix);
+      fight.discarded = fight.discarded || [];
+      if (!fight.hp) fight.hp =
+        fight.log?.find(e => e.k === "logStart")?.vars?.hp || settings.hp;
+      [...fight.lifePool, ...fight.reserve, ...fight.discarded].forEach(fix);
       if (fight.revealed) fix(fight.revealed.card);
     }
     history = data.history || [];
@@ -448,20 +613,42 @@ const I18N = {
     heading: "Wiedźmin: Stary Świat",
     sub: "Talia walki potwora — każdy walczy na własnym telefonie",
     expansion: "Dodatek",
+    optionsTitle: "Opcje gry",
+    controlLabel: "Kto kontroluje potwora",
+    controlApp: "Aplikacja (solo)", controlPlayer: "Gracz",
+    linksTitle: "Instrukcje i FAQ",
+    linkBaseFiles: "Instrukcja gry podstawowej (pliki na BGG)",
+    linkTrailFiles: "Instrukcja Monster Trail (pliki na BGG)",
+    linkFaq: "FAQ i wyjaśnienia zasad (BGG Wiki)",
+    linkRulesForum: "Forum zasad na BGG",
+    trollTitle: "Czy walczysz z Trollem?",
+    trollTextRandom: "Atak pasywny Trolla przywraca losową odrzuconą kartę na wierzch talii walki.",
+    trollTextChosen: "Atak pasywny Trolla przywraca wybraną odrzuconą kartę na wierzch talii walki.",
+    no: "Nie",
+    restoreTitle: "Przywróć odrzuconą kartę",
+    restoreHint: "Wybrana karta wróci na wierzch talii walki.",
+    logRestored: "Przywrócono odrzuconą kartę na wierzch talii walki.",
+    peekTitle: "Podejrzyj karty",
+    peekHint: "Kliknij karty, które odrzucasz (maks. 2). Kolejność pozostałych ustaw przeciąganiem kart — pierwsza karta będzie na wierzchu talii. Odrzucenie nie aktywuje ataku pasywnego.",
+    peekConfirm: "Zatwierdź", peekAria: "Podejrzyj karty z wierzchu talii",
+    peekTop: "góra talii", peekBottom: "dół",
+    logPeek: vars => `Podejrzano ${vars.n} kart z wierzchu talii, odrzucono ${vars.d} (bez ataku pasywnego).`,
     trailDesc: "4 karty ataków specjalnych w talii walki",
     hpLabel: "Punkty życia potwora — kliknij, aby rozpocząć walkę",
     hpAria: "Rozpocznij walkę: potwór poziomu {level} ma {hp} punktów życia",
     resume: "▶ Wznów walkę",
-    resumePool: "▶ Wznów walkę (w puli: {n} kart)",
+    resumePoolSub: "{n} kart w puli",
     poolInfoBase: "Talia walki: 20 kart zwykłych. Z niej losowana jest pula życia potwora, reszta czeka w rezerwie.",
     poolInfoTrail: "Talia walki: przy puli 10–15 kart 12 zwykłych + 4 specjalne = 16, " +
       "przy puli 17–19 kart 16 zwykłych + 4 specjalne = 20. " +
       "W rezerwie do dokładania kart są też karty spoza talii.",
     undo: "↩ Cofnij", end: "🏁 Zakończ walkę",
     poolCap: "Pula życia potwora", revealedCap: "Odkryta karta",
-    hint: "Kliknij <b>górną połowę</b> odkrytej karty = atak potwora (losuje szarżę / ugryzienie).<br>" +
-      "Kliknij <b>dolną połowę</b> = odrzuć kartę za obrażenia zadane potworowi.<br>" +
-      "„+” w dolnej połowie talii = dodaj kartę do puli życia.",
+    hint: "Talia walki: <b>👁 w górnej połowie</b> = podejrzyj karty z wierzchu (eliksir, szkoła Żmii), " +
+      "<b>„+” w dolnej połowie</b> = dodaj kartę do puli życia.<br>" +
+      "Odkryta karta: <b>górna połowa</b> = atak potwora (losuje szarżę / ugryzienie), " +
+      "<b>lewa dolna ćwiartka</b> = odrzuć bez obrażeń (eliksir, zdolność) — bez ataku pasywnego, " +
+      "<b>prawa dolna ćwiartka</b> = odrzuć kartę za obrażenia.",
     modalTitle: "Talia walki", yes: "Tak", back: "Wróć",
     fullscreen: "Pełny ekran — tylko talia i karty",
     exitFullscreen: "Wróć do normalnego widoku",
@@ -478,17 +665,25 @@ const I18N = {
     bannerCharge: "Potwór wykonuje <b>szarżę</b> — rozpatrz górny efekt karty.",
     bannerBite: "Potwór wykonuje <b>ugryzienie</b> — rozpatrz dolny efekt karty.",
     bannerDamage: "Karta odrzucona w wyniku <b>obrażeń</b> — bez efektu ataku.",
+    bannerDiscard: "Karta odrzucona <b>bez obrażeń</b> (eliksir / zdolność) — bez efektu ataku.",
+    bannerSpecialDiscard: "Karta specjalna odrzucona <b>bez obrażeń</b> — atak pasywny się nie aktywuje.",
+    discardLabel: "🧪 eliksir / zdolność", damageLabel: "⚔ obrażenia",
     deckOf: "kart w puli życia", deckReserve: "rezerwa: {n}",
     addCard: "Dodaj kartę do puli życia",
     addCardEmpty: "Dodaj kartę do puli życia — rezerwa jest pusta",
     zoneAttackAria: "Atak potwora — odkryj kartę i wylosuj szarżę albo ugryzienie",
     zoneDamageAria: "Obrażenia — odkryj i odrzuć kartę bez ataku",
+    zoneDiscardAria: "Eliksir lub zdolność — odrzuć kartę bez obrażeń i bez ataku pasywnego",
     logStart: "Walka rozpoczęta. Pula życia: {hp} kart.",
     logSpecial: "Atak specjalny nr {n}.",
     logPassive: "Atak pasywny (karta specjalna odrzucona za obrażenia).",
+    logSpecialDiscard: "Karta specjalna odrzucona bez obrażeń — bez ataku pasywnego.",
+    logDiscard: vars => { const n = vars?.n ?? 1;
+      return `Potwór odrzucił ${n} ${n === 1 ? "kartę" : n < 5 ? "karty" : "kart"} bez obrażeń (eliksir / zdolność).`; },
     logAttackCharge: "Atak potwora: szarża.",
     logAttackBite: "Atak potwora: ugryzienie.",
-    logDamage: "Karta odrzucona za obrażenia.",
+    logDamage: vars => { const n = vars?.n ?? 1;
+      return `Potwór odrzucił ${n} ${n === 1 ? "kartę" : n < 5 ? "karty" : "kart"} w wyniku obrażeń.`; },
     logAdded: "Dodano kartę do puli życia (teraz {n}).",
     endTitle: "Zakończyć walkę?",
     endText: "Wrócisz do ekranu głównego. Tę walkę będzie można jeszcze wznowić przyciskiem „Wznów walkę”, dopóki nie rozpoczniesz nowej.",
@@ -508,20 +703,42 @@ const I18N = {
     heading: "The Witcher: Old World",
     sub: "Monster fight deck — everyone fights on their own phone",
     expansion: "Expansion",
+    optionsTitle: "Game options",
+    controlLabel: "Who controls the monster",
+    controlApp: "App (solo)", controlPlayer: "Player",
+    linksTitle: "Rulebooks and FAQ",
+    linkBaseFiles: "Base game rulebook (files on BGG)",
+    linkTrailFiles: "Monster Trail rulebook (files on BGG)",
+    linkFaq: "FAQ and rules clarifications (BGG Wiki)",
+    linkRulesForum: "Rules forum on BGG",
+    trollTitle: "Are you fighting the Troll?",
+    trollTextRandom: "The Troll's passive attack returns a random discarded card to the top of the fight deck.",
+    trollTextChosen: "The Troll's passive attack returns a chosen discarded card to the top of the fight deck.",
+    no: "No",
+    restoreTitle: "Return a discarded card",
+    restoreHint: "The chosen card returns to the top of the fight deck.",
+    logRestored: "A discarded card was returned to the top of the fight deck.",
+    peekTitle: "Peek at cards",
+    peekHint: "Tap the cards you discard (max. 2). Drag the cards to reorder the rest — the first card will be on top of the deck. Discarding does not trigger a passive attack.",
+    peekConfirm: "Confirm", peekAria: "Peek at cards from the top of the deck",
+    peekTop: "top", peekBottom: "bottom",
+    logPeek: vars => `Peeked at ${vars.n} cards from the top of the deck, discarded ${vars.d} (no passive attack).`,
     trailDesc: "4 special attack cards in the fight deck",
     hpLabel: "Monster hit points — tap to start the fight",
     hpAria: "Start the fight: level {level} monster with {hp} hit points",
     resume: "▶ Resume fight",
-    resumePool: "▶ Resume fight ({n} cards in the pool)",
+    resumePoolSub: "{n} cards in the pool",
     poolInfoBase: "Fight deck: 20 regular cards. The monster's life pool is drawn from it, the rest waits in reserve.",
     poolInfoTrail: "Fight deck: for a pool of 10–15 cards, 12 regular + 4 special = 16; " +
       "for a pool of 17–19 cards, 16 regular + 4 special = 20. " +
       "The reserve for adding cards also holds cards from outside the deck.",
     undo: "↩ Undo", end: "🏁 End fight",
     poolCap: "Monster life pool", revealedCap: "Revealed card",
-    hint: "Tap the <b>top half</b> of the revealed card = monster attack (draws charge / bite).<br>" +
-      "Tap the <b>bottom half</b> = discard a card for damage dealt to the monster.<br>" +
-      "“+” in the bottom half of the deck = add a card to the life pool.",
+    hint: "Fight deck: <b>👁 in the top half</b> = peek at cards from the top (potion, Viper school), " +
+      "<b>“+” in the bottom half</b> = add a card to the life pool.<br>" +
+      "Revealed card: <b>top half</b> = monster attack (draws charge / bite), " +
+      "<b>bottom-left quarter</b> = discard without damage (potion, ability) — no passive attack, " +
+      "<b>bottom-right quarter</b> = discard a card for damage.",
     modalTitle: "Fight deck", yes: "Yes", back: "Back",
     fullscreen: "Full screen — deck and cards only",
     exitFullscreen: "Back to normal view",
@@ -538,17 +755,25 @@ const I18N = {
     bannerCharge: "The monster <b>charges</b> — resolve the card's top effect.",
     bannerBite: "The monster <b>bites</b> — resolve the card's bottom effect.",
     bannerDamage: "Card discarded for <b>damage</b> — no attack effect.",
+    bannerDiscard: "Card discarded <b>without damage</b> (potion / ability) — no attack effect.",
+    bannerSpecialDiscard: "Special card discarded <b>without damage</b> — the passive attack does not trigger.",
+    discardLabel: "🧪 potion / ability", damageLabel: "⚔ damage",
     deckOf: "cards in the life pool", deckReserve: "reserve: {n}",
     addCard: "Add a card to the life pool",
     addCardEmpty: "Add a card to the life pool — the reserve is empty",
     zoneAttackAria: "Monster attack — reveal a card and draw charge or bite",
     zoneDamageAria: "Damage — reveal and discard a card without an attack",
+    zoneDiscardAria: "Potion or ability — discard a card without damage and without a passive attack",
     logStart: "Fight started. Life pool: {hp} cards.",
     logSpecial: "Special attack no. {n}.",
     logPassive: "Passive attack (special card discarded for damage).",
+    logSpecialDiscard: "Special card discarded without damage — no passive attack.",
+    logDiscard: vars => { const n = vars?.n ?? 1;
+      return `Monster discarded ${n} card${n === 1 ? "" : "s"} without damage (potion / ability).`; },
     logAttackCharge: "Monster attack: charge.",
     logAttackBite: "Monster attack: bite.",
-    logDamage: "Card discarded for damage.",
+    logDamage: vars => { const n = vars?.n ?? 1;
+      return `Monster discarded ${n} card${n === 1 ? "" : "s"} due to damage.`; },
     logAdded: "Card added to the life pool (now {n}).",
     endTitle: "End the fight?",
     endText: "You will return to the main screen. This fight can still be resumed with the “Resume fight” button until you start a new one.",
@@ -566,6 +791,7 @@ const I18N = {
 function langPack() { return I18N[settings.lang] || I18N.pl; }
 function t(key, vars) {
   let text = langPack()[key] ?? I18N.pl[key] ?? key;
+  if (typeof text === "function") return text(vars);
   if (vars) for (const [k, v] of Object.entries(vars))
     text = text.replaceAll(`{${k}}`, v);
   return text;
@@ -603,13 +829,24 @@ function renderSetup() {
     settings.hp = HP_VALUES.reduce((a, b) =>
       Math.abs(b - (settings.hp || 10)) < Math.abs(a - (settings.hp || 10)) ? b : a);
   $("trailSwitch").setAttribute("aria-checked", settings.trail);
+  $("controlSwitch").querySelectorAll("button").forEach(b => {
+    b.classList.toggle("active", b.dataset.control === settings.control);
+    b.setAttribute("aria-pressed", String(b.dataset.control === settings.control));
+  });
   $("poolInfo").textContent = t(settings.trail ? "poolInfoTrail" : "poolInfoBase");
+  $("optionsSummary").textContent = "— " +
+    [t(settings.control === "player" ? "controlPlayer" : "controlApp"),
+     settings.trail ? "Monster Trail" : null]
+    .filter(Boolean).join(" · ");
   document.querySelectorAll(".hp-btn").forEach(b =>
     b.classList.toggle("last", Number(b.dataset.hp) === settings.hp));
   $("resumeBtn").hidden = !fight;
   $("undoBtn").hidden = true; // na ekranie głównym nie ma czego cofać
-  if (fight) $("resumeBtn").textContent = t("resumePool", { n: fight.lifePool.length });
+  if (fight) $("resumeBtn").innerHTML =
+    `${t("resume")}<span class="resume-sub">${t("resumePoolSub", { n: fight.lifePool.length })}</span>`;
 }
+$("controlSwitch").querySelectorAll("button").forEach(b =>
+  b.onclick = () => { settings.control = b.dataset.control; renderSetup(); save(); });
 $("trailSwitch").onclick  = () => { settings.trail = !settings.trail; renderSetup(); save(); };
 
 function startFight(hp) {
@@ -618,7 +855,7 @@ function startFight(hp) {
   fight = {
     lifePool: deck.slice(0, hp),   // wierzch puli = koniec tablicy
     reserve: deck.slice(hp),
-    revealed: null,
+    revealed: null, discarded: [], hp,
     trail: settings.trail,
     level: levelForHp(hp),
     log: [{ k: "logStart", vars: { hp } }],
@@ -657,16 +894,18 @@ function bannerFor() {
     return { warn: true, html: t("bannerSpecial", { n: r.card.special }) };
   if (r.card.special && r.kind === "damage")
     return { warn: true, html: t("bannerPassive") };
+  if (r.card.special && r.kind === "discard")
+    return { html: t("bannerSpecialDiscard") };
   if (r.kind === "attack")
     return { html: r.attack === "charge"
       ? t("bannerCharge") : t("bannerBite") };
-  return { html: t("bannerDamage") };
+  return { html: t(r.kind === "discard" ? "bannerDiscard" : "bannerDamage") };
 }
 function cardFaceHTML() {
   const r = fight.revealed;
   if (!r) return `<div class="placeholder">
       <div class="half top"><div class="kind">${ICON_CHARGE} ${t("placeholderAttack")}</div><div class="txt">${t("clickHere")}</div></div>
-      <div class="half bottom"><div class="kind">${ICON_BITE} ${t("placeholderDamage")}</div><div class="txt">${t("clickHere")}</div></div>
+      <div class="half bottom"><div class="kind">${ICON_BITE} ${t("placeholderDamage")}</div><div class="txt">${t("discardLabel")} &nbsp;|&nbsp; ${t("damageLabel")}</div></div>
     </div>`;
   if (r.card.special) {
     const claws = "✦".repeat(r.card.special);
@@ -741,6 +980,11 @@ function renderFight() {
   const b = bannerFor();
   $("banner").innerHTML = b.html;
   $("banner").classList.toggle("warn", !!b.warn);
+  if (canRestore() && fight.troll === undefined) {
+    $("trollText").textContent =
+      t(settings.control === "player" ? "trollTextChosen" : "trollTextRandom");
+    $("trollOverlay").hidden = false;
+  }
 
   $("deckBack").innerHTML = `
     <div class="wolf">🐺</div>
@@ -759,6 +1003,17 @@ function renderFight() {
     endZone.onclick = endFight; // pusta pula: bez pytania o potwierdzenie
     $("deckCard").appendChild(endZone);
   }
+  $("deckCard").querySelector(".peekzone")?.remove();
+  if (fight.lifePool.length > 0) {
+    const peekBtn = document.createElement("button");
+    peekBtn.type = "button";
+    peekBtn.className = "peekzone";
+    peekBtn.id = "peekZone";
+    peekBtn.setAttribute("aria-label", t("peekAria"));
+    peekBtn.innerHTML = `<span class="eye">👁</span>`;
+    peekBtn.onclick = openPeek;
+    $("deckCard").appendChild(peekBtn);
+  }
   const addBtn = document.createElement("button");
   addBtn.type = "button";
   addBtn.className = "addzone";
@@ -773,10 +1028,13 @@ function renderFight() {
   $("revealedCard").innerHTML = cardFaceHTML() + `
     <button type="button" class="zone top" id="zoneTop" ${empty ? "disabled" : ""}
       aria-label="${t("zoneAttackAria")}"></button>
-    <button type="button" class="zone bottom" id="zoneBottom" ${empty ? "disabled" : ""}
-      aria-label="${t("zoneDamageAria")}"></button>`;
+    <button type="button" class="zone bottom bottom-left" id="zoneDiscard" ${empty ? "disabled" : ""}
+      aria-label="${t("zoneDiscardAria")}"><span class="zone-label">${t("discardLabel")}</span></button>
+    <button type="button" class="zone bottom bottom-right" id="zoneDamage" ${empty ? "disabled" : ""}
+      aria-label="${t("zoneDamageAria")}"><span class="zone-label">${t("damageLabel")}</span></button>`;
   $("zoneTop").onclick = () => reveal("attack");
-  $("zoneBottom").onclick = () => reveal("damage");
+  $("zoneDiscard").onclick = () => reveal("discard");
+  $("zoneDamage").onclick = () => reveal("damage");
 
   $("log").innerHTML = fight.log.slice(-6).reverse()
     .map(l => `<div>${typeof l === "string" ? l : t(l.k, l.vars)}</div>`).join("");
@@ -787,19 +1045,195 @@ function reveal(kind) {
   const card = fight.lifePool.pop();
   const attack = kind === "attack" && !card.special
     ? (Math.random() < 0.5 ? "charge" : "bite") : null;
-  fight.revealed = { card, kind, attack };
-  fight.log.push(
-    card.special
-      ? (kind === "attack" ? { k: "logSpecial", vars: { n: card.special } } : { k: "logPassive" })
-      : kind === "attack"
-        ? { k: attack === "charge" ? "logAttackCharge" : "logAttackBite" }
-        : { k: "logDamage" });
+  fight.revealed = { card, kind, attack, restoreUsed: false };
+  fight.discarded = fight.discarded || [];
+  fight.discarded.push(card);
+  const last = fight.log[fight.log.length - 1];
+  const aggKey = kind === "damage" ? "logDamage" : kind === "discard" ? "logDiscard" : null;
+  if (!card.special && aggKey && last && last.k === aggKey) {
+    // kolejne karty odrzucane z rzędu agregujemy w jeden wpis historii
+    last.vars = { n: (last.vars?.n ?? 1) + 1 };
+  } else {
+    fight.log.push(
+      card.special
+        ? kind === "attack" ? { k: "logSpecial", vars: { n: card.special } }
+          : kind === "damage" ? { k: "logPassive" } : { k: "logSpecialDiscard" }
+        : kind === "attack"
+          ? { k: attack === "charge" ? "logAttackCharge" : "logAttackBite" }
+          : { k: aggKey, vars: { n: 1 } });
+  }
   if (navigator.vibrate) navigator.vibrate(25);
   renderFight(); save();
+  // znana odpowiedź o Trollu: przywracaj od razu, bez pytania
+  if (canRestore() && fight.troll === true) restoreDiscarded();
 }
 $("undoBtn").onclick = () => {
   if (!history.length) return;
   fight = JSON.parse(history.pop());
+  renderFight(); save();
+};
+
+/* Pasyw Trolla (potwór III poziomu, 19 HP — tyle ma jeszcze tylko Leszy):
+   po odrzuceniu karty specjalnej za obrażenia aplikacja pyta popupem, czy
+   to Troll. Tak: aplikacja (solo) losuje niespecjalną kartę spośród
+   odrzuconych, gracz wybiera ją sam z mini-kart. Karta wraca zawsze na
+   wierzch talii walki (koniec tablicy puli = wierzch). Popup widać też
+   w trybie pełnoekranowym, w przeciwieństwie do banera. */
+function restorableCards() {
+  return (fight?.discarded || []).filter(c => !c.special);
+}
+function canRestore() {
+  // pytanie o Trolla pada dopiero, gdy jest niespecjalna karta do przywrócenia
+  const r = fight?.revealed;
+  return !!(fight && fight.hp === 19 && r && r.card.special
+            && r.kind === "damage" && !r.restoreUsed && restorableCards().length);
+}
+function applyRestore(card) {
+  snapshot();
+  fight.discarded.splice(fight.discarded.indexOf(card), 1);
+  fight.lifePool.push(card);
+  fight.revealed.restoreUsed = true;
+  fight.log.push({ k: "logRestored" });
+  if (navigator.vibrate) navigator.vibrate(25);
+  renderFight(); save();
+}
+function restoreDiscarded() {
+  const cards = restorableCards();
+  if (!cards.length) return;
+  if (settings.control === "app") {
+    applyRestore(cards[Math.floor(Math.random() * cards.length)]);
+    return;
+  }
+  const level = fight.level;
+  const miniHalf = (icon, label, effect) => {
+    const e = effectHTML(effect, level);
+    return `<div class="mhalf"><div class="kind">${icon} ${label}</div>` +
+           `<div class="ico">${e.ico}</div><div class="txt">${e.short}</div></div>`;
+  };
+  $("discardList").innerHTML = "";
+  [...cards].reverse().forEach(card => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mini-card";
+    btn.innerHTML = miniHalf(ICON_CHARGE, t("charge"), card.charge) +
+                    miniHalf(ICON_BITE, t("bite"), card.bite);
+    btn.onclick = () => { $("discardOverlay").hidden = true; applyRestore(card); };
+    $("discardList").appendChild(btn);
+  });
+  $("discardOverlay").hidden = false;
+}
+$("trollYesBtn").onclick = () => {
+  $("trollOverlay").hidden = true;
+  fight.troll = true; // odpowiedź pamiętana do końca walki
+  save();
+  restoreDiscarded();
+};
+$("trollNoBtn").onclick = () => {
+  $("trollOverlay").hidden = true;
+  fight.troll = false;
+  save();
+};
+$("discardBackBtn").onclick = () => { $("discardOverlay").hidden = true; };
+$("discardOverlay").addEventListener("click", e => {
+  if (e.target === $("discardOverlay")) $("discardOverlay").hidden = true;
+});
+
+/* Podejrzenie kart z wierzchu talii (eliksiry, szkoła Żmii): kliknięcie
+   zaznacza kartę do odrzucenia (maks. 2, bez ataku pasywnego — także
+   Trolla), przeciąganie za uchwyt ustawia kolejność pozostałych. */
+let peek = null; // [{card, discard}] od wierzchu talii
+function openPeek() {
+  if (!fight || !fight.lifePool.length) return;
+  const max = Math.min(4, fight.lifePool.length);
+  $("peekCount").innerHTML = "";
+  for (let n = 1; n <= max; n++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = n;
+    b.onclick = () => setPeekCount(n);
+    $("peekCount").appendChild(b);
+  }
+  setPeekCount(1);
+  $("peekOverlay").hidden = false;
+}
+function setPeekCount(n) {
+  peek = fight.lifePool.slice(-n).reverse().map(card => ({ card, discard: false }));
+  [...$("peekCount").children].forEach((b, i) =>
+    b.classList.toggle("active", i + 1 === n));
+  renderPeek();
+}
+function peekCardHTML(card) {
+  if (card.special)
+    return `<div class="mhalf"><div class="kind">✦ ${t("specialAttack")}</div>` +
+           `<div class="txt">${t("specialDesc", { n: card.special })}</div></div>`;
+  const level = fight.level;
+  const half = (icon, label, effect) => {
+    const e = effectHTML(effect, level);
+    return `<div class="mhalf"><div class="kind">${icon} ${label}</div>` +
+           `<div class="ico">${e.ico}</div><div class="txt">${e.short}</div></div>`;
+  };
+  return half(ICON_CHARGE, t("charge"), card.charge) +
+         half(ICON_BITE, t("bite"), card.bite);
+}
+function renderPeek() {
+  const list = $("peekList");
+  list.innerHTML = "";
+  peek.forEach((item, idx) => {
+    const row = document.createElement("div");
+    row.className = "peek-row" + (item.discard ? " discarded" : "");
+    row.innerHTML =
+      `<button type="button" class="mini-card">${peekCardHTML(item.card)}</button>`;
+    row.addEventListener("pointerdown", e => {
+      const horizontal = matchMedia("(min-width:760px)").matches;
+      const start = horizontal ? e.clientX : e.clientY;
+      const size = (horizontal ? row.offsetWidth : row.offsetHeight) + 8;
+      let from = idx, dragged = false;
+      row.setPointerCapture(e.pointerId);
+      const move = ev => {
+        const delta = (horizontal ? ev.clientX : ev.clientY) - start;
+        if (!dragged && Math.abs(delta) < 8) return;
+        dragged = true;
+        row.classList.add("dragging");
+        const shift = Math.round(delta / size);
+        const to = Math.max(0, Math.min(peek.length - 1, idx + shift));
+        if (to !== from) {
+          peek.splice(to, 0, peek.splice(from, 1)[0]);
+          list.insertBefore(row, list.children[to + (to > from ? 1 : 0)] || null);
+          from = to;
+        }
+      };
+      const up = () => {
+        row.removeEventListener("pointermove", move);
+        row.removeEventListener("pointerup", up);
+        if (!dragged) {
+          if (!item.discard && peek.filter(x => x.discard).length >= 2) return;
+          item.discard = !item.discard;
+        }
+        renderPeek();
+      };
+      row.addEventListener("pointermove", move);
+      row.addEventListener("pointerup", up);
+    });
+    list.appendChild(row);
+  });
+}
+$("peekBackBtn").onclick = () => { $("peekOverlay").hidden = true; peek = null; };
+$("peekOverlay").addEventListener("click", e => {
+  if (e.target === $("peekOverlay")) { $("peekOverlay").hidden = true; peek = null; }
+});
+$("peekConfirmBtn").onclick = () => {
+  if (!peek) return;
+  snapshot();
+  fight.lifePool.splice(fight.lifePool.length - peek.length, peek.length);
+  const kept = peek.filter(x => !x.discard).map(x => x.card);
+  fight.discarded = fight.discarded || [];
+  peek.filter(x => x.discard).forEach(x => fight.discarded.push(x.card));
+  fight.lifePool.push(...kept.reverse()); // pierwsza na liście = wierzch talii
+  fight.log.push({ k: "logPeek",
+                   vars: { n: peek.length, d: peek.filter(x => x.discard).length } });
+  peek = null;
+  $("peekOverlay").hidden = true;
+  if (navigator.vibrate) navigator.vibrate(25);
   renderFight(); save();
 };
 

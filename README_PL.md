@@ -50,9 +50,12 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
    - **„+” w dolnej połowie talii** = dodanie karty do puli (losowana
      z rezerwy i wtasowywana w pulę; pomyłkę cofa „Cofnij”).
      Gdy rezerwa jest pusta, „+” jest nieaktywny.
-   - **„Zakończ walkę”** jest w nagłówku, obok „Cofnij”, i pyta o potwierdzenie —
-     chyba że pula życia potwora jest już pusta: wtedy kończy od razu, a ten sam
-     przycisk zajmuje też całą górną połowę pustej talii.
+   - **„Przegrana”** w nagłówku pokazuje rozstrzygnięcie walki: przy puli
+     życia 1 to odpędzenie potwora, przy 2+ całkowita porażka. Gdy pula jest
+     pusta, górna połowa talii dzieli się na **„Pokonanie potwora”** (lewa)
+     i **„Odpędzenie potwora”** (prawa). Każde rozstrzygnięcie pokazuje
+     instrukcję krok po kroku; kliknięcie w nią wraca na ekran główny,
+     a „Cofnij” wraca do walki.
      Po zakończeniu na ekranie głównym jest przycisk **„Wznów walkę”**, który
      wraca do tej samej walki (z historią cofania), dopóki nie rozpoczniesz nowej.
 4. Karta specjalna odkryta przy ataku = atak specjalny o danym numerze

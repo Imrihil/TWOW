@@ -122,7 +122,8 @@
   .fighthead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
   .fighthead .meta{color:var(--muted); font-size:14px}
   .fighthead .actions{display:flex; gap:8px}
-  #endBtn{border-color:var(--accent2); color:#e8a49a}
+  #endBtn{border-color:var(--accent2); color:#e8a49a; padding:7px 12px; font-size:13px; font-weight:700}
+  body.focus #endBtn{padding:7px 8px}
   .banner{border:1px solid var(--line); background:#1d1712; border-radius:12px;
           padding:12px 14px; font-size:clamp(15px,4vw,18px); line-height:1.4; margin-bottom:14px}
   .banner b{color:var(--accent)}
@@ -197,6 +198,8 @@
   body.focus .zone.top .zone-label{top:1.2vh}
   body.focus .zone.bottom .zone-label{bottom:1.2vh}
   .zone:disabled{cursor:default}
+  .zone:disabled .zone-label{display:none}
+  [hidden]{display:none !important}
   /* dolna połowa talii = dodawanie karty; sam „+” jest duży i półprzezroczysty */
   .addzone{position:absolute; left:0; right:0; bottom:0; height:50%; width:100%;
            background:transparent; border:0; border-radius:0; padding:0; z-index:2;
@@ -259,11 +262,21 @@
   .peek-row.dragging .mini-card{border-color:var(--accent)}
   .peek-row.drop-target .mini-card{border-color:var(--good);
     box-shadow:0 0 0 3px rgba(125,160,92,.55)}
-  .endzone{position:absolute; left:0; right:0; top:0; height:50%; width:100%;
+  .endzone{position:absolute; top:0; height:50%; width:50%;
            background:rgba(140,47,38,.28); border:0; border-bottom:2px dashed var(--line);
            border-radius:0; padding:10px; z-index:2;
            display:flex; align-items:center; justify-content:center; text-align:center;
-           font-size:clamp(18px,5vw,26px); font-weight:800; color:#f3d9d2}
+           font-size:clamp(15px,4.2vw,23px); font-weight:800; color:#f3d9d2}
+  .endzone.left{left:0; background:rgba(125,160,92,.30);
+                 border-right:2px dashed rgba(184,168,143,.35)}
+  .endzone.right{right:0}
+  .endzone.full{width:100%; border-right:none}
+  #outcome{cursor:pointer; padding:6px 4px 24px}
+  #outcome h2{font-family:var(--font-display); margin:0 0 12px}
+  #outcome ol{margin:0; padding-left:22px; line-height:1.55}
+  #outcome li{margin:8px 0}
+  #outcome .tech{margin-top:18px; text-align:center; color:var(--muted);
+                 font-size:14px; line-height:1.5}
   .endzone:active{background:rgba(140,47,38,.5)}
   .placeholder{height:100%; display:flex; flex-direction:column}
   .placeholder .half{position:relative; height:50%; color:var(--muted)}
@@ -290,7 +303,7 @@
   body.focus h1{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   @media (max-width:460px){
     body.focus .langswitch button{padding:7px 9px}
-    body.focus #undoBtn{padding:7px 8px}
+    body.focus #undoBtn, body.focus #endBtn{padding:7px 8px}
   }
   @media (max-width:340px){
     body.focus .langswitch{display:none}
@@ -362,6 +375,7 @@
     <h1 data-i18n="heading">Wiedźmin: Stary Świat</h1>
     <div class="topactions">
       <button type="button" id="undoBtn" data-i18n="undo" hidden>↩ Cofnij</button>
+      <button type="button" id="endBtn" hidden>🏁 Przegrana</button>
       <div class="langswitch" id="langSwitch" role="group" aria-label="Language / Język"></div>
       <button type="button" id="fsBtn" aria-label="Pełny ekran"></button>
     </div>
@@ -430,7 +444,6 @@
     <div class="fighthead">
       <div class="meta" id="fightMeta"></div>
       <div class="actions">
-        <button type="button" id="endBtn" data-i18n="end">🏁 Zakończ walkę</button>
       </div>
     </div>
     <div class="banner" id="banner"></div>
@@ -453,6 +466,8 @@
        „+” w dolnej połowie talii = dodaj kartę do puli życia.</p>
     <div class="log" id="log"></div>
   </section>
+
+  <section id="outcome" hidden></section>
 </div>
 
 <!-- ============ POPUP TROLLA ============ -->
@@ -571,6 +586,7 @@ const ROMAN = ["I", "II", "III"];
 let fight = null;      // { lifePool:[], reserve:[], revealed:null|{card,kind,attack}, log:[], trail }
 let history = [];      // migawki do cofania
 let paused = false;    // walka zakończona przyciskiem, ale możliwa do wznowienia z ekranu głównego
+let outcomeKind = null; // wybrane rozstrzygnięcie walki (strona podsumowania)
 let confirmAction = null;
 let wakeLock = null;
 
@@ -600,7 +616,7 @@ function buildDeck(hp) {
 function snapshot() { history.push(JSON.stringify(fight)); if (history.length > 60) history.shift(); }
 function save() {
   try {
-    localStorage.setItem("witcher-fight", JSON.stringify({ settings, fight, history, paused }));
+    localStorage.setItem("witcher-fight", JSON.stringify({ settings, fight, history, paused, outcomeKind }));
   } catch (e) { /* tryb prywatny itp. — gra działa dalej bez zapisu */ }
 }
 function restore() {
@@ -615,6 +631,7 @@ function restore() {
     if (!I18N[settings.lang])
       settings.lang = (navigator.language || "pl").startsWith("pl") ? "pl" : "en";
     fight = data.fight || null;
+    outcomeKind = data.outcomeKind || null;
     if (fight) { // starsze zapisy: treść kart jako sam polski tekst
       const byPl = new Map(BASIC_CARDS.flatMap(c => [[c.charge.pl, c.charge], [c.bite.pl, c.bite]]));
       const fix = card => { for (const side of ["charge", "bite"])
@@ -673,7 +690,46 @@ const I18N = {
     poolInfoTrail: "Talia walki: przy puli 10–15 kart 12 zwykłych + 4 specjalne = 16, " +
       "przy puli 17–19 kart 16 zwykłych + 4 specjalne = 20. " +
       "W rezerwie do dokładania kart są też karty spoza talii.",
-    undo: "↩ Cofnij", end: "🏁 Zakończ walkę",
+    undo: "↩ Cofnij", end: "🏁 Przegrana",
+    outcomeWin: "🏆 Pokonanie potwora",
+    outcomeDriven: "💨 Odpędzenie potwora",
+    outcomeDefeat: "💀 Całkowita porażka",
+    outcomeWinSteps: [
+      "Weź kartę potwora i <b>2 złota</b>.",
+      "Odwróć kartę i przeczytaj opis walki (możesz na głos).",
+      "Przesuń się o 1 pole na torze trofeów i ponieś <b>zmęczenie</b>: usuń z gry tyle kart akcji (z talii, ręki i stosu odrzuconych), ile wynosi wartość zmęczenia na nowym polu.",
+      "Wsuń kartę potwora pod planszę gracza tak, by zdolność trofeum była widoczna.",
+      "<b>Wystaw nowego potwora</b> (kroki poniżej).",
+    ],
+    outcomeDrivenSteps: [
+      "Zostałeś znokautowany, ale pula życia potwora spadła do 1 lub 0 — potwór ucieka.",
+      "Zyskaj <b>2 złota</b>.",
+      "Odrzuć kartę i żeton potwora.",
+      "Dodaj <b>kartę akcji o koszcie 0</b> na swój stos odrzuconych: weź ją z odkrytej puli i uzupełnij pulę; jeśli w puli nie ma karty o koszcie 0, odkrywaj karty z wierzchu talii akcji, aż trafisz na kartę o koszcie 0 — ją połóż na <b>swoim</b> stosie kart odrzuconych, a pozostałe odkryte karty odrzuć na wspólny stos odrzuconych.",
+      "<b>Wystaw nowego potwora</b> (kroki poniżej).",
+    ],
+    outcomeDefeatSteps: [
+      "Zostałeś znokautowany, a w puli życia potwora zostały co najmniej 2 karty.",
+      "Weź <b>1 żeton tropu</b> terenu potwora (jeśli jeszcze takiego nie masz).",
+      "Dodaj <b>kartę akcji o koszcie 0</b> na swój stos odrzuconych: weź ją z odkrytej puli i uzupełnij pulę; jeśli w puli nie ma karty o koszcie 0, odkrywaj karty z wierzchu talii akcji, aż trafisz na kartę o koszcie 0 — ją połóż na <b>swoim</b> stosie kart odrzuconych, a pozostałe odkryte karty odrzuć na wspólny stos odrzuconych.",
+      "W tej turze w fazie III dobierasz <b>do 2 kart</b>.",
+      "Potwór zostaje na planszy i przy kolejnej walce zaczyna z pełną pulą życia.",
+    ],
+    outcomeCommon: [
+      "Potasuj wszystkie karty walki potwora w nową talię.",
+      "Potasuj swoje karty akcji z talii, stosu odrzuconych i ręki w nową talię, po czym przejdź do fazy III swojej tury.",
+      "Podnieś poziom tarczy do poziomu obrony.",
+    ],
+    outcomeSpawnTitle: "Wystawienie nowego potwora:",
+    outcomeSpawn: ({ level, trail }) => [
+      `Wylosuj żeton potwora <b>poziomu ${level}</b>.`,
+      "Gracze odrzucają żetony tropów i zadania tropów tego potwora" +
+        (trail ? " oraz żetony jego słabości (wracają do puli i są tasowane)" : "") + ".",
+      "Dobierz nowy żeton lokacji tego samego terenu, a dopiero potem odrzuć obecny żeton lokacji — dzięki temu nowy potwór nie pojawi się w tym samym miejscu co poprzedni.",
+      "Połóż kartę nowego potwora na planszy i ustaw jego figurkę na lokacji wskazanej przez żeton terenu.",
+    ],
+    outcomeCommonTitle: "Niezależnie od wyniku:",
+    outcomeTech: "Kliknij w dowolne miejsce tej instrukcji, aby wrócić na ekran główny. Przycisk „Cofnij” wraca do walki.",
     poolCap: "Pula życia potwora", revealedCap: "Odkryta karta",
     hintApp: "Talia walki: <b>👁 w górnej połowie</b> = podejrzyj karty z wierzchu (eliksir, szkoła Żmii), " +
       "<b>„+” w dolnej połowie</b> = dodaj kartę do puli życia.<br>" +
@@ -771,7 +827,46 @@ const I18N = {
     poolInfoTrail: "Fight deck: for a pool of 10–15 cards, 12 regular + 4 special = 16; " +
       "for a pool of 17–19 cards, 16 regular + 4 special = 20. " +
       "The reserve for adding cards also holds cards from outside the deck.",
-    undo: "↩ Undo", end: "🏁 End fight",
+    undo: "↩ Undo", end: "🏁 Defeat",
+    outcomeWin: "🏆 Defeating the Monster",
+    outcomeDriven: "💨 Driving the Monster Away",
+    outcomeDefeat: "💀 Complete Defeat",
+    outcomeWinSteps: [
+      "Take the Monster Card and gain <b>2 Gold</b>.",
+      "Turn the card over and read the fight description (you may read it out loud).",
+      "Move up by 1 on the Trophy Track and suffer <b>Fatigue</b>: trash as many Action Cards (from your deck, hand and discard pile) as the Fatigue value on your new spot.",
+      "Slide the Monster Card under your Player Board so the Trophy ability is visible.",
+      "<b>Spawn a new Monster</b> (steps below).",
+    ],
+    outcomeDrivenSteps: [
+      "You were knocked out, but the Monster's Life Pool dropped to 1 or 0 — it flees.",
+      "Gain <b>2 Gold</b>.",
+      "Discard the Monster Card and Token.",
+      "Add a <b>0-cost Action Card</b> to your discard pile: take it from the revealed pool and replenish the pool; if the pool has no 0-cost card, reveal cards from the top of the Action Deck until you find a 0-cost card — put that one on <b>your</b> discard pile and the other revealed cards on a common discard pile.",
+      "<b>Spawn a new Monster</b> (steps below).",
+    ],
+    outcomeDefeatSteps: [
+      "You were knocked out with at least 2 cards left in the Monster's Life Pool.",
+      "Take <b>1 Trail Token</b> matching the Monster's terrain (if you do not already have one).",
+      "Add a <b>0-cost Action Card</b> to your discard pile: take it from the revealed pool and replenish the pool; if the pool has no 0-cost card, reveal cards from the top of the Action Deck until you find a 0-cost card — put that one on <b>your</b> discard pile and the other revealed cards on a common discard pile.",
+      "This turn, in Phase III, draw <b>up to 2 cards</b> only.",
+      "The Monster stays on the board and starts the next fight against it with a full Life Pool.",
+    ],
+    outcomeCommon: [
+      "Shuffle all Monster Fight Cards together to form a new deck.",
+      "Shuffle your Action Cards from your deck, discard pile and hand together to form a new deck, then proceed to Phase III of your turn.",
+      "Raise your Shield level up to your Defense level.",
+    ],
+    outcomeSpawnTitle: "Spawning a new Monster:",
+    outcomeSpawn: ({ level, trail }) => [
+      `Draw a random Monster Token of <b>level ${level}</b>.`,
+      "Players discard the Trail Tokens and Trail Quests of this Monster" +
+        (trail ? " and its Weakness Tokens (they return to the pool and are shuffled)" : "") + ".",
+      "Draw a new Location Token of the same terrain, and only then discard the current Location Token — so the new Monster does not appear in the same place as the previous one.",
+      "Place the new Monster's card on the board and its miniature at the location shown by the terrain token.",
+    ],
+    outcomeCommonTitle: "Regardless of the outcome:",
+    outcomeTech: "Tap anywhere on these instructions to return to the main screen. The “Undo” button returns to the fight.",
     poolCap: "Monster life pool", revealedCap: "Revealed card",
     hintApp: "Fight deck: <b>👁 in the top half</b> = peek at cards from the top (potion, Viper school), " +
       "<b>“+” in the bottom half</b> = add a card to the life pool.<br>" +
@@ -889,6 +984,7 @@ function renderSetup() {
     b.classList.toggle("last", Number(b.dataset.hp) === settings.hp));
   $("resumeBtn").hidden = !fight;
   $("undoBtn").hidden = true; // na ekranie głównym nie ma czego cofać
+  $("endBtn").hidden = true;
   if (fight) $("resumeBtn").innerHTML =
     `${t("resume")}<span class="resume-sub">${t("resumePoolSub", { n: fight.lifePool.length })}</span>`;
 }
@@ -909,6 +1005,7 @@ function startFight(hp) {
   };
   history = [];
   paused = false;
+  outcomeKind = null;
   showFight();
   save();
   requestWakeLock();
@@ -920,7 +1017,8 @@ document.querySelectorAll(".hp-btn").forEach(btn => {
 });
 $("resumeBtn").onclick = () => {
   paused = false;
-  showFight();
+  if (outcomeKind) showOutcome(outcomeKind, false);
+  else showFight();
   save();
   requestWakeLock();
 };
@@ -1041,15 +1139,20 @@ function renderFight() {
     <div class="reserve">${t("deckReserve", { n: fight.reserve.length })}</div>`;
   $("deckCard").classList.toggle("empty", fight.lifePool.length === 0);
   $("deckCard").querySelector(".addzone")?.remove();
-  $("deckCard").querySelector(".endzone")?.remove();
+  $("deckCard").querySelectorAll(".endzone").forEach(el => el.remove());
   if (fight.lifePool.length === 0) {
-    const endZone = document.createElement("button");
-    endZone.type = "button";
-    endZone.className = "endzone";
-    endZone.id = "endZone";
-    endZone.textContent = t("end");
-    endZone.onclick = endFight; // pusta pula: bez pytania o potwierdzenie
-    $("deckCard").appendChild(endZone);
+    const obviousWin = fight.revealed && fight.revealed.kind !== "attack";
+    const zones = obviousWin
+      ? [["left full", "win", "outcomeWin"]]
+      : [["left", "win", "outcomeWin"], ["right", "driven", "outcomeDriven"]];
+    for (const [side, kind, label] of zones) {
+      const endZone = document.createElement("button");
+      endZone.type = "button";
+      endZone.className = "endzone " + side;
+      endZone.textContent = t(label);
+      endZone.onclick = () => showOutcome(kind);
+      $("deckCard").appendChild(endZone);
+    }
   }
   $("deckCard").querySelector(".peekzone")?.remove();
   if (fight.lifePool.length > 0) {
@@ -1091,6 +1194,11 @@ function renderFight() {
   $("zoneBite").onclick = () => reveal("attack", player ? "bite" : null);
 
   $("hint").innerHTML = t(settings.control === "player" ? "hintPlayer" : "hintApp");
+  $("endBtn").hidden = false;
+  $("endBtn").textContent = t(
+    fight.lifePool.length === 0 && fight.revealed && fight.revealed.kind !== "attack"
+      ? "outcomeWin"
+      : fight.lifePool.length <= 1 ? "outcomeDriven" : "end");
   $("log").innerHTML = fight.log.slice(-6).reverse()
     .map(l => `<div>${typeof l === "string" ? l : t(l.k, l.vars)}</div>`).join("");
 }
@@ -1125,6 +1233,11 @@ function reveal(kind, chosenAttack = null) {
 $("undoBtn").onclick = () => {
   if (!history.length) return;
   fight = JSON.parse(history.pop());
+  if (outcomeKind) {
+    outcomeKind = null;
+    $("outcome").hidden = true;
+    $("fight").hidden = false;
+  }
   renderFight(); save();
 };
 
@@ -1336,14 +1449,52 @@ $("confirmBtn").onclick = () => {
 function endFight() {
   paused = true;
   $("fight").hidden = true;
+  $("outcome").hidden = true;
   $("setup").hidden = false;
+  $("undoBtn").hidden = true;
   renderSetup(); save();
   if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
 }
+let outcomeOpenedAt = 0;
+function showOutcome(kind, snap = true) {
+  outcomeOpenedAt = performance.now();
+  if (snap) snapshot(); // „Cofnij” wraca do walki
+  outcomeKind = kind;
+  const title = kind === "win" ? "outcomeWin"
+              : kind === "driven" ? "outcomeDriven" : "outcomeDefeat";
+  const steps = kind === "win" ? "outcomeWinSteps"
+              : kind === "driven" ? "outcomeDrivenSteps" : "outcomeDefeatSteps";
+  const list = items => `<ol>${items.map(x => `<li>${x}</li>`).join("")}</ol>`;
+  const lvl = fight.level || levelForHp(settings.hp);
+  const newLvl = kind === "win" ? Math.min(3, lvl + 1) : lvl;
+  const spawn = kind === "defeat" ? "" :
+    `<p style="margin:16px 0 4px"><b>${t("outcomeSpawnTitle")}</b></p>` +
+    list(t("outcomeSpawn", { level: ["I", "II", "III"][newLvl - 1], trail: settings.trail }));
+  $("outcome").innerHTML = `<h2>${t(title)}</h2>${list(t(steps))}` + spawn +
+    `<p style="margin:16px 0 4px"><b>${t("outcomeCommonTitle")}</b></p>` +
+    list(t("outcomeCommon")) +
+    `<p class="tech">${t("outcomeTech")}</p>`;
+  $("fight").hidden = true;
+  $("setup").hidden = true;
+  $("outcome").hidden = false;
+  $("undoBtn").hidden = false;
+  $("undoBtn").disabled = false;
+  $("endBtn").hidden = true;
+  save();
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  if ($("outcome").hidden) return;
+  if (performance.now() - outcomeOpenedAt < 50) return; // klik otwierający panel
+  if (e.clientY <= document.querySelector(".topbar").getBoundingClientRect().bottom) return;
+  endFight();
+});
 $("endBtn").onclick = () => {
-  // pusta pula życia: walka i tak jest rozstrzygnięta, bez pytania
-  if (!fight || fight.lifePool.length === 0) { endFight(); return; }
-  openConfirm(t("endTitle"), t("endText"), t("endConfirm"), endFight);
+  if (!fight) return;
+  if (fight.lifePool.length === 0 && fight.revealed && fight.revealed.kind !== "attack")
+    showOutcome("win");
+  else // przegrana: pula 0–1 = odpędzenie, pula 2+ = całkowita porażka
+    showOutcome(fight.lifePool.length <= 1 ? "driven" : "defeat");
 };
 
 /* tryb pełnoekranowy: maksymalizuje okno i zostawia tylko talię i karty

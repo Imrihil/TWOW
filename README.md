@@ -51,10 +51,12 @@ description is read from the large monster card.
    - **"+" in the bottom half of the deck** = add a card to the pool
      (drawn from the reserve and shuffled into the pool; "Undo" fixes
      mistakes). When the reserve is empty, "+" is inactive.
-   - **"End fight"** sits in the header, next to "Undo", and asks for
-     confirmation — unless the monster's life pool is already empty: then
-     it ends immediately, and the same button also occupies the whole top
-     half of the empty deck. After ending, the main screen has a
+   - **"Defeat"** in the header shows the fight outcome: with 1 card left
+     in the life pool it is driving the monster away, with 2+ a complete
+     defeat. When the pool is empty, the top half of the deck splits into
+     **"Defeating the Monster"** (left) and **"Driving the Monster Away"**
+     (right). Each outcome shows step-by-step instructions; tapping them
+     returns to the main screen, "Undo" returns to the fight. After ending, the main screen has a
      **"Resume fight"** button that returns to the same fight (with its
      undo history) until you start a new one.
 4. A special card revealed during an attack = the special attack with that

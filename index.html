@@ -313,6 +313,9 @@
   html:has(body.focus){height:100%}
   body.focus{padding:0; overflow:hidden; height:100%}
   body.focus .wrap{max-width:none; height:100dvh; display:flex; flex-direction:column}
+  /* instrukcja po walce ma się przewijać także na pełnym ekranie */
+  body.focus:has(#outcome:not([hidden])){overflow-y:auto; height:auto}
+  body.focus:has(#outcome:not([hidden])) .wrap{height:auto; min-height:100dvh; display:block}
   body.focus .topbar{margin:0}
   body.focus .sub, body.focus .fighthead, body.focus .banner,
   body.focus .hint, body.focus .log, body.focus .slot .cap{display:none}

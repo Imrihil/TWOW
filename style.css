@@ -304,8 +304,8 @@
   body.focus{padding:0; overflow:hidden; height:100%}
   body.focus .wrap{max-width:none; height:100dvh; display:flex; flex-direction:column}
   /* instrukcja po walce ma się przewijać także na pełnym ekranie */
-  body.focus:has(#outcome:not([hidden])){overflow-y:auto; height:auto}
-  body.focus:has(#outcome:not([hidden])) .wrap{height:auto; min-height:100dvh; display:block}
+  body.focus:has(#outcome:not([hidden])), body.focus:has(#info:not([hidden])){overflow-y:auto; height:auto}
+  body.focus:has(#outcome:not([hidden])) .wrap, body.focus:has(#info:not([hidden])) .wrap{height:auto; min-height:100dvh; display:block}
   body.focus .topbar{margin:0}
   body.focus .sub, body.focus .fighthead, body.focus .banner,
   body.focus .hint, body.focus .log, body.focus .slot .cap{display:none}
@@ -430,3 +430,8 @@
   .sticky-start .start{margin-top:0; box-shadow:0 8px 24px rgba(0,0,0,.55)}
   #exitParallelBtn{min-height:44px; min-width:40px; padding:7px 8px;
                    border-color:var(--accent2); color:#e8a49a; font-weight:700}
+  .rule-sep{display:flex; align-items:center; gap:10px; margin:18px 0 8px}
+  .rule-sep::before,.rule-sep::after{content:""; flex:1; border-top:1px solid #6b5a33}
+  .rule-sep span{font-size:20px; line-height:1}
+  .rule-items{list-style:none; margin:0; padding:0}
+  .rule-items li{margin:8px 0}

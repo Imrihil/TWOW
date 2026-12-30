@@ -1,10 +1,26 @@
 "use strict";
-/* Tryb równoległy (4+ graczy): strona zasad i instrukcje faz I/II/III.
+/* Tryb równoległy (dowolna liczba graczy, polecany 4+): strona zasad i instrukcje faz I/II/III.
    Przyciski faz w górnym pasku; kliknięcie prawej części ekranu (ok. 25%,
    ze strzałką przy krawędzi) przechodzi dalej — tak samo na podsumowaniu walki. */
 
 let infoKind = null; // "rules" | 1 | 2 | 3
-const infoList = items => `<ol>${items.map(x => `<li>${x}</li>`).join("")}</ol>`;
+/* Kroki kolejno numerowane; bloki {icon, items} to zasady uniwersalne —
+   oddzielone kreską z ikoną, bez numerów, numeracja kroków trwa dalej. */
+function infoList(items) {
+  let html = "", n = 0, open = false;
+  for (const x of items) {
+    if (typeof x === "string") {
+      if (!open) { html += `<ol start="${n + 1}">`; open = true; }
+      html += `<li>${x}</li>`; n++;
+    } else {
+      if (open) { html += "</ol>"; open = false; }
+      html += `<div class="rule-sep"><span>${x.icon}</span></div>` +
+        `<ul class="rule-items">${x.items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+    }
+  }
+  if (open) html += "</ol>";
+  return html;
+}
 const infoSection = (title, steps) =>
   `<h2>${t(title)}</h2>${infoList(t(steps))}`;
 
@@ -55,7 +71,10 @@ function hideInfo() {
   renderSetup();
 }
 document.querySelectorAll("#phaseSwitch button").forEach(b =>
-  b.onclick = () => showInfo(Number(b.dataset.phase)));
+  b.onclick = () => {
+    settings.parallel = true; save(); renderExitParallel();
+    showInfo(Number(b.dataset.phase));
+  });
 $("linkParallel").onclick = e => { e.preventDefault(); showInfo("rules"); };
 
 /* „Dalej”: kliknięcie prawej ćwiartki ekranu (poniżej paska, poza stopką

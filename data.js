@@ -120,15 +120,15 @@ const I18N = {
     outcomeDefeatParallel: "Prywatny potwór zostaje przy Tobie i przy kolejnej walce zaczyna z pełną pulą życia.",
     outcomeCost0Parallel: "Dodaj <b>kartę akcji o koszcie 0</b> na swój stos odrzuconych: dociągnij 3 karty o koszcie 0 z talii, wybierz 1, a pozostałe odrzuć.",
     outcomeTech: "Kliknij prawą część ekranu, aby wrócić na ekran główny. Przycisk „Cofnij” wraca do walki.",
-    parallelLink: "Zasady trybu równoległego",
+    parallelLink: "Zasady trybu równoległego", homeRule: "Zasady domowe (home rule)",
     rulesTitle: "Tryb równoległy — zasady",
-    parallelIntro: "Wariant dla dowolnej liczby graczy (także solo), szczególnie polecany przy 4+: wszyscy grają jednocześnie, więc partia mieści się w ok. 3 godzinach zamiast godziny na gracza. Walki każdy rozgrywa na własnym telefonie. Przyciski I / II / III pokazują instrukcję fazy; kliknięcie prawej części ekranu przechodzi dalej.",
+    parallelIntro: "Wariant dla dowolnej liczby graczy (także solo), szczególnie polecany przy 4+: wszyscy grają jednocześnie, więc partia powinna zmieścić się w 90–120 minutach zamiast godziny na gracza. Walki każdy rozgrywa na własnym telefonie. Przyciski I / II / III pokazują instrukcję fazy; kliknięcie prawej części ekranu przechodzi dalej.",
     prepTitle: "Przygotowanie",
     prepSteps: [
       "Przygotujcie grę jak w grze podstawowej, z poniższymi zmianami.",
-      "Każdy gracz dobiera znacznik w swoim kolorze (deluxe: nieużywany papierowy znacznik gracza, plastikowy na torze rankingu).",
+      "Każdy gracz dobiera znacznik postaci w swoim kolorze (deluxe: nieużywany papierowy znacznik gracza, plastikowy na torze rankingu).",
       "Nie odkrywajcie talii kart na polach III fazy ani konkretnych potworów w II fazie: zakryte talie potworów I, II i III połóżcie na polach II fazy (nie są przypisane do terenów, wierzchni potwór niewidoczny).",
-      "Na miejscach z wylosowanych żetonów terenów postawcie figurki dowolnych 3 potworów.",
+      "Na polach z wylosowanych żetonów terenów postawcie figurki dowolnych 3 potworów.",
       { icon: "🔀", items: [
         "Gdy w którejkolwiek talii (także kart akcji) zabraknie kart, przetasujcie odrzucone i utwórzcie z nich nową talię dobierania.",
       ] },
@@ -144,9 +144,9 @@ const I18N = {
     phase1Steps: [
       "Wszyscy gracze rozgrywają tę fazę jednocześnie.",
       { icon: "🎲", items: [
-        "Moneta pod figurką to stawka wieśniaków. Wejście na pole wiedźmina bez monety pod figurką: obaj możecie dołożyć monetę z banku pod figurki. Jeśli już ma monetę, możesz (nie musisz) dołożyć pod swojego.",
-        "Wejście na pole akcji pokera: możesz dołożyć monetę z banku pod figurkę, jeśli jej tam nie ma.",
-        "Przerzuty deklarujcie jednocześnie, przed zobaczeniem wyniku przeciwnika. Gracz przeciw graczowi: przed rzutem utwórzcie pulę (1 moneta spod figurki + po 1 od każdego gracza; druga moneta spod figurki do banku), zwycięzca bierze pulę. Gracz przeciw wieśniakom: moneta spod figurki idzie do wygranego, przy wygranej wieśniaków do banku. Remis: dołóżcie monetę z banku do puli i podzielcie ją po równo.",
+        "Monety pod figurką to stawka wieśniaków. Wejście na pole wiedźmina bez monet pod figurką: obaj możecie dołożyć monetę z banku pod figurki. Jeśli już ma, możesz (nie musisz) dołożyć pod swojego.",
+        "Wejście na pole akcji pokera: dołóż monetę z banku pod figurkę — także gdy już tam jest, zwiększając stawkę wieśniaków.",
+        "Przerzuty deklarujcie jednocześnie, przed zobaczeniem wyniku przeciwnika. Gracz przeciw graczowi: większa z pul spod figurek wchodzi do puli gry jako stawka wieśniaków, mniejszą odrzućcie do banku; każdy gracz dokłada po 1 monecie, zwycięzca bierze pulę. Gracz bez pary gra z wieśniakami: dokłada 1 monetę do puli spod figurki, wieśniacy dokładają drugą; pula idzie do wygranego, przy wygranej wieśniaków do banku. Remis: podzielcie pulę po równo, nadmiarową monetę zwróćcie do banku.",
       ] },
       { icon: "🃏", items: [
         "Kupowanie karty o zadanym koszcie: dociągnij 3 karty o tym koszcie z talii, wybierz 1, resztę odrzuć.",
@@ -162,15 +162,15 @@ const I18N = {
       { icon: "🏫", items: [
         "<b>Żetony słabości (Monster Trail):</b> raz w rundzie, wchodząc na pole szkoły i nie trenując, możesz dobrać losowy żeton słabości. Odrzucasz go tylko po użyciu w walce (wraca do puli), jak żeton tropu — nie po pokonaniu/odpędzeniu potwora tego terenu przez innego gracza."
       ] },
-      "Po skończeniu I fazy (karty mogą zostać na ręce) połóż znacznik na akcji II fazy: talii potworów I/II/III, eksploracji miasta/dziczy albo medytacji. Znacznik walki tylko stojąc na miejscu potwora.",
-      "Gdy wszyscy położą znaczniki, gracz z monetą pod figurką i monetą w swojej puli złota musi znaleźć partnera do pokera. Bez monety w puli złota odrzuca monetę spod figurki do banku. Przy nieparzystej liczbie jeden gra standardowo z wieśniakami (kontroluje ich niezależny gracz; dołóżcie drugą monetę wieśniaków).",
+      "Po skończeniu I fazy (karty mogą zostać na ręce) połóż znacznik postaci na akcji II fazy: na talii potworów I/II/III, eksploracji miasta/dziczy albo medytacji. Znacznik na talii potworów możesz położyć tylko, stojąc na polu z potworem.",
+      "Gdy wszyscy położą znaczniki, gracz z monetami pod figurką i monetą w swojej puli złota musi znaleźć partnera do pokera. Bez monety w puli złota odrzuca monety spod figurki do banku. Przy nieparzystej liczbie jeden gra standardowo z wieśniakami (kontroluje ich niezależny gracz).",
       "Po pokerze: przeczytanie odłożonych kart zadań, potem faza II.",
     ],
     phase2Title: "Faza II — walka, eksploracja, medytacja",
     phase2Steps: [
       "Każdy rozgrywa akcję wybraną znacznikiem w I fazie. W pary dobierajcie się wg uznania, niezależnie od akcji — partner może kontrolować potwora w walce albo czytać kartę eksploracji. Pary mogą zostać takie jak w pokerze, ale jeśli to możliwe, unikajcie łączenia dwóch walczących graczy — oszczędza to czas.",
       { icon: "⚔️", items: [
-        "Walka: skończ ruch na dowolnym z 3 miejsc potworów; talia wybrana znacznikiem w I fazie jest wiążąca. Możesz walczyć ze swoim prywatnym potworem tego poziomu albo wylosować potwora z dołu talii. Żetony tropu i słabości działają tylko na polu o tym samym terenie.",
+        "Walka: skończ ruch na dowolnym z 3 pól z potworami; talia wybrana znacznikiem w I fazie jest wiążąca. Możesz walczyć ze swoim prywatnym potworem tego poziomu albo wylosować potwora z dołu talii. Żetony tropu i słabości działają tylko na polu o tym samym terenie.",
         "Walka solo z aplikacją albo w parze — partner kontroluje potwora (opcja „Gracz” w opcjach gry).",
       ] },
       { icon: "🗺️", items: [
@@ -183,7 +183,7 @@ const I18N = {
     ],
     phase3Title: "Faza III — dobór i zakup kart",
     phase3Steps: [
-      "Usuńcie miejsca potworów pokonanych/odpędzonych przez co najmniej jednego gracza i wylosujcie nowe dla tych terenów.",
+      "Usuńcie potwory z pól, na których zostały pokonane lub odpędzone przez co najmniej jednego gracza, i wylosujcie nowe pola dla tych terenów.",
       "Każdy dobiera 3 karty (z modyfikacjami z wcześniejszych faz).",
       "Połóżcie przed każdym graczem 1 losową kartę z talii kart akcji. Zakup obowiązkowy: kup ją ze zniżką −1 (min. 0) albo dobierz kolejne 2.",
       "Kup 1 z 3 (bez zniżki) albo dobierz kolejne 3.",
@@ -336,13 +336,13 @@ const I18N = {
     outcomeDefeatParallel: "A private monster stays with you and starts the next fight against it with a full Life Pool.",
     outcomeCost0Parallel: "Add a <b>cost 0 action card</b> to your discard pile: draw 3 cost 0 cards from the deck, choose 1 and discard the rest.",
     outcomeTech: "Tap the right side of the screen to return to the main screen. The “Undo” button returns to the fight.",
-    parallelLink: "Parallel mode rules",
+    parallelLink: "Parallel mode rules", homeRule: "House rules (home rule)",
     rulesTitle: "Parallel mode — rules",
-    parallelIntro: "A variant for any number of players (solo included), especially recommended with 4+: everyone plays at once, so the game fits in about 3 hours instead of an hour per player. Each player fights on their own phone. The I / II / III buttons show the phase instructions; tapping the right side of the screen moves on.",
+    parallelIntro: "A variant for any number of players (solo included), especially recommended with 4+: everyone plays at once, so the game should fit in 90–120 minutes instead of an hour per player. Each player fights on their own phone. The I / II / III buttons show the phase instructions; tapping the right side of the screen moves on.",
     prepTitle: "Setup",
     prepSteps: [
       "Set up the game as in the base game, with the changes below.",
-      "Each player takes a marker in their color (deluxe: an unused cardboard marker, the plastic one on the ranking track).",
+      "Each player takes a character marker in their color (deluxe: an unused cardboard marker, the plastic one on the ranking track).",
       "Do not reveal the card decks on the phase III spaces or specific monsters in phase II: place the face-down level I, II and III monster decks on the phase II spaces (not tied to terrains, top monster hidden).",
       "On the spaces from the drawn terrain tokens, place any 3 monster miniatures.",
       { icon: "🔀", items: [
@@ -360,9 +360,9 @@ const I18N = {
     phase1Steps: [
       "All players play this phase simultaneously.",
       { icon: "🎲", items: [
-        "The coin under a miniature is the villagers' stake. Entering a space with a witcher who has no coin under their miniature: both of you may place a bank coin under your miniatures. If they already have one, you may (not must) place one under yours.",
-        "Entering a poker action space: you may place a bank coin under your miniature if there is none.",
-        "Declare rerolls simultaneously, before seeing your opponent's result. Player vs player: form the pool before rolling (1 coin from under a miniature + 1 from each player; the second coin from under a miniature goes to the bank); the winner takes the pool. Player vs villagers: the coin from under the miniature goes to the winner, or to the bank if the villagers won. Tie: add a bank coin to the pool and split it equally.",
+        "The coins under a miniature are the villagers' stake. Entering a space with a witcher who has no coins under their miniature: both of you may place a bank coin under your miniatures. If they already have some, you may (not must) place one under yours.",
+        "Entering a poker action space: place a bank coin under your miniature — even if there is already one, increasing the villagers' stake.",
+        "Declare rerolls simultaneously, before seeing your opponent's result. Player vs player: the larger of the piles from under your miniatures enters the pool as the villagers' stake, discard the smaller to the bank; each player adds 1 coin, the winner takes the pool. A player without a pair plays the villagers: they add 1 coin to the pile from under the miniature, the villagers add another; the pool goes to the winner, or to the bank if the villagers won. Tie: split the pool equally and return the excess coin to the bank.",
       ] },
       { icon: "🃏", items: [
         "Buying a card of a given cost: draw 3 cards of that cost from the deck, choose 1, discard the rest.",
@@ -378,15 +378,15 @@ const I18N = {
       { icon: "🏫", items: [
         "<b>Weakness tokens (Monster Trail):</b> once per round, entering a school space without training, you may draw a random weakness token. Discard it only after using it in a fight (it returns to the pool), like a trail token — not when another player defeats/drives away a monster of that terrain."
       ] },
-      "After phase I (cards may stay in hand), place your marker on a phase II action: level I/II/III monster deck, city/wilderness exploration, or meditation. A fight marker only while standing on a monster space.",
-      "Once all markers are placed, a player with a coin under their miniature and a coin in their gold pool must find a poker partner. With no coin in their gold pool, they discard the coin from under their miniature to the bank. With an odd number, one plays a standard game vs the villagers (controlled by an independent player; add a second villagers' coin).",
+      "After phase I (cards may stay in hand), place your character marker on a phase II action: on the level I/II/III monster deck, city/wilderness exploration, or meditation. You may place it on a monster deck only while standing on a space with a monster.",
+      "Once all markers are placed, a player with coins under their miniature and a coin in their gold pool must find a poker partner. With no coin in their gold pool, they discard the coins from under their miniature to the bank. With an odd number, one plays a standard game vs the villagers (controlled by an independent player).",
       "After poker: set-aside quest cards are read, then phase II.",
     ],
     phase2Title: "Phase II — fight, exploration, meditation",
     phase2Steps: [
       "Each player takes the action chosen with their marker in phase I. Pair up as you like, regardless of actions — your partner can control the monster in a fight or read your exploration card. Pairs may stay as they were in poker, but if possible avoid pairing two fighting players — it saves time.",
       { icon: "⚔️", items: [
-        "Fight: end your movement on any of the 3 monster spaces; the deck chosen with your marker in phase I is binding. You may fight your private monster of that level, or draw a random monster from the bottom of the deck. Trail and weakness tokens work only on a space of the same terrain.",
+        "Fight: end your movement on any of the 3 spaces with monsters; the deck chosen with your marker in phase I is binding. You may fight your private monster of that level, or draw a random monster from the bottom of the deck. Trail and weakness tokens work only on a space of the same terrain.",
         "Fight solo with the app, or in a pair — your partner controls the monster (“Player” option in the game options).",
       ] },
       { icon: "🗺️", items: [
@@ -399,7 +399,7 @@ const I18N = {
     ],
     phase3Title: "Phase III — drawing and buying cards",
     phase3Steps: [
-      "Remove the spaces of monsters defeated/driven away by at least one player; draw new ones for those terrains.",
+      "Remove monsters from the spaces where they were defeated or driven away by at least one player, and draw new spaces for those terrains.",
       "Each player draws 3 cards (with modifiers from earlier phases).",
       "Place 1 random action card in front of each player. Buying is mandatory: buy it at −1 (min. 0) or draw 2 more.",
       "Buy 1 of the 3 (no discount) or draw 3 more.",

@@ -99,7 +99,7 @@ during a fight (if the browser allows it).
 ## Parallel mode
 
 A house variant for any number of players (solo included), especially
-recommended with 4 or more, so the game fits in about 3 hours: everyone
+recommended with 4 or more, so the game fits in 90–120 minutes: everyone
 plays phases simultaneously and fights monsters in this app. The I / II / III
 buttons in the top bar show each phase's instructions, and the full rules
 (setup, goal, phases) are under "Parallel mode rules" in the footer.

@@ -79,6 +79,8 @@
   body{padding-bottom:64px}
   body.focus .links-footer{display:none}
   .links-footer a{color:var(--accent)}
+  .links-footer .home-rule{margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+  .links-footer .home-rule span{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
   .discard-list{max-height:58dvh; overflow:auto; margin-top:12px; display:grid;
                 grid-template-columns:repeat(auto-fit,var(--mini-w)); gap:10px;
                 justify-content:center}

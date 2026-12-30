@@ -98,7 +98,7 @@ Dodatki: przycisk „Cofnij” na pomyłki, stan walki zapisywany w przeglądarc
 ## Tryb równoległy
 
 Wariant domowy dla dowolnej liczby graczy (także solo), szczególnie
-polecany przy 4 i więcej, żeby partia mieściła się w ok. 3 godzinach:
+polecany przy 4 i więcej, żeby partia mieściła się w 90–120 minutach:
 wszyscy rozgrywają fazy jednocześnie, a walki z potworami toczą w tej
 aplikacji. Przyciski I / II / III w górnym pasku pokazują instrukcję każdej
 fazy, a pełne zasady (przygotowanie, cel, fazy) są w stopce pod „Zasady

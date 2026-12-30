@@ -116,6 +116,9 @@ const I18N = {
       "Połóż kartę nowego potwora na planszy i ustaw jego figurkę na lokacji wskazanej przez żeton terenu.",
     ],
     outcomeCommonTitle: "Niezależnie od wyniku:",
+    outcomeDrivenParallel: "Odrzuć kartę potwora (prywatnego też); figurka i żeton terenu zostają na mapie do fazy III. Użyte w walce żetony tropu i słabości odrzucasz; pozostali gracze swoich nie odrzucają.",
+    outcomeDefeatParallel: "Prywatny potwór zostaje przy Tobie i przy kolejnej walce zaczyna z pełną pulą życia.",
+    outcomeCost0Parallel: "Dodaj <b>kartę akcji o koszcie 0</b> na swój stos odrzuconych: dociągnij 3 karty o koszcie 0 z talii, wybierz 1, a pozostałe odrzuć.",
     outcomeTech: "Kliknij prawą część ekranu, aby wrócić na ekran główny. Przycisk „Cofnij” wraca do walki.",
     parallelLink: "Zasady trybu równoległego",
     rulesTitle: "Tryb równoległy — zasady",
@@ -124,7 +127,7 @@ const I18N = {
     prepSteps: [
       "Przygotujcie grę jak w grze podstawowej, z poniższymi zmianami.",
       "Każdy gracz dobiera znacznik w swoim kolorze (w wersji deluxe można użyć nieużywanego papierowego znacznika gracza, a na torze rankingu położyć plastikowy).",
-      "Nie odkrywajcie talii kart na polach III fazy i nie losujcie konkretnych potworów w II fazie. Zamiast tego połóżcie zakryte talie potworów poziomu I, II i III na miejscach na potwory — tak, aby nie było widać, jaki potwór jest na wierzchu.",
+      "Nie odkrywajcie talii kart na polach III fazy i nie losujcie konkretnych potworów w II fazie. Zamiast tego połóżcie zakryte talie potworów poziomu I, II i III na polach II fazy — talie nie są przypisane do terenów, a wierzchni potwór ma być niewidoczny.",
       "Figurki dowolnych 3 potworów połóżcie na miejscach wskazanych przez wylosowane żetony terenów.",
       { icon: "🔀", items: [
         "Gdy w którejkolwiek talii (także kart akcji) zabraknie kart, przetasujcie odrzucone i utwórzcie z nich nową talię dobierania.",
@@ -133,7 +136,7 @@ const I18N = {
     goalTitle: "Cel gry",
     goalSteps: [
       { icon: "🏆", items: [
-        "Aby wygrać, gracz musi zdobyć 4 trofea, w tym co najmniej: 1 trofeum za potwora poziomu I lub wyższego, 1 za potwora poziomu II lub wyższego, 1 za potwora poziomu III oraz czwarte trofeum — za drugiego potwora poziomu III albo trofeum atrybutu.",
+        "Aby wygrać, gracz musi zdobyć 4 odrębne trofea, w tym co najmniej: 1 trofeum za potwora poziomu I lub wyższego, 1 za potwora poziomu II lub wyższego, 1 za potwora poziomu III oraz czwarte trofeum — za drugiego potwora poziomu III albo trofeum atrybutu.",
         "Na koniec rundy, w której co najmniej jeden gracz zrealizuje cel, gra się kończy, a wygrywają wszyscy gracze, którym się to udało.",
       ] },
     ],
@@ -141,13 +144,13 @@ const I18N = {
     phase1Steps: [
       "Wszyscy gracze rozgrywają tę fazę jednocześnie.",
       { icon: "🎲", items: [
-        "Moneta pod figurką wiedźmina to moneta, którą obstawiają wieśniacy. Gdy wejdziesz na pole z innym wiedźminem, który w tej rundzie jeszcze nie grał w pokera i nie ma monety pod swoją figurką — obaj możecie dołożyć monetę z banku pod swoje figurki. Jeśli ten wiedźmin już ma monetę, możesz (ale nie musisz) dołożyć monetę pod swojego wiedźmina.",
+        "Moneta pod figurką wiedźmina to moneta, którą obstawiają wieśniacy. Gdy wejdziesz na pole z innym wiedźminem, który nie ma monety pod swoją figurką — obaj możecie dołożyć monetę z banku pod swoje figurki. Jeśli ten wiedźmin już ma monetę, możesz (ale nie musisz) dołożyć monetę pod swojego wiedźmina.",
         "Po wejściu na pole akcji gry w pokera możesz dołożyć 1 monetę z banku pod swoją figurkę, jeśli jeszcze jej tam nie ma.",
-        "Przerzuty w pokerze deklarujcie w tym samym momencie, przed zobaczeniem wyniku przeciwnika. Przy całkowitym remisie obaj gracze wygrywają po 2 żetony złota. Po grze moneta spod figurki nie wraca pod figurkę — idzie do wygranego, a gdy wygrali wieśniacy, do banku.",
+        "Przerzuty w pokerze deklarujcie w tym samym momencie, przed zobaczeniem wyniku przeciwnika. Przy całkowitym remisie obaj gracze wygrywają po 2 żetony złota. Gdy gracze grają ze sobą, przed rzutem kośćmi utwórzcie pulę: 1 moneta spod figurki i po 1 monecie od każdego gracza; druga moneta spod figurki idzie do banku. Zwycięzca bierze pulę. Gdy gracz gra z wieśniakami, moneta spod figurki idzie do wygranego, a gdy wygrali wieśniacy — do banku.",
       ] },
       { icon: "🃏", items: [
         "Kupowanie karty o zadanym koszcie z puli odkrytych kart akcji: dociągnij 3 karty o wskazanym koszcie z talii, wybierz 1, a pozostałe odrzuć.",
-        "Akcja pozwalająca usunąć z gry 2 karty z odkrytego toru kart akcji daje zamiast tego zniżkę −1 przy zakupach w III fazie. Zniżka nie kumuluje się z innymi zniżkami, ale znosi się z karą +1 z III fazy.",
+        "Akcja pozwalająca usunąć z gry 2 karty z odkrytego toru kart akcji daje zamiast tego zniżkę −1 przy zakupach w III fazie. Zniżkę możesz wykorzystać przy dowolnym zakupie w III fazie — także przy zakupie z 6 kart, gdzie znosi karę +1. Nie kumuluje się natomiast z innymi zniżkami (np. z −1 za pierwszą kartę).",
       ] },
       { icon: "🐺", items: [
         "Akcja dająca zadanie na trop potwora pozwala też dobrać losową kartę z wybranego stosu potworów. To Twój prywatny potwór — zapolować na niego możesz tylko Ty. Możesz mieć prywatnego potwora każdego poziomu; jeśli dobierzesz drugiego potwora tego samego poziomu, jednego z dwóch musisz odrzucić. Po przegranej walce prywatny potwór zostaje, po odpędzeniu go odrzucasz.",
@@ -156,15 +159,18 @@ const I18N = {
       { icon: "📜", items: [
         "Jeśli wejdziesz na pole, na którym masz do zrealizowania zadanie, dobierz odpowiednią kartę zadania, ale na razie odłóż ją na bok — o jej przeczytanie poprosisz innego gracza dopiero po rozgrywkach pokerowych tej fazy, przed przejściem do fazy II.",
       ] },
+      { icon: "🏫", items: [
+        "<b>Żetony słabości (Monster Trail):</b> raz w rundzie, gdy wejdziesz na pole szkoły wiedźmińskiej i nie trenujesz, możesz dobrać losowy żeton słabości. Żeton odrzucasz tylko po jego użyciu w walce, tak jak żeton tropu — nie odrzucasz go, gdy inny gracz pokona albo odpędzi potwora tego terenu."
+      ] },
       "Gdy skończysz I fazę (mogą Ci zostać karty na ręce), połóż swój znacznik na akcji, którą wykonasz w II fazie: talii potworów I, II albo III poziomu, eksploracji miasta, eksploracji dziczy albo medytacji.",
-      "Gdy wszyscy położą znaczniki, każdy gracz z monetą pod figurką, który ma choć jedną monetę w puli, musi znaleźć partnera do pokera — dogadajcie się, kto z kim gra. Gracz bez monety w puli odrzuca monetę spod figurki do banku. Przy nieparzystej liczbie jeden gracz rozgrywa standardową partię z wieśniakami, których kontroluje niezależny gracz — dołóżcie wtedy drugą monetę wieśniaków.",
+      "Gdy wszyscy położą znaczniki, każdy gracz z monetą pod figurką, który ma choć jedną monetę w swojej puli złota, musi znaleźć partnera do pokera — dogadajcie się, kto z kim gra. Gracz bez monety w swojej puli złota odrzuca monetę spod figurki do banku. Przy nieparzystej liczbie jeden gracz rozgrywa standardową partię z wieśniakami, których kontroluje niezależny gracz — dołóżcie wtedy drugą monetę wieśniaków.",
       "Po rozgrywkach pokerowych poproś innego gracza o przeczytanie odłożonych kart zadań, a następnie przejdźcie do fazy II.",
     ],
     phase2Title: "Faza II — walka, eksploracja, medytacja",
     phase2Steps: [
       "Każdy gracz rozgrywa akcję wybraną znacznikiem w I fazie.",
       { icon: "⚔️", items: [
-        "Walka: jeśli nie masz prywatnego potwora o poziomie, na który położyłeś znacznik, dobierz losowego potwora z dołu talii tego poziomu.",
+        "Walka: musisz skończyć ruch na dowolnym z 3 miejsc potworów na mapie, a wybór talii potworów dokonany znacznikiem w I fazie jest wiążący. Jeśli masz prywatnego potwora o poziomie wybranej talii, możesz walczyć z nim albo z losowym potworem z dołu tej talii. Żeton tropu działa tylko, gdy jesteś na polu o tym samym terenie; tak samo żetony słabości.",
         "Walkę rozegraj w trybie solo z tą aplikacją — albo, jeśli ustalicie to przed partią, dobierzcie się w pary i niech przeciwnik kontroluje potwora (opcja „Gracz” w opcjach gry). Przy nieparzystej liczbie walczących potwora kontroluje niezależny gracz, jak przy pokerze.",
       ] },
       { icon: "🗺️", items: [
@@ -326,6 +332,9 @@ const I18N = {
       "Place the new Monster's card on the board and its miniature at the location shown by the terrain token.",
     ],
     outcomeCommonTitle: "Regardless of the outcome:",
+    outcomeDrivenParallel: "Discard the Monster Card (a private monster too); the miniature and terrain token stay on the map until phase III. Discard the trail and weakness tokens you used in the fight; other players keep theirs.",
+    outcomeDefeatParallel: "A private monster stays with you and starts the next fight against it with a full Life Pool.",
+    outcomeCost0Parallel: "Add a <b>cost 0 action card</b> to your discard pile: draw 3 cost 0 cards from the deck, choose 1 and discard the rest.",
     outcomeTech: "Tap the right side of the screen to return to the main screen. The “Undo” button returns to the fight.",
     parallelLink: "Parallel mode rules",
     rulesTitle: "Parallel mode — rules",
@@ -334,7 +343,7 @@ const I18N = {
     prepSteps: [
       "Set up the game as in the base game, with the changes below.",
       "Each player takes a marker in their color (in the deluxe version you can use an unused cardboard player marker and put the plastic one on the ranking track).",
-      "Do not reveal the card decks on the phase III spaces and do not draw specific monsters in phase II. Instead, place the face-down level I, II and III monster decks on the monster spaces so that the top monster is not visible.",
+      "Do not reveal the card decks on the phase III spaces and do not draw specific monsters in phase II. Instead, place the face-down level I, II and III monster decks on the phase II spaces — the decks are not tied to terrains, and the top monster must not be visible.",
       "Place any 3 monster miniatures on the spaces indicated by the drawn terrain tokens.",
       { icon: "🔀", items: [
         "When any deck (including the action cards) runs out of cards, shuffle the discards to form a new draw deck.",
@@ -343,7 +352,7 @@ const I18N = {
     goalTitle: "Goal",
     goalSteps: [
       { icon: "🏆", items: [
-        "To win, a player must collect 4 trophies, including at least: 1 trophy for a level I or higher monster, 1 for a level II or higher monster, 1 for a level III monster, and a fourth trophy — for a second level III monster or an attribute trophy.",
+        "To win, a player must collect 4 separate trophies, including at least: 1 trophy for a level I or higher monster, 1 for a level II or higher monster, 1 for a level III monster, and a fourth trophy — for a second level III monster or an attribute trophy.",
         "At the end of a round in which at least one player achieves the goal, the game ends and all players who achieved it win.",
       ] },
     ],
@@ -351,13 +360,13 @@ const I18N = {
     phase1Steps: [
       "All players play this phase simultaneously.",
       { icon: "🎲", items: [
-        "The coin under a witcher's miniature is the coin the villagers stake. When you enter a space with another witcher who has not played poker this round yet and has no coin under their miniature, both of you may place a coin from the bank under your miniatures. If that witcher already has a coin, you may (but do not have to) place a coin under your own witcher.",
+        "The coin under a witcher's miniature is the coin the villagers stake. When you enter a space with another witcher who has no coin under their miniature, both of you may place a coin from the bank under your miniatures. If that witcher already has a coin, you may (but do not have to) place a coin under your own witcher.",
         "After entering a poker action space, you may place 1 coin from the bank under your miniature if there is none there yet.",
-        "Declare poker rerolls at the same moment, before seeing your opponent's result. On a complete tie, both players win 2 gold tokens each. After the game, the coin from under the miniature does not return there — it goes to the winner, or to the bank if the villagers won.",
+        "Declare poker rerolls at the same moment, before seeing your opponent's result. On a complete tie, both players win 2 gold tokens each. When players play each other, form the pool before rolling: 1 coin from under a miniature and 1 coin from each player; the second coin from under a miniature goes to the bank. The winner takes the pool. When a player plays the villagers, the coin from under the miniature goes to the winner, or to the bank if the villagers won.",
       ] },
       { icon: "🃏", items: [
         "Buying a card of a given cost from the face-up action card pool: draw 3 cards of the indicated cost from the deck, choose 1 and discard the rest.",
-        "The action that removes 2 cards from the face-up action card track instead gives a −1 discount on purchases in phase III. The discount does not stack with other discounts, but it cancels the +1 penalty from phase III.",
+        "The action that removes 2 cards from the face-up action card track instead gives a −1 discount on purchases in phase III. You may use the discount on any purchase in phase III — including buying from the 6 cards, where it cancels the +1 penalty. It does not stack with other discounts (such as the −1 for the first card), though.",
       ] },
       { icon: "🐺", items: [
         "The action that gives a monster trail quest also lets you draw a random card from a chosen monster deck. That is your private monster — only you may hunt it. You may have a private monster of each level; if you draw a second monster of the same level, you must discard one of the two. After a lost fight the private monster stays; after driving it away, discard it.",
@@ -366,15 +375,18 @@ const I18N = {
       { icon: "📜", items: [
         "If you enter a space where you have a quest to complete, draw the appropriate quest card but set it aside for now — ask another player to read it to you only after this phase's poker games, before moving on to phase II.",
       ] },
+      { icon: "🏫", items: [
+        "<b>Weakness tokens (Monster Trail):</b> once per round, when you enter a witcher school space and do not train, you may draw a random weakness token. Discard it only after using it in a fight, like a trail token — do not discard it when another player defeats or drives away a monster of that terrain."
+      ] },
       "When you finish phase I (you may still hold cards), place your marker on the action you will take in phase II: the level I, II or III monster deck, city exploration, wilderness exploration, or meditation.",
-      "Once everyone has placed their marker, every player with a coin under their miniature who has at least one coin in their pool must find a poker partner — agree who plays whom. A player with no coin in their pool discards the coin from under their miniature to the bank. With an odd number, one player plays a standard game against villagers controlled by an independent player — add a second villagers' coin then.",
+      "Once everyone has placed their marker, every player with a coin under their miniature who has at least one coin in their gold pool must find a poker partner — agree who plays whom. A player with no coin in their gold pool discards the coin from under their miniature to the bank. With an odd number, one player plays a standard game against villagers controlled by an independent player — add a second villagers' coin then.",
       "After the poker games, ask another player to read your set-aside quest cards, then move on to phase II.",
     ],
     phase2Title: "Phase II — fight, exploration, meditation",
     phase2Steps: [
       "Each player takes the action chosen with their marker in phase I.",
       { icon: "⚔️", items: [
-        "Fight: if you have no private monster of the level you marked, draw a random monster from the bottom of that level's deck.",
+        "Fight: you must end your movement on any of the 3 monster spaces on the map, and the monster deck you chose with your marker in phase I is binding. If you have a private monster of the chosen deck's level, you may fight it or a random monster from the bottom of that deck. A trail token works only when you are on a space of the same terrain; weakness tokens work the same way.",
         "Fight solo with this app — or, if you agree before the game, pair up and let your opponent control the monster (the “Player” option in the game options). With an odd number of fighters, an independent player controls the monster, as in poker.",
       ] },
       { icon: "🗺️", items: [

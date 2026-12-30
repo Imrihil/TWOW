@@ -32,7 +32,13 @@ function renderOutcome(kind) {
               : kind === "driven" ? "outcomeDriven" : "outcomeDefeat";
   const steps = kind === "win" ? "outcomeWinSteps"
               : kind === "driven" ? "outcomeDrivenSteps" : "outcomeDefeatSteps";
-  const list = items => `<ol>${items.map(x => `<li>${x}</li>`).join("")}</ol>`;
+  const par = x => !settings.parallel ? x
+    : /Wystaw nowego potwora|Spawn a new Monster/.test(x) ? null
+    : /koszcie 0|cost 0/.test(x) ? t("outcomeCost0Parallel")
+    : /Odrzuć kartę i żeton potwora|Discard the Monster Card and Token/.test(x) ? t("outcomeDrivenParallel")
+    : /Potwór zostaje na planszy|stays on the board/.test(x) ? t("outcomeDefeatParallel") : x;
+  const list = items => `<ol>${items.map(par).filter(Boolean)
+    .map(x => `<li>${x}</li>`).join("")}</ol>`;
   const lvl = fight.level || levelForHp(settings.hp);
   const newLvl = kind === "win" ? Math.min(3, lvl + 1) : lvl;
   const spawn = kind === "defeat" || settings.parallel ? "" :

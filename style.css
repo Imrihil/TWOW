@@ -1,0 +1,379 @@
+  :root{
+    --bg:#171310; --panel:#241d17; --panel2:#2e251c; --ink:#f0e6d6; --muted:#b8a88f;
+    --accent:#c89b4a; --accent2:#8c2f26; --good:#7da05c; --line:#4a3b2a;
+    --font-display:"Cinzel",Georgia,"Times New Roman",serif;
+    --font-body:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --card-w:min(44vw,300px);
+    --card-back:#571c26; --card-frame:#6e2432; --card-face:#3d362e;
+    --card-ratio:65/100; /* proporcje fizycznej karty 65×100 mm */
+    /* stały rozmiar mini-karty na popupach, niezależny od liczby kart;
+       na małych ekranach kurczy się tylko tyle, by 4 karty się zmieściły */
+    --mini-h:min(220px, 36dvh);
+    --mini-w:calc(var(--mini-h) * 65 / 100);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{ min-width:400px;
+    background:radial-gradient(1200px 700px at 50% -10%, #332619 0%, var(--bg) 60%);
+    color:var(--ink); font-family:var(--font-body);
+    min-height:max(100dvh,400px); padding:16px 12px calc(20px + env(safe-area-inset-bottom));
+  }
+  /* pasek z tytułem i wyborem języka: przyklejony do góry, zostaje przy scrollu */
+  .topbar{position:sticky; top:0; z-index:20; display:flex; align-items:center;
+          justify-content:space-between; gap:12px;
+          margin:-16px -12px 12px; padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+          background:rgba(23,19,16,.94); backdrop-filter:blur(6px);
+          border-bottom:1px solid var(--line)}
+  h1{font-family:var(--font-display); font-weight:600; letter-spacing:.02em;
+     font-size:clamp(17px,4.6vw,26px); margin:0; text-align:left; min-width:0}
+  .sub{color:var(--muted); text-align:center; margin:0 0 14px; font-size:14px}
+  .langswitch{display:flex; flex:none; margin:0}
+  .langswitch button{padding:7px 16px; font-size:13px; font-weight:700; letter-spacing:.06em;
+                     border-radius:0}
+  .langswitch button:first-child{border-radius:9px 0 0 9px}
+  .langswitch button:last-child{border-radius:0 9px 9px 0; border-left:0}
+  .langswitch button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
+  .wrap{max-width:760px; margin:0 auto}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+         border-radius:16px; padding:18px; box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  label.lbl{display:block; font-size:13px; text-transform:uppercase; letter-spacing:.08em;
+            color:var(--muted); margin:16px 0 8px}
+  label.lbl:first-child{margin-top:0}
+  .hprow{display:grid; grid-template-columns:46px repeat(3,1fr); gap:8px;
+         align-items:center; margin-bottom:8px}
+  .hprow:last-child{margin-bottom:0}
+  .hprow .roman{font-family:var(--font-display); font-weight:700; font-size:17px;
+                text-align:center; color:var(--accent);
+                border:2px solid var(--line); border-radius:8px; padding:13px 0}
+  .hp-btn{padding:16px 0; font-size:19px; font-weight:700; font-family:var(--font-display)}
+  .hp-btn.last{border-color:var(--accent); color:var(--accent)}
+  button{font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--line);
+         background:#3a2e20; color:var(--ink); padding:12px 14px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45; cursor:default}
+  .toggle{display:flex; align-items:center; justify-content:space-between; gap:14px;
+          background:#1d1712; border:1px solid var(--line); border-radius:12px; padding:14px}
+  .toggle .t{font-weight:600} .toggle .d{color:var(--muted); font-size:13px; margin-top:2px}
+  .switch{position:relative; width:58px; height:32px; flex:0 0 auto; border-radius:999px;
+          background:#4a3b2a; border:1px solid var(--line); padding:0}
+  .switch::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px;
+                 border-radius:50%; background:#d8c9a8; transition:left .15s}
+  .switch[aria-checked="true"]{background:var(--accent)}
+  .switch[aria-checked="true"]::after{left:29px; background:#241a0d}
+  .poolinfo{color:var(--muted); font-size:14px; margin-top:12px; line-height:1.45}
+  .segmented{display:flex}
+  .segmented button{flex:1; padding:11px 8px; font-size:15px; font-weight:700; border-radius:0}
+  .segmented button:first-child{border-radius:12px 0 0 12px}
+  .segmented button:last-child{border-radius:0 12px 12px 0; border-left:0}
+  .segmented button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
+  .options{margin-top:14px}
+  .options summary{cursor:pointer; font-weight:700}
+  .options summary .opt-summary{color:var(--muted); font-weight:400; font-size:14px}
+  .links-footer{position:fixed; left:0; right:0; bottom:0; z-index:15;
+                background:var(--panel); border-top:1px solid var(--line);
+                padding:8px 16px calc(8px + env(safe-area-inset-bottom));
+                color:var(--muted); font-size:14px; text-align:center}
+  .links-footer summary{cursor:pointer; font-weight:700; color:var(--ink)}
+  .links-footer ul{margin:8px 0 2px; padding:0; list-style:none; line-height:1.9}
+  body{padding-bottom:64px}
+  body.focus .links-footer{display:none}
+  .links-footer a{color:var(--accent)}
+  .discard-list{max-height:58dvh; overflow:auto; margin-top:12px; display:grid;
+                grid-template-columns:repeat(auto-fit,var(--mini-w)); gap:10px;
+                justify-content:center}
+  .modal .mini-card{display:flex; flex-direction:column; margin:0; padding:0;
+                    text-align:center; font-weight:400;
+                    width:var(--mini-w); height:var(--mini-h);
+                    border-radius:14px; overflow:hidden}
+  .mini-card .mhalf{flex:1 1 0; min-height:0; overflow:hidden; padding:8px 10px}
+  .mini-card .mhalf + .mhalf{border-top:2px dashed var(--line)}
+  .mini-card .kind{display:flex; align-items:center; justify-content:center; gap:6px; font-size:11px;
+                   font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+                   color:var(--muted)}
+  .mini-card .kind svg{width:16px; height:16px; flex:0 0 auto}
+  .mini-card .ico{display:flex; align-items:center; justify-content:center; gap:4px; min-height:34px;
+                  font-size:20px; color:#f0d9a8}
+  .mini-card .ico svg{width:28px; height:28px}
+  .mini-card .ico .slash{width:6px; height:26px}
+  .mini-card .txt{font-size:11px; line-height:1.3; color:var(--muted);
+                  text-align:center; font-weight:400}
+  /* mini-karty w popupie nie skalują się z trybem pełnoekranowym */
+  body.focus .mini-card .ico{min-height:34px; font-size:20px}
+  body.focus .mini-card .ico svg{width:28px; height:28px}
+  body.focus .mini-card .ico .eq{font-size:18px}
+  body.focus .mini-card .ico .down{font-size:20px}
+  body.focus .mini-card .ico .mult{font-size:16px}
+  body.focus .mini-card .ico .lvl{font-size:12px}
+  body.focus .mini-card .ico .lvl b{font-size:11px}
+  .start{width:100%; margin-top:14px; padding:16px; font-size:19px; font-weight:700;
+         background:linear-gradient(180deg,#d9ae5f,var(--accent)); color:#241a0d; border-color:#d9ae5f}
+  .start .resume-sub{display:block; margin-top:3px; font-size:.58em; font-weight:500;
+                     opacity:.62; letter-spacing:.02em}
+
+  /* --- walka --- */
+  .fighthead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .fighthead .meta{color:var(--muted); font-size:14px}
+  .fighthead .actions{display:flex; gap:8px}
+  #endBtn{border-color:var(--accent2); color:#e8a49a; padding:7px 12px; font-size:13px; font-weight:700}
+  body.focus #endBtn{padding:7px 8px}
+  .banner{border:1px solid var(--line); background:#1d1712; border-radius:12px;
+          padding:12px 14px; font-size:clamp(15px,4vw,18px); line-height:1.4; margin-bottom:14px}
+  .banner b{color:var(--accent)}
+  .banner.warn{border-color:var(--accent2); background:#2b1713}
+  /* talia i odkryta karta mają tę samą wysokość i są wyrównane;
+     talia jest węższa tylko na bardzo wąskich ekranach, gdzie ikony
+     efektów nie zmieściłyby się na odkrytej karcie przy równych szerokościach */
+  .cards{display:flex; justify-content:center; align-items:stretch; gap:clamp(10px,4vw,28px)}
+  .slot{width:var(--card-w); display:flex; flex-direction:column}
+  @media (max-width:560px){
+    .cards{gap:3vw}
+    .slot{flex:1; width:auto; min-width:0}
+  }
+  @media (max-width:380px){
+    .slot:first-child{flex:40}
+    .slot:last-child{flex:52}
+  }
+  .slot .cap{text-align:center; color:var(--muted); font-size:13px; text-transform:uppercase;
+             letter-spacing:.08em; margin-bottom:8px}
+  .card ::-webkit-scrollbar{display:none}
+  .card{position:relative; width:100%; flex:1; aspect-ratio:var(--card-ratio); border-radius:14px; overflow:hidden;
+        border:3px solid var(--card-frame); box-shadow:0 14px 30px rgba(0,0,0,.5); background:var(--card-back)}
+  button.card{padding:0; text-align:center}
+  .cardback{
+    background:
+      radial-gradient(circle at 50% 42%, rgba(200,155,74,.30) 0 18%, transparent 19%),
+      repeating-linear-gradient(45deg,#5e202c 0 10px,#4c1822 10px 20px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; height:100%; padding-bottom:58px}
+  .cardback .wolf{font-size:clamp(34px,10vw,54px); line-height:1}
+  .cardback .count{font-size:clamp(44px,13vw,72px); font-weight:700; font-family:var(--font-display); line-height:1; color:var(--ink)}
+  .cardback .of{color:var(--muted); font-size:14px}
+  .cardback .reserve{color:var(--muted); font-size:12px; margin-top:8px}
+  .card.empty .cardback{opacity:.55}
+  .half{position:absolute; left:0; right:0; height:50%; padding:8px 10px; overflow:auto;
+        scrollbar-width:none; -ms-overflow-style:none;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+        text-align:center; transition:opacity .15s, background .15s}
+  .half.top{top:0; border-bottom:2px dashed var(--line)}
+  .half.bottom{bottom:0}
+  .half .kind{display:flex; align-items:center; gap:8px; font-weight:700; letter-spacing:.06em;
+              font-family:var(--font-display);
+              text-transform:uppercase; font-size:clamp(14px,4vw,18px)}
+  .half .kind svg{width:26px; height:26px; flex:0 0 auto}
+  .half .txt{font-size:clamp(10px,2.9vw,12px); line-height:1.3; color:var(--muted)}
+  .half .kind{font-size:clamp(12px,3.4vw,15px)}
+  .half .kind svg{width:20px; height:20px}
+  .ico{display:flex; align-items:center; justify-content:center; gap:4px 5px;
+       color:var(--ink); min-height:38px; flex-wrap:wrap}
+  .half.active .ico{color:#f0d9a8}
+  .ico svg{width:38px; height:38px; flex:0 0 auto}
+  .ico .eq{font-size:24px; font-weight:700}
+  .ico .down{font-size:26px; font-weight:800; color:var(--accent2); margin-left:-4px}
+  .ico .lvl{display:flex; align-items:center; gap:2px; font-weight:800; font-size:14px}
+  .ico .lvl b{border:2px solid currentColor; border-radius:4px; padding:0 2px;
+              font-family:var(--font-display);
+              font-size:11px; margin-right:1px}
+  .ico .mult{font-size:20px; font-weight:800}
+  .slash{display:inline-block; width:10px; height:34px; background:currentColor; margin:0 2px;
+         clip-path:polygon(50% 0,100% 32%,50% 100%,0 68%); transform:rotate(38deg)}
+  .slash.sm{width:5px; height:18px; margin:0 1px}
+  .half.dim{opacity:.38}
+  .half.active{background:rgba(200,155,74,.16); box-shadow:inset 0 0 0 2px var(--accent)}
+  .zone{position:absolute; height:50%; width:50%; background:transparent;
+        border:0; border-radius:0; padding:0; z-index:2}
+  .zone.top{top:0} .zone.bottom{bottom:0}
+  .zone.left{left:0; border-right:2px dashed rgba(184,168,143,.35)}
+  .zone.right{right:0}
+  .zone .zone-label{position:absolute; font-size:11px; font-weight:700;
+                    letter-spacing:.04em; color:rgba(184,168,143,.8);
+                    pointer-events:none; white-space:nowrap}
+  .zone.top .zone-label{top:6px} .zone.bottom .zone-label{bottom:6px}
+  .zone.left .zone-label{left:8px} .zone.right .zone-label{right:8px}
+  body.focus .zone .zone-label{font-size:clamp(12px,2vh,20px)}
+  body.focus .zone.top .zone-label{top:1.2vh}
+  body.focus .zone.bottom .zone-label{bottom:1.2vh}
+  .zone:disabled{cursor:default}
+  .zone:disabled .zone-label{display:none}
+  @media (max-width:600px){
+    body.focus .zone .zone-label{writing-mode:vertical-rl; white-space:nowrap}
+    body.focus .zone.left .zone-label{left:5px}
+    body.focus .zone.right .zone-label{right:5px}
+    body.focus .zone.top .zone-label{top:8px}
+    body.focus .zone.bottom .zone-label{bottom:8px}
+  }
+  [hidden]{display:none !important}
+  /* dolna połowa talii = dodawanie karty; sam „+” jest duży i półprzezroczysty */
+  .addzone{position:absolute; left:0; right:0; bottom:0; height:50%; width:100%;
+           background:transparent; border:0; border-radius:0; padding:0; z-index:2;
+           display:flex; align-items:center; justify-content:center}
+  .addzone .plus{color:rgba(200,155,74,.45); font-size:clamp(72px,20vw,120px);
+                 font-weight:300; line-height:1; text-align:center; pointer-events:none}
+  .addzone:active .plus{color:rgba(200,155,74,.85)}
+  .addzone:disabled{cursor:default}
+  .addzone:disabled .plus{color:rgba(184,168,143,.18)}
+  /* pusta pula: górna połowa talii = przycisk zakończenia walki */
+  .peekzone{position:absolute; left:0; right:0; top:0; height:50%; width:100%;
+            background:transparent; border:0; border-radius:0; padding:0}
+  .peekzone .eye{position:absolute; top:8px; left:0; right:0; text-align:center;
+                 font-size:20px; opacity:.55}
+  body.focus .peekzone .eye{font-size:clamp(20px,3.5vh,36px)}
+  .peek-count{display:flex; gap:8px; margin:4px 0 12px}
+  .peek-count button{flex:1; margin:0; padding:10px 0}
+  .peek-count button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
+  .peek-wrap{position:relative; padding:20px 0;
+             max-width:calc(2 * var(--mini-w) + 8px); margin:0 auto}
+  .peek-edge{position:absolute; width:var(--mini-w); font-size:11px; font-weight:700;
+             letter-spacing:.12em; text-transform:uppercase;
+             color:var(--muted); text-align:center}
+  .peek-edge:first-child{top:0; left:0}
+  .peek-edge:last-child{bottom:0; left:calc(var(--mini-w) + 8px)}
+  .peek-wrap[data-count="1"] .peek-edge,
+  .peek-wrap[data-count="3"] .peek-edge:last-child{
+    left:calc((2 * var(--mini-w) + 8px - var(--mini-w)) / 2)}
+  .peek-wrap[data-count="2"] .peek-edge:last-child{left:calc(var(--mini-w) + 8px)}
+  /* rozmiar karty w popupie jest stały (jak przy 4 kartach), niezależny od
+     liczby wyświetlanych kart; 4 karty zawsze mieszczą się w popupie */
+  .peek-list{display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+             max-width:calc(2 * var(--mini-w) + 8px); margin:0 auto}
+  .peek-row{display:flex; background:transparent; border:0; border-radius:14px;
+            touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none;
+            width:var(--mini-w)}
+  .peek-row .mini-card{position:relative; flex:none}
+  .peek-row .mini-card .mhalf{flex:1 1 0; min-height:0; overflow:hidden}
+  /* front karty: szaro-brązowe tło, bordowa ramka wlewająca się w rogi */
+  #revealedCard, .modal .mini-card{
+    background:
+      radial-gradient(64px 50px at 0 0, rgba(110,36,50,.85), transparent 55%),
+      radial-gradient(64px 50px at 100% 0, rgba(110,36,50,.85), transparent 55%),
+      radial-gradient(64px 50px at 0 100%, rgba(110,36,50,.85), transparent 55%),
+      radial-gradient(64px 50px at 100% 100%, rgba(110,36,50,.85), transparent 55%),
+      var(--card-face);
+    border:3px solid var(--card-frame);
+    box-shadow:inset 0 0 12px rgba(87,28,38,.5), 0 14px 30px rgba(0,0,0,.5)}
+  @media (min-width:760px){
+    #peekOverlay .modal{width:min(calc(4 * var(--mini-w) + 110px),100%)}
+    .peek-wrap{display:flex; flex-direction:row; align-items:center; max-width:none; padding:0}
+    .peek-edge{position:static; width:auto; writing-mode:vertical-rl}
+    .peek-list{flex:1; flex-wrap:nowrap; align-items:center; max-width:none}
+    .peek-row{flex:none; width:var(--mini-w)}
+  }
+  .peek-row.discarded{opacity:.45}
+  .peek-row.discarded .mini-card{border-color:var(--accent2)}
+  .peek-row.discarded .mini-card::before,
+  .peek-row.discarded .mini-card::after{content:""; position:absolute;
+    left:50%; top:50%; width:125%; height:5px; border-radius:3px;
+    background:var(--accent2); pointer-events:none; z-index:2}
+  .peek-row.discarded .mini-card::before{transform:translate(-50%,-50%) rotate(57deg)}
+  .peek-row.discarded .mini-card::after{transform:translate(-50%,-50%) rotate(-57deg)}
+  .peek-row.dragging{opacity:.85; position:relative; z-index:2}
+  .peek-row.dragging .mini-card{border-color:var(--accent)}
+  .peek-row.drop-target .mini-card{border-color:var(--good);
+    box-shadow:0 0 0 3px rgba(125,160,92,.55)}
+  .endzone{position:absolute; top:0; height:50%; width:50%;
+           background:rgba(140,47,38,.28); border:0; border-bottom:2px dashed var(--line);
+           border-radius:0; padding:10px; z-index:2;
+           display:flex; align-items:center; justify-content:center; text-align:center;
+           font-size:clamp(15px,4.2vw,23px); font-weight:800; color:#f3d9d2}
+  .endzone.left{left:0; background:rgba(125,160,92,.30);
+                 border-right:2px dashed rgba(184,168,143,.35)}
+  .endzone.right{right:0}
+  .endzone.full{width:100%; border-right:none}
+  #outcome{cursor:pointer; padding:6px 4px 24px; text-align:center}
+  #outcome h2{font-family:var(--font-display); margin:0 0 12px}
+  #outcome ol{margin:0; padding:0; list-style-position:inside; line-height:1.55}
+  #outcome li{margin:8px 0}
+  #outcome .tech{margin-top:18px; text-align:center; color:var(--muted);
+                 font-size:14px; line-height:1.5}
+  .endzone:active{background:rgba(140,47,38,.5)}
+  .placeholder{height:100%; display:flex; flex-direction:column}
+  .placeholder .half{position:relative; height:50%; color:var(--muted)}
+  .special{background:linear-gradient(180deg,#3a1d16,#2b1713)}
+  .special .claws{font-size:clamp(30px,9vw,46px); letter-spacing:.1em; color:#e0a458; line-height:1}
+  .special .big{font-family:var(--font-display); font-size:clamp(19px,5.5vw,26px); font-weight:700}
+  .hint{text-align:center; color:var(--muted); font-size:14px; margin:14px 4px 0; line-height:1.5}
+  .log{margin-top:16px; color:var(--muted); font-size:13px; line-height:1.6}
+  .log div{border-top:1px solid #33291d; padding:5px 2px}
+
+  /* --- tryb pełnoekranowy: tylko talia i odkryta karta --- */
+  .topactions{display:flex; align-items:center; gap:8px; flex:none}
+  #fsBtn{padding:7px 11px; line-height:0}
+  #fsBtn svg{width:17px; height:17px}
+  #undoBtn{padding:7px 12px; font-size:13px; font-weight:700}
+  html:has(body.focus){height:100%}
+  body.focus{padding:0; overflow:hidden; height:100%}
+  body.focus .wrap{max-width:none; height:100dvh; display:flex; flex-direction:column}
+  /* instrukcja po walce ma się przewijać także na pełnym ekranie */
+  body.focus:has(#outcome:not([hidden])){overflow-y:auto; height:auto}
+  body.focus:has(#outcome:not([hidden])) .wrap{height:auto; min-height:100dvh; display:block}
+  body.focus .topbar{margin:0}
+  body.focus .sub, body.focus .fighthead, body.focus .banner,
+  body.focus .hint, body.focus .log, body.focus .slot .cap{display:none}
+  /* wybór języka zostaje w pasku także na pełnym ekranie, w swoim miejscu;
+     na wąskich ekranach tytuł się skraca, a przyciski języka zwężają */
+  body.focus h1{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  @media (max-width:460px){
+    body.focus .langswitch button{padding:7px 9px}
+    body.focus #undoBtn, body.focus #endBtn{padding:7px 8px}
+  }
+  @media (max-width:340px){
+    body.focus .langswitch{display:none}
+  }
+  /* ekran główny na pełnym ekranie: tylko wznowienie walki i rzędy HP,
+     rozciągnięte na całą wysokość pod paskiem; reszta opcji ukryta */
+  body.focus #setup{flex:1 1 0; min-height:0; height:100%; display:flex;
+                    flex-direction:column; gap:10px;
+                    padding:10px; border:0; background:none; box-shadow:none}
+  body.focus #setup .lbl, body.focus #setup .options{display:none}
+  body.focus #resumeBtn{flex:1 1 0; min-height:0; margin:0; font-size:clamp(22px,5vh,44px)}
+  body.focus #hpRows{flex:3 1 0; min-height:0; height:100%; display:flex; flex-direction:column; gap:10px}
+  body.focus .hprow{flex:1 1 0; min-height:0; margin:0; gap:10px;
+                    grid-template-columns:clamp(46px,12vw,90px) repeat(3,1fr)}
+  body.focus .hprow .roman{display:flex; align-items:center; justify-content:center;
+                           height:100%; padding:0; font-size:clamp(20px,5vh,44px)}
+  body.focus .hp-btn{height:100%; padding:0; font-size:clamp(28px,8vh,72px)}
+  body.focus #fight{flex:1; min-height:0; display:flex; flex-direction:column; padding:10px}
+  body.focus .cards{flex:1; min-height:0; align-items:stretch}
+  body.focus .slot{height:100%; display:flex; min-width:0}
+  body.focus .slot{flex:1}
+  @media (max-width:380px){
+    body.focus .slot:first-child{flex:40}
+    body.focus .slot:last-child{flex:52}
+  }
+  body.focus .card{height:100%; aspect-ratio:auto}
+  /* tekst i ikony rosną razem z wysokością karty */
+  body.focus .half{gap:1.2vh; padding:2vh 12px}
+  body.focus .half .kind{font-size:clamp(16px,3.2vh,32px)}
+  body.focus .half .kind svg{width:clamp(22px,4vh,40px); height:clamp(22px,4vh,40px)}
+  body.focus .half .txt{font-size:clamp(13px,2.4vh,24px)}
+  body.focus .ico{min-height:0}
+  body.focus .ico svg{width:clamp(44px,9vh,110px); height:clamp(44px,9vh,110px)}
+  body.focus .ico .eq{font-size:clamp(26px,4.5vh,52px)}
+  body.focus .ico .down{font-size:clamp(28px,5vh,56px)}
+  body.focus .ico .mult{font-size:clamp(22px,3.8vh,44px)}
+  body.focus .ico .lvl{font-size:clamp(16px,2.8vh,30px)}
+  body.focus .ico .lvl b{font-size:clamp(13px,2.2vh,24px)}
+  body.focus .slash{width:clamp(12px,2.4vh,28px); height:clamp(40px,8vh,96px)}
+  body.focus .slash.sm{width:clamp(6px,1.2vh,14px); height:clamp(20px,4vh,48px)}
+  body.focus .cardback .wolf{font-size:clamp(40px,10vh,110px)}
+  body.focus .cardback .count{font-size:clamp(56px,14vh,160px)}
+  body.focus .cardback .of{font-size:clamp(14px,2.6vh,26px)}
+  body.focus .cardback .reserve{font-size:clamp(12px,2.2vh,22px)}
+  body.focus .addzone .plus{font-size:clamp(90px,24vh,240px)}
+  body.focus .endzone{font-size:clamp(22px,5vh,48px)}
+  body.focus .special .claws{font-size:clamp(36px,9vh,100px)}
+  body.focus .special .big{font-size:clamp(22px,5vh,54px)}
+
+  /* --- popup --- */
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex;
+           align-items:center; justify-content:center; padding:18px; z-index:10;
+           overflow-y:auto; -webkit-overflow-scrolling:touch}
+  .modal{background:var(--panel2); border:1px solid var(--line); border-radius:16px;
+         margin:auto;
+         padding:20px; width:min(calc(4 * var(--mini-w) + 110px),100%);
+         box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .modal h2{margin:0 0 6px; font-family:var(--font-display); font-size:21px}
+  .modal p{color:var(--muted); margin:0 0 14px; line-height:1.45; font-size:14px}
+  .modal button{display:block; width:100%; margin-top:10px; padding:15px; font-size:17px; font-weight:600}
+  .btn-row{display:flex; gap:10px}
+  .btn-row button{flex:1}
+  .modal .danger{background:var(--accent2); border-color:var(--accent2); color:#fff}
+  [hidden]{display:none !important}

@@ -2,7 +2,8 @@
 
 [English version](README.md)
 
-Jednoplikowa apka (`index.html`, czysty HTML + CSS + JS, bez builda), która zastępuje
+Mała statyczna apka (`index.html` + `style.css` + `data.js` + skrypty
+w `js/`, czysty HTML + CSS + JS, bez builda), która zastępuje
 fizyczną talię kart walki potwora. Każdy współgracz otwiera ją na własnym telefonie
 i ma własną, pełną, niezależną talię — dzięki temu walki mogą toczyć się równolegle,
 zamiast czekać na jedną talię przy stole. (Ta sama karta może więc wystąpić
@@ -10,12 +11,13 @@ w równoległych walkach różnych graczy; to świadomy wybór, nie błąd.)
 
 ## Publikacja
 
-Wrzuć `index.html` do repozytorium i włącz GitHub Pages — tyle. Działa też lokalnie
-po otwarciu pliku w przeglądarce.
+Wrzuć pliki (wraz z folderem `js/`) do repozytorium i włącz GitHub Pages —
+tyle. Działa też lokalnie po otwarciu `index.html` w przeglądarce (pliki
+muszą leżeć razem).
 
 ## Treść kart
 
-W `index.html`, na górze skryptu, jest lista `BASIC_CARDS` z efektami szarży
+W `data.js` jest lista `BASIC_CARDS` z efektami szarży
 i ugryzienia 20 kart podstawowych, przepisanymi z fizycznych kart.
 Karty specjalne z Monster Trail nie potrzebują treści — apka pokazuje numer
 ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
@@ -79,7 +81,7 @@ każdą kartę.
 Język interfejsu i kart przełączasz przyciskami PL/ENG w pasku na górze strony
 (wybór pamięta się w przeglądarce; przy pierwszym uruchomieniu język
 dobierany jest z języka przeglądarki). Nowy język dodaje się jako kolejny
-pakiet w obiekcie `I18N` w `index.html` (te same klucze) wraz
+pakiet w obiekcie `I18N` w `data.js` (te same klucze) wraz
 z tłumaczeniami treści kart w liście `BASIC_CARDS` — przełącznik buduje
 się sam z pakietów.
 

@@ -2,7 +2,8 @@
 
 [Wersja polska](README_PL.md)
 
-A single-file app (`index.html`, plain HTML + CSS + JS, no build step) that
+A small static app (`index.html` + `style.css` + `data.js` + the scripts
+in `js/`, plain HTML + CSS + JS, no build step) that
 replaces the physical monster fight deck. Each player opens it on their own
 phone and gets their own full, independent deck — so fights can run in
 parallel instead of waiting for the one deck at the table. (The same card
@@ -11,12 +12,13 @@ deliberate choice, not a bug.)
 
 ## Publishing
 
-Drop `index.html` into a repository and enable GitHub Pages — that's it.
-It also works locally by opening the file in a browser.
+Drop the files (including the `js/` folder) into a repository and enable
+GitHub Pages — that's it. It also works locally by opening `index.html`
+in a browser (keep the files together).
 
 ## Card contents
 
-At the top of the script in `index.html` there is a `BASIC_CARDS` list with
+In `data.js` there is a `BASIC_CARDS` list with
 the charge and bite effects of the 20 basic cards, transcribed from the
 physical cards. The special cards from Monster Trail need no contents —
 the app shows the special attack number / passive attack, and the
@@ -80,7 +82,7 @@ can add any card to the pool.
 The interface and card language is switched with the PL/ENG buttons in the
 bar at the top of the page (the choice is remembered in the browser; on
 first launch the language is taken from the browser language). A new
-language is added as another pack in the `I18N` object in `index.html`
+language is added as another pack in the `I18N` object in `data.js`
 (the same keys) together with card text translations in the `BASIC_CARDS`
 list — the switcher builds itself from the packs.
 

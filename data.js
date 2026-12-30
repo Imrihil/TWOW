@@ -128,7 +128,7 @@ const I18N = {
       "Przygotujcie grę jak w grze podstawowej, z poniższymi zmianami.",
       "Każdy gracz dobiera znacznik w swoim kolorze (deluxe: nieużywany papierowy znacznik gracza, plastikowy na torze rankingu).",
       "Nie odkrywajcie talii kart na polach III fazy ani konkretnych potworów w II fazie: zakryte talie potworów I, II i III połóżcie na polach II fazy (nie są przypisane do terenów, wierzchni potwór niewidoczny).",
-      "Figurki dowolnych 3 potworów połóżcie na miejscach wskazanych przez wylosowane żetony terenów.",
+      "Na miejscach z wylosowanych żetonów terenów postawcie figurki dowolnych 3 potworów.",
       { icon: "🔀", items: [
         "Gdy w którejkolwiek talii (także kart akcji) zabraknie kart, przetasujcie odrzucone i utwórzcie z nich nową talię dobierania.",
       ] },
@@ -146,7 +146,7 @@ const I18N = {
       { icon: "🎲", items: [
         "Moneta pod figurką to stawka wieśniaków. Wejście na pole wiedźmina bez monety pod figurką: obaj możecie dołożyć monetę z banku pod figurki. Jeśli już ma monetę, możesz (nie musisz) dołożyć pod swojego.",
         "Wejście na pole akcji pokera: możesz dołożyć monetę z banku pod figurkę, jeśli jej tam nie ma.",
-        "Przerzuty deklarujcie jednocześnie, przed zobaczeniem wyniku przeciwnika. Gra graczy ze sobą: przed rzutem utwórzcie pulę (1 moneta spod figurki + po 1 od każdego gracza; druga moneta spod figurki do banku), zwycięzca bierze pulę. Gra z wieśniakami: moneta spod figurki idzie do wygranego, przy wygranej wieśniaków do banku. Remis: dołóżcie monetę z banku do puli i podzielcie ją po równo.",
+        "Przerzuty deklarujcie jednocześnie, przed zobaczeniem wyniku przeciwnika. Gracz przeciw graczowi: przed rzutem utwórzcie pulę (1 moneta spod figurki + po 1 od każdego gracza; druga moneta spod figurki do banku), zwycięzca bierze pulę. Gracz przeciw wieśniakom: moneta spod figurki idzie do wygranego, przy wygranej wieśniaków do banku. Remis: dołóżcie monetę z banku do puli i podzielcie ją po równo.",
       ] },
       { icon: "🃏", items: [
         "Kupowanie karty o zadanym koszcie: dociągnij 3 karty o tym koszcie z talii, wybierz 1, resztę odrzuć.",
@@ -168,13 +168,13 @@ const I18N = {
     ],
     phase2Title: "Faza II — walka, eksploracja, medytacja",
     phase2Steps: [
-      "Każdy gracz rozgrywa akcję wybraną znacznikiem w I fazie.",
+      "Każdy rozgrywa akcję wybraną znacznikiem w I fazie. W pary dobierajcie się wg uznania, niezależnie od akcji — partner może kontrolować potwora w walce albo czytać kartę eksploracji. Pary mogą zostać takie jak w pokerze, ale jeśli to możliwe, unikajcie łączenia dwóch walczących graczy — oszczędza to czas.",
       { icon: "⚔️", items: [
-        "Walka: skończ ruch na dowolnym z 3 miejsc potworów; talia wybrana znacznikiem w I fazie jest wiążąca. Z prywatnym potworem o jej poziomie możesz walczyć albo wziąć losowego z dołu talii. Żetony tropu i słabości działają tylko na polu o tym samym terenie.",
-        "Walka solo z aplikacją albo w parze (przeciwnik kontroluje potwora, opcja „Gracz”). Pary dobierajcie wg uznania, niezależnie od akcji w II fazie.",
+        "Walka: skończ ruch na dowolnym z 3 miejsc potworów; talia wybrana znacznikiem w I fazie jest wiążąca. Możesz walczyć ze swoim prywatnym potworem tego poziomu albo wylosować potwora z dołu talii. Żetony tropu i słabości działają tylko na polu o tym samym terenie.",
+        "Walka solo z aplikacją albo w parze — partner kontroluje potwora (opcja „Gracz” w opcjach gry).",
       ] },
       { icon: "🗺️", items: [
-        "Eksploracja: kartę czyta Ci inny gracz; pary wg uznania, niezależnie od akcji w II fazie.",
+        "Eksploracja: kartę czyta Ci partner z pary.",
       ] },
       { icon: "🧘", items: [
         "Medytacja: deklarujecie po kolei, pierwszeństwo ma wcześniejszy znacznik (na spodzie stosu). Gdy wybranej karty nie ma, bierzesz inną spełniającą warunki.",
@@ -185,7 +185,7 @@ const I18N = {
     phase3Steps: [
       "Usuńcie miejsca potworów pokonanych/odpędzonych przez co najmniej jednego gracza i wylosujcie nowe dla tych terenów.",
       "Każdy dobiera 3 karty (z modyfikacjami z wcześniejszych faz).",
-      "Przed każdym graczem 1 losowa karta z talii kart akcji. Zakup obowiązkowy: kup ją ze zniżką −1 (min. 0) albo dobierz kolejne 2.",
+      "Połóżcie przed każdym graczem 1 losową kartę z talii kart akcji. Zakup obowiązkowy: kup ją ze zniżką −1 (min. 0) albo dobierz kolejne 2.",
       "Kup 1 z 3 (bez zniżki) albo dobierz kolejne 3.",
       "Kup 1 z 6 z kosztem +1.",
       "Resztę wyłożonych kart odrzuć.",
@@ -344,7 +344,7 @@ const I18N = {
       "Set up the game as in the base game, with the changes below.",
       "Each player takes a marker in their color (deluxe: an unused cardboard marker, the plastic one on the ranking track).",
       "Do not reveal the card decks on the phase III spaces or specific monsters in phase II: place the face-down level I, II and III monster decks on the phase II spaces (not tied to terrains, top monster hidden).",
-      "Place any 3 monster miniatures on the spaces indicated by the drawn terrain tokens.",
+      "On the spaces from the drawn terrain tokens, place any 3 monster miniatures.",
       { icon: "🔀", items: [
         "When any deck (including the action cards) runs out of cards, shuffle the discards to form a new draw deck.",
       ] },
@@ -362,7 +362,7 @@ const I18N = {
       { icon: "🎲", items: [
         "The coin under a miniature is the villagers' stake. Entering a space with a witcher who has no coin under their miniature: both of you may place a bank coin under your miniatures. If they already have one, you may (not must) place one under yours.",
         "Entering a poker action space: you may place a bank coin under your miniature if there is none.",
-        "Declare rerolls simultaneously, before seeing your opponent's result. Players vs each other: form the pool before rolling (1 coin from under a miniature + 1 from each player; the second coin from under a miniature goes to the bank); the winner takes the pool. Vs the villagers: the coin from under the miniature goes to the winner, or to the bank if the villagers won. Tie: add a bank coin to the pool and split it equally.",
+        "Declare rerolls simultaneously, before seeing your opponent's result. Player vs player: form the pool before rolling (1 coin from under a miniature + 1 from each player; the second coin from under a miniature goes to the bank); the winner takes the pool. Player vs villagers: the coin from under the miniature goes to the winner, or to the bank if the villagers won. Tie: add a bank coin to the pool and split it equally.",
       ] },
       { icon: "🃏", items: [
         "Buying a card of a given cost: draw 3 cards of that cost from the deck, choose 1, discard the rest.",
@@ -384,13 +384,13 @@ const I18N = {
     ],
     phase2Title: "Phase II — fight, exploration, meditation",
     phase2Steps: [
-      "Each player takes the action chosen with their marker in phase I.",
+      "Each player takes the action chosen with their marker in phase I. Pair up as you like, regardless of actions — your partner can control the monster in a fight or read your exploration card. Pairs may stay as they were in poker, but if possible avoid pairing two fighting players — it saves time.",
       { icon: "⚔️", items: [
-        "Fight: end your movement on any of the 3 monster spaces; the deck chosen with your marker in phase I is binding. Fight your private monster of that level, or a random one from the bottom of the deck. Trail and weakness tokens work only on a space of the same terrain.",
-        "Fight solo with the app, or in a pair (your opponent controls the monster, “Player” option). Pair up as you like, regardless of phase II actions.",
+        "Fight: end your movement on any of the 3 monster spaces; the deck chosen with your marker in phase I is binding. You may fight your private monster of that level, or draw a random monster from the bottom of the deck. Trail and weakness tokens work only on a space of the same terrain.",
+        "Fight solo with the app, or in a pair — your partner controls the monster (“Player” option in the game options).",
       ] },
       { icon: "🗺️", items: [
-        "Exploration: another player reads your card; pair up as you like, regardless of phase II actions.",
+        "Exploration: your partner reads your card to you.",
       ] },
       { icon: "🧘", items: [
         "Meditation: declare in turn; priority to the earlier marker (bottom of the stack). If the chosen card is gone, take another that meets its conditions.",
@@ -401,7 +401,7 @@ const I18N = {
     phase3Steps: [
       "Remove the spaces of monsters defeated/driven away by at least one player; draw new ones for those terrains.",
       "Each player draws 3 cards (with modifiers from earlier phases).",
-      "1 random action card in front of each player. Buying is mandatory: buy it at −1 (min. 0) or draw 2 more.",
+      "Place 1 random action card in front of each player. Buying is mandatory: buy it at −1 (min. 0) or draw 2 more.",
       "Buy 1 of the 3 (no discount) or draw 3 more.",
       "Buy 1 of the 6 at +1 cost.",
       "Discard the remaining face-up cards.",

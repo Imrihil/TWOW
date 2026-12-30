@@ -395,3 +395,38 @@
     .start{margin-top:8px; padding:10px}
   }
   body.focus
+  /* przyciski faz trybu równoległego w górnym pasku */
+  .phaseswitch{display:flex; flex:none}
+  .phaseswitch button{min-height:44px; min-width:36px; padding:7px 8px;
+                      font-family:var(--font-display); font-weight:700; font-size:14px;
+                      border-radius:0}
+  .phaseswitch button:first-child{border-radius:9px 0 0 9px}
+  .phaseswitch button:last-child{border-radius:0 9px 9px 0}
+  .phaseswitch button + button{border-left:0}
+  .phaseswitch button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
+  .topactions{display:flex; align-items:center; gap:8px}
+  /* strony instrukcji: margines z prawej na strzałkę „dalej” przy krawędzi */
+  #info, #outcome{padding-right:12%}
+  #info{text-align:center}
+  #info ol{list-style-position:inside; padding:0; text-align:left;
+           max-width:640px; margin:0 auto}
+  #info li{margin:0 0 10px; line-height:1.5}
+  #info p{line-height:1.55; max-width:640px; margin:0 auto 14px}
+  #info h2{font-family:var(--font-display); color:var(--accent); margin:22px 0 12px}
+  #info .tech, #outcome .tech{color:var(--muted); font-size:14px}
+  #info::after, #outcome::after{content:"›"; position:fixed; right:10px; top:50%;
+    transform:translateY(-50%); font-size:64px; line-height:1;
+    color:var(--accent); opacity:.35; pointer-events:none}
+  @media (max-width:560px){
+    h1{font-size:15px}
+    .phaseswitch button{min-width:30px; padding:7px 4px}
+    .langswitch button{padding:7px 10px}
+    .topactions{gap:6px}
+  }
+  /* przycisk startu rozgrywki przyklejony do dołu strony zasad
+     (nad paskiem stopki) */
+  .sticky-start{position:sticky; bottom:calc(56px + env(safe-area-inset-bottom));
+                max-width:640px; margin:18px auto 0; padding-right:0}
+  .sticky-start .start{margin-top:0; box-shadow:0 8px 24px rgba(0,0,0,.55)}
+  #exitParallelBtn{min-height:44px; min-width:40px; padding:7px 8px;
+                   border-color:var(--accent2); color:#e8a49a; font-weight:700}

@@ -44,5 +44,7 @@ function setLang(lang) {
   renderSetup();
   if (fight) renderFight();
   if (!$("outcome").hidden && outcomeKind) renderOutcome(outcomeKind);
+  if (!$("info").hidden) renderInfo();
+  renderExitParallel();
   save();
 }

@@ -18,6 +18,10 @@
     <div class="topactions">
       <button type="button" id="undoBtn" data-i18n="undo" hidden>↩ Cofnij</button>
       <button type="button" id="endBtn" hidden>Przegrana</button>
+      <button type="button" id="exitParallelBtn" hidden>✕</button>
+      <div class="phaseswitch" id="phaseSwitch" role="group" aria-label="Faza gry / Game phase">
+        <button type="button" data-phase="1">I</button><button type="button" data-phase="2">II</button><button type="button" data-phase="3">III</button>
+      </div>
       <div class="langswitch" id="langSwitch" role="group" aria-label="Language / Język"></div>
       <button type="button" id="fsBtn" aria-label="Pełny ekran"></button>
     </div>
@@ -97,11 +101,14 @@
   </section>
 
   <section id="outcome" hidden></section>
+
+  <section id="info" hidden></section>
 </div>
 
 <footer><details class="links-footer">
       <summary data-i18n="linksTitle">Instrukcje i FAQ</summary>
       <ul>
+        <li><a href="#" id="linkParallel" data-i18n="parallelLink">Zasady trybu równoległego (4+ graczy)</a></li>
         <li><a id="linkBase" href="https://repository.rebel.pl/files/instrukcje/Instrukcja_Wiedzmin-Stary-Swiat.pdf"
                target="_blank" rel="noopener" data-i18n="linkBaseFiles">Instrukcja gry podstawowej (pliki na BGG)</a></li>
         <li><a id="linkTrail" href="https://repository.rebel.pl/files/instrukcje/Instrukcja_Wiedzmin-Stary-Swiat-Na-tropie-potworow.pdf"
@@ -173,6 +180,7 @@
 <script src="js/fight.js"></script>
 <script src="js/peek.js"></script>
 <script src="js/outcome.js"></script>
+<script src="js/parallel.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/main.js"></script>
 </body>

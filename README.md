@@ -95,3 +95,10 @@ the screen (the inward-arrows button in the same bar returns to the normal view)
 Extras: an "Undo" button for mistakes, fight state saved in the browser
 (refreshing the page does not erase the fight), and the screen stays awake
 during a fight (if the browser allows it).
+
+## Parallel mode (4+ players)
+
+A house variant for 4–6 players so the game fits in about 3 hours: everyone
+plays phases simultaneously and fights monsters in this app. The I / II / III
+buttons in the top bar show each phase's instructions, and the full rules
+(setup, goal, phases) are under "Parallel mode rules" in the footer.

@@ -1,0 +1,91 @@
+"use strict";
+/* Tryb równoległy (4+ graczy): strona zasad i instrukcje faz I/II/III.
+   Przyciski faz w górnym pasku; kliknięcie prawej części ekranu (ok. 25%,
+   ze strzałką przy krawędzi) przechodzi dalej — tak samo na podsumowaniu walki. */
+
+let infoKind = null; // "rules" | 1 | 2 | 3
+const infoList = items => `<ol>${items.map(x => `<li>${x}</li>`).join("")}</ol>`;
+const infoSection = (title, steps) =>
+  `<h2>${t(title)}</h2>${infoList(t(steps))}`;
+
+function renderInfo() {
+  if (!infoKind) return;
+  const el = $("info");
+  if (infoKind === "rules") {
+    el.innerHTML = `<h2>${t("rulesTitle")}</h2><p>${t("parallelIntro")}</p>` +
+      infoSection("prepTitle", "prepSteps") +
+      infoSection("goalTitle", "goalSteps") +
+      infoSection("phase1Title", "phase1Steps") +
+      infoSection("phase2Title", "phase2Steps") +
+      infoSection("phase3Title", "phase3Steps") +
+      `<p class="tech">${t("nextHint")}</p>` +
+      `<div class="sticky-start"><button type="button" class="start" id="startGameBtn">${t("startGame")}</button></div>`;
+    $("startGameBtn").onclick = () => {
+      settings.parallel = true; save(); renderExitParallel(); showInfo(1);
+    };
+  } else {
+    el.innerHTML = infoSection(`phase${infoKind}Title`, `phase${infoKind}Steps`) +
+      (infoKind === 2
+        ? `<div class="sticky-start"><button type="button" class="start" id="fightBtn">${t("fightAction")}</button></div>`
+        : "") +
+      `<p class="tech">${t("nextHint")}</p>`;
+    if (infoKind === 2) $("fightBtn").onclick = () => hideInfo();
+  }
+  document.querySelectorAll("#phaseSwitch button").forEach(b =>
+    b.classList.toggle("active", Number(b.dataset.phase) === infoKind));
+}
+function showInfo(kind) {
+  infoKind = kind;
+  document.querySelector(".links-footer").open = false; // stopka nie zasłania przycisku startu
+  renderInfo();
+  $("setup").hidden = true;
+  $("fight").hidden = true;
+  $("outcome").hidden = true;
+  $("info").hidden = false;
+  $("undoBtn").hidden = true;
+  $("endBtn").hidden = true;
+  window.scrollTo(0, 0);
+}
+function hideInfo() {
+  infoKind = null;
+  $("info").hidden = true;
+  document.querySelectorAll("#phaseSwitch button").forEach(b =>
+    b.classList.remove("active"));
+  $("setup").hidden = false;
+  renderSetup();
+}
+document.querySelectorAll("#phaseSwitch button").forEach(b =>
+  b.onclick = () => showInfo(Number(b.dataset.phase)));
+$("linkParallel").onclick = e => { e.preventDefault(); showInfo("rules"); };
+
+/* „Dalej”: kliknięcie prawej ćwiartki ekranu (poniżej paska, poza stopką
+   i elementami klikalnymi) na stronie zasad/faz i na podsumowaniu walki. */
+document.addEventListener("click", e => {
+  const onInfo = !$("info").hidden;
+  const onOutcome = !$("outcome").hidden;
+  if (!onInfo && !onOutcome) return;
+  if (e.clientX < window.innerWidth * 0.75) return;
+  if (e.clientY <= document.querySelector(".topbar").getBoundingClientRect().bottom) return;
+  if (e.target.closest(".links-footer, a, button")) return;
+  if (onOutcome) {
+    if (performance.now() - outcomeOpenedAt < 50) return; // klik otwierający panel
+    endFight(); return;
+  }
+  if (infoKind === "rules") hideInfo();
+  else if (infoKind === 3) settings.parallel ? showInfo(1) : hideInfo();
+  else showInfo(infoKind + 1);
+});
+
+/* Wyjście z trybu równoległego: osobny przycisk w górnym pasku,
+   widoczny tylko, gdy tryb jest włączony. */
+function renderExitParallel() {
+  const btn = $("exitParallelBtn");
+  btn.hidden = !settings.parallel;
+  btn.title = t("exitParallel");
+  btn.setAttribute("aria-label", t("exitParallel"));
+}
+$("exitParallelBtn").onclick = () => {
+  settings.parallel = false; save(); renderExitParallel();
+  if (!$("info").hidden) hideInfo();
+  else if (!$("outcome").hidden && outcomeKind) renderOutcome(outcomeKind);
+};

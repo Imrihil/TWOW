@@ -94,3 +94,11 @@ przyciskiem ze strzałkami do środka w tym samym pasku).
 Dodatki: przycisk „Cofnij” na pomyłki, stan walki zapisywany w przeglądarce
 (odświeżenie strony nie kasuje walki), ekran nie gaśnie w trakcie walki
 (jeśli przeglądarka na to pozwala).
+
+## Tryb równoległy (4+ graczy)
+
+Wariant domowy dla 4–6 graczy, żeby partia mieściła się w ok. 3 godzinach:
+wszyscy rozgrywają fazy jednocześnie, a walki z potworami toczą w tej
+aplikacji. Przyciski I / II / III w górnym pasku pokazują instrukcję każdej
+fazy, a pełne zasady (przygotowanie, cel, fazy) są w stopce pod „Zasady
+trybu równoległego”.

@@ -26,18 +26,20 @@
           border-bottom:1px solid var(--line)}
   h1{font-family:var(--font-display); font-weight:600; letter-spacing:.02em;
      font-size:clamp(17px,4.6vw,26px); margin:0; text-align:left; min-width:0}
-  .sub{color:var(--muted); text-align:center; margin:0 0 14px; font-size:14px}
+  .sub{color:#d8c9a8; text-align:center; margin:0 0 14px; font-size:16px}
   .langswitch{display:flex; flex:none; margin:0}
-  .langswitch button{padding:7px 16px; font-size:13px; font-weight:700; letter-spacing:.06em;
+  .langswitch button{min-height:44px; padding:7px 16px; font-size:14px; font-weight:700; letter-spacing:.06em;
                      border-radius:0}
   .langswitch button:first-child{border-radius:9px 0 0 9px}
   .langswitch button:last-child{border-radius:0 9px 9px 0; border-left:0}
   .langswitch button.active{background:var(--accent); border-color:var(--accent); color:#241a0d}
-  .wrap{max-width:760px; margin:0 auto}
+  .wrap{max-width:860px; margin:0 auto; display:flex; flex-direction:column;
+        min-height:calc(100dvh - 96px)}
+  #setup{margin:auto 0}
   .panel{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
          border-radius:16px; padding:18px; box-shadow:0 12px 32px rgba(0,0,0,.45)}
-  label.lbl{display:block; font-size:13px; text-transform:uppercase; letter-spacing:.08em;
-            color:var(--muted); margin:16px 0 8px}
+  label.lbl{display:block; font-size:14px; font-weight:600; text-transform:uppercase;
+            letter-spacing:.08em; color:#d8c9a8; margin:16px 0 8px}
   label.lbl:first-child{margin-top:0}
   .hprow{display:grid; grid-template-columns:46px repeat(3,1fr); gap:8px;
          align-items:center; margin-bottom:8px}
@@ -45,8 +47,7 @@
   .hprow .roman{font-family:var(--font-display); font-weight:700; font-size:17px;
                 text-align:center; color:var(--accent);
                 border:2px solid var(--line); border-radius:8px; padding:13px 0}
-  .hp-btn{padding:16px 0; font-size:19px; font-weight:700; font-family:var(--font-display)}
-  .hp-btn.last{border-color:var(--accent); color:var(--accent)}
+  .hp-btn{padding:20px 0; font-size:21px; font-weight:700; font-family:var(--font-display)}
   button{font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--line);
          background:#3a2e20; color:var(--ink); padding:12px 14px}
   button:active{transform:translateY(1px)}
@@ -114,7 +115,8 @@
   .fighthead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
   .fighthead .meta{color:var(--muted); font-size:14px}
   .fighthead .actions{display:flex; gap:8px}
-  #endBtn{border-color:var(--accent2); color:#e8a49a; padding:7px 12px; font-size:13px; font-weight:700}
+  #endBtn{border-color:var(--accent2); color:#e8a49a; min-height:44px; padding:7px 12px; font-size:14px; font-weight:700}
+  #undoBtn{min-height:44px}
   body.focus #endBtn{padding:7px 8px}
   .banner{border:1px solid var(--line); background:#1d1712; border-radius:12px;
           padding:12px 14px; font-size:clamp(15px,4vw,18px); line-height:1.4; margin-bottom:14px}
@@ -295,7 +297,7 @@
 
   /* --- tryb pełnoekranowy: tylko talia i odkryta karta --- */
   .topactions{display:flex; align-items:center; gap:8px; flex:none}
-  #fsBtn{padding:7px 11px; line-height:0}
+  #fsBtn{min-height:44px; min-width:44px; padding:7px 11px; line-height:0}
   #fsBtn svg{width:17px; height:17px}
   #undoBtn{padding:7px 12px; font-size:13px; font-weight:700}
   html:has(body.focus){height:100%}
@@ -377,3 +379,19 @@
   .btn-row button{flex:1}
   .modal .danger{background:var(--accent2); border-color:var(--accent2); color:#fff}
   [hidden]{display:none !important}
+  /* niska wysokość (telefon poziomo): wszystko ma się zmieścić bez
+     przewijania, a pasek FAQ nie może zasłaniać trzeciego rzędu HP */
+  @media (max-height:500px){
+    body{padding-top:8px; padding-bottom:48px}
+    .topbar{margin-top:-8px; padding-top:6px; padding-bottom:6px}
+    .sub{margin-bottom:8px; font-size:14px}
+    .panel{padding:12px 16px}
+    .options{margin-top:0}
+    label.lbl{margin:10px 0 6px}
+    .hprow{gap:6px; margin-bottom:6px}
+    .hprow .roman{padding:8px 0}
+    .hp-btn{padding:8px 0; font-size:18px}
+    .links-footer{padding-top:4px; padding-bottom:calc(4px + env(safe-area-inset-bottom)); font-size:13px}
+    .start{margin-top:8px; padding:10px}
+  }
+  body.focus

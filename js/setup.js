@@ -16,8 +16,6 @@ function renderSetup() {
     [t(settings.control === "player" ? "controlPlayer" : "controlApp"),
      settings.trail ? "Monster Trail" : null]
     .filter(Boolean).join(" · ");
-  document.querySelectorAll(".hp-btn").forEach(b =>
-    b.classList.toggle("last", Number(b.dataset.hp) === settings.hp));
   $("resumeBtn").hidden = !fight;
   $("undoBtn").hidden = true; // na ekranie głównym nie ma czego cofać
   $("endBtn").hidden = true;

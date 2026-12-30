@@ -30,7 +30,7 @@ description is read from the large monster card.
    remembered in the browser.
    You start a fight with a single tap on a button with the monster's hit
    points, grouped by monster level: I = 10–12, II = 13–15, III = 17–19
-   (the most recently used value is highlighted).
+  .
    There is no choice of who starts: you reveal the first card however the
    fight plays out.
 2. The monster's life pool is drawn from the fight deck (as many cards as

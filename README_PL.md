@@ -28,7 +28,7 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
    pamięta się w przeglądarce.
    Walkę rozpoczynasz jednym kliknięciem przycisku z punktami życia
    potwora, pogrupowanego wg poziomu potwora: I = 10–12, II = 13–15,
-   III = 17–19 (ostatnio użyta wartość jest podświetlona).
+   III = 17–19.
    Nie ma wyboru, kto zaczyna:
    pierwszą kartę odkrywasz tak, jak wynika z przebiegu walki.
 2. Z talii walki losowana jest pula życia potwora (tyle kart, ile ma HP),

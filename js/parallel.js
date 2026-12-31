@@ -60,6 +60,7 @@ function showInfo(kind) {
   $("info").hidden = false;
   $("undoBtn").hidden = true;
   $("endBtn").hidden = true;
+  renderParallelBar();
   window.scrollTo(0, 0);
 }
 function hideInfo() {
@@ -68,6 +69,7 @@ function hideInfo() {
   document.querySelectorAll("#phaseSwitch button").forEach(b =>
     b.classList.remove("active"));
   $("setup").hidden = false;
+  renderParallelBar();
   renderSetup();
 }
 document.querySelectorAll("#phaseSwitch button").forEach(b =>
@@ -105,6 +107,9 @@ document.addEventListener("click", e => {
 /* Wyjście z trybu równoległego: osobny przycisk w górnym pasku,
    widoczny tylko, gdy tryb jest włączony. */
 function renderParallelBar() {
+  const onRules = infoKind === "rules" && !$("info").hidden;
+  $("parallelBtnIcon").textContent = onRules ? "▶" : "🔀";
+  $("parallelBtnLabel").textContent = t(onRules ? "parallelStart" : "parallelBtn");
   $("parallelBtn").hidden = settings.parallel;
   $("phaseSwitch").hidden = !settings.parallel;
   const btn = $("exitParallelBtn");

@@ -424,6 +424,9 @@
     .phaseswitch button{min-width:30px; padding:7px 4px}
     .langswitch button{padding:7px 10px}
     .topactions{gap:6px}
+    /* wąskie okno: Cofnij / Równoległy / Rozpocznij jako sama ikona */
+    .btn-label{display:none}
+    #undoBtn, #parallelBtn{min-width:44px; padding:7px}
   }
   /* przycisk startu rozgrywki przyklejony do dołu strony zasad
      (nad paskiem stopki) */

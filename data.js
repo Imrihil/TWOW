@@ -77,7 +77,7 @@ const I18N = {
     poolInfoTrail: "Talia walki: przy puli 10–15 kart 12 zwykłych + 4 specjalne = 16, " +
       "przy puli 17–19 kart 16 zwykłych + 4 specjalne = 20. " +
       "W rezerwie do dokładania kart są też karty spoza talii.",
-    undo: "↩ Cofnij", end: "Przegrana", endWin: "Pokonanie", endDriven: "Odpędzenie",
+    undo: "Cofnij", end: "Przegrana", endWin: "Pokonanie", endDriven: "Odpędzenie",
     outcomeWin: "🏆 Pokonanie potwora",
     outcomeDriven: "💨 Odpędzenie potwora",
     outcomeDefeat: "💀 Całkowita porażka",
@@ -120,7 +120,7 @@ const I18N = {
     outcomeDefeatParallel: "Prywatny potwór zostaje przy Tobie i przy kolejnej walce zaczyna z pełną pulą życia.",
     outcomeCost0Parallel: "Dodaj <b>kartę akcji o koszcie 0</b> na swój stos odrzuconych: dociągnij 3 karty o koszcie 0 z talii, wybierz 1, a pozostałe odrzuć.",
     outcomeTech: "Kliknij prawą część ekranu, aby wrócić na ekran główny. Przycisk „Cofnij” wraca do walki.",
-    parallelLink: "Ściąga trybu równoległego (PDF)", parallelBtn: "Równoległy", homeRule: "Zasady domowe (home rule)",
+    parallelLink: "Ściąga trybu równoległego (PDF)", parallelBtn: "Równoległy", parallelStart: "Rozpocznij", homeRule: "Zasady domowe (home rule)",
     rulesTitle: "Tryb równoległy — zasady",
     parallelIntro: "Wariant dla dowolnej liczby graczy (także solo), szczególnie polecany przy 4+: wszyscy grają jednocześnie, więc partia powinna zmieścić się w 90–120 minutach zamiast godziny na gracza. Walki każdy rozgrywa na własnym telefonie. Przyciski I / II / III pokazują instrukcję fazy; kliknięcie prawej części ekranu przechodzi dalej.",
     prepTitle: "Przygotowanie",
@@ -293,7 +293,7 @@ const I18N = {
     poolInfoTrail: "Fight deck: for a pool of 10–15 cards, 12 regular + 4 special = 16; " +
       "for a pool of 17–19 cards, 16 regular + 4 special = 20. " +
       "The reserve for adding cards also holds cards from outside the deck.",
-    undo: "↩ Undo", end: "Defeat", endWin: "Victory", endDriven: "Repelled",
+    undo: "Undo", end: "Defeat", endWin: "Victory", endDriven: "Repelled",
     outcomeWin: "🏆 Defeating the Monster",
     outcomeDriven: "💨 Driving the Monster Away",
     outcomeDefeat: "💀 Complete Defeat",
@@ -336,7 +336,7 @@ const I18N = {
     outcomeDefeatParallel: "A private monster stays with you and starts the next fight against it with a full Life Pool.",
     outcomeCost0Parallel: "Add a <b>cost 0 action card</b> to your discard pile: draw 3 cost 0 cards from the deck, choose 1 and discard the rest.",
     outcomeTech: "Tap the right side of the screen to return to the main screen. The “Undo” button returns to the fight.",
-    parallelLink: "Parallel mode cheat sheet (PDF)", parallelBtn: "Parallel", homeRule: "House rules (home rule)",
+    parallelLink: "Parallel mode cheat sheet (PDF)", parallelBtn: "Parallel", parallelStart: "Start", homeRule: "House rules (home rule)",
     rulesTitle: "Parallel mode — rules",
     parallelIntro: "A variant for any number of players (solo included), especially recommended with 4+: everyone plays at once, so the game should fit in 90–120 minutes instead of an hour per player. Each player fights on their own phone. The I / II / III buttons show the phase instructions; tapping the right side of the screen moves on.",
     prepTitle: "Setup",

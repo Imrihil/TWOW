@@ -16,10 +16,10 @@
   <header class="topbar">
     <h1 data-i18n="heading">Wiedźmin: Stary Świat</h1>
     <div class="topactions">
-      <button type="button" id="undoBtn" data-i18n="undo" hidden>↩ Cofnij</button>
+      <button type="button" id="undoBtn" hidden>↩ <span class="btn-label" data-i18n="undo">Cofnij</span></button>
       <button type="button" id="endBtn" hidden>Przegrana</button>
       <button type="button" id="exitParallelBtn" hidden>✕</button>
-      <button type="button" id="parallelBtn">🔀 <span data-i18n="parallelBtn">Równoległy</span></button>
+      <button type="button" id="parallelBtn"><span id="parallelBtnIcon">🔀</span> <span class="btn-label" id="parallelBtnLabel">Równoległy</span></button>
       <div class="phaseswitch" id="phaseSwitch" hidden role="group" aria-label="Faza gry / Game phase">
         <button type="button" data-phase="1">I</button><button type="button" data-phase="2">II</button><button type="button" data-phase="3">III</button>
       </div>

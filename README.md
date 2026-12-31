@@ -100,6 +100,8 @@ during a fight (if the browser allows it).
 
 A house variant for any number of players (solo included), especially
 recommended with 4 or more, so the game fits in 90–120 minutes: everyone
-plays phases simultaneously and fights monsters in this app. The I / II / III
-buttons in the top bar show each phase's instructions, and the full rules
-(setup, goal, phases) are under "Parallel mode rules" in the footer.
+plays phases simultaneously and fights monsters in this app. The
+"Parallel mode" button in the top bar opens the mode's instructions;
+clicking it again there starts the mode, and the I / II / III buttons then
+show each phase's instructions. A printable one-page cheat sheet (PDF) is
+linked in the footer, under "House rules (home rule)".

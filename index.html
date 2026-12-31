@@ -19,7 +19,8 @@
       <button type="button" id="undoBtn" data-i18n="undo" hidden>↩ Cofnij</button>
       <button type="button" id="endBtn" hidden>Przegrana</button>
       <button type="button" id="exitParallelBtn" hidden>✕</button>
-      <div class="phaseswitch" id="phaseSwitch" role="group" aria-label="Faza gry / Game phase">
+      <button type="button" id="parallelBtn">🔀 <span data-i18n="parallelBtn">Równoległy</span></button>
+      <div class="phaseswitch" id="phaseSwitch" hidden role="group" aria-label="Faza gry / Game phase">
         <button type="button" data-phase="1">I</button><button type="button" data-phase="2">II</button><button type="button" data-phase="3">III</button>
       </div>
       <div class="langswitch" id="langSwitch" role="group" aria-label="Language / Język"></div>
@@ -117,7 +118,7 @@
         <li><a href="https://boardgamegeek.com/boardgame/331106/the-witcher-old-world/forums/66"
                target="_blank" rel="noopener" data-i18n="linkRulesForum">Forum zasad na BGG</a></li>
         <li class="home-rule"><span data-i18n="homeRule">Zasady domowe (home rule)</span><br>
-          <a href="#" id="linkParallel" data-i18n="parallelLink">Zasady trybu równoległego</a></li>
+          <a href="sciaga-tryb-rownolegly.pdf" id="linkParallel" target="_blank" rel="noopener" data-i18n="parallelLink">Ściąga trybu równoległego (PDF)</a></li>
       </ul>
     </details></footer>
 

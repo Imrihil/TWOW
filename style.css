@@ -430,6 +430,7 @@
   .sticky-start{position:sticky; bottom:calc(56px + env(safe-area-inset-bottom));
                 max-width:640px; margin:18px auto 0; padding-right:0}
   .sticky-start .start{margin-top:0; box-shadow:0 8px 24px rgba(0,0,0,.55)}
+  #parallelBtn{min-height:44px; padding:7px 10px; white-space:nowrap}
   #exitParallelBtn{min-height:44px; min-width:40px; padding:7px 8px;
                    border-color:var(--accent2); color:#e8a49a; font-weight:700}
   .rule-sep{display:flex; align-items:center; gap:10px; margin:18px 0 8px}

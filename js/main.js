@@ -5,5 +5,5 @@
 restore();
 renderLang();
 renderSetup();
-renderExitParallel();
+renderParallelBar();
 if (fight && !paused) showFight();

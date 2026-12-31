@@ -19,6 +19,8 @@ function renderLang() {
   $("linkTrail").href = pl
     ? "https://repository.rebel.pl/files/instrukcje/Instrukcja_Wiedzmin-Stary-Swiat-Na-tropie-potworow.pdf"
     : "https://www.rulespal.com/the-witcher-old-world-monster-trail/rulebook";
+  $("linkParallel").href = pl
+    ? "sciaga-tryb-rownolegly.pdf" : "cheatsheet-parallel-mode.pdf";
   $("linkFaqA").href = pl
     ? "https://boardgamegeek.com/wiki/page/thing:331106"
     : "https://www.rulespal.com/witcher-old-world/faq";
@@ -45,6 +47,6 @@ function setLang(lang) {
   if (fight) renderFight();
   if (!$("outcome").hidden && outcomeKind) renderOutcome(outcomeKind);
   if (!$("info").hidden) renderInfo();
-  renderExitParallel();
+  renderParallelBar();
   save();
 }

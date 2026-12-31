@@ -100,6 +100,8 @@ Dodatki: przycisk „Cofnij” na pomyłki, stan walki zapisywany w przeglądarc
 Wariant domowy dla dowolnej liczby graczy (także solo), szczególnie
 polecany przy 4 i więcej, żeby partia mieściła się w 90–120 minutach:
 wszyscy rozgrywają fazy jednocześnie, a walki z potworami toczą w tej
-aplikacji. Przyciski I / II / III w górnym pasku pokazują instrukcję każdej
-fazy, a pełne zasady (przygotowanie, cel, fazy) są w stopce pod „Zasady
-trybu równoległego”.
+aplikacji. Przycisk „Tryb równoległy” w górnym pasku otwiera instrukcję
+trybu; ponowne kliknięcie go na tej stronie uruchamia tryb, a przyciski
+I / II / III pokazują wtedy instrukcję każdej fazy. Jednostronicowa ściąga
+do wydruku (PDF) jest podlinkowana w stopce, w sekcji „Zasady domowe
+(home rule)”.

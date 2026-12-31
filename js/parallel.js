@@ -37,7 +37,7 @@ function renderInfo() {
       `<p class="tech">${t("nextHint")}</p>` +
       `<div class="sticky-start"><button type="button" class="start" id="startGameBtn">${t("startGame")}</button></div>`;
     $("startGameBtn").onclick = () => {
-      settings.parallel = true; save(); renderExitParallel(); showInfo(1);
+      settings.parallel = true; save(); renderParallelBar(); showInfo(1);
     };
   } else {
     el.innerHTML = infoSection(`phase${infoKind}Title`, `phase${infoKind}Steps`) +
@@ -72,10 +72,17 @@ function hideInfo() {
 }
 document.querySelectorAll("#phaseSwitch button").forEach(b =>
   b.onclick = () => {
-    settings.parallel = true; save(); renderExitParallel();
+    settings.parallel = true; save(); renderParallelBar();
     showInfo(Number(b.dataset.phase));
   });
-$("linkParallel").onclick = e => { e.preventDefault(); showInfo("rules"); };
+/* Przycisk trybu równoległego (gdy tryb wyłączony, zamiast faz I/II/III):
+   prowadzi do instrukcji trybu, a na niej samej — uruchamia tryb,
+   więc podwójne kliknięcie w to samo miejsce szybko włącza grę. */
+$("parallelBtn").onclick = () => {
+  if (infoKind === "rules" && !$("info").hidden) {
+    settings.parallel = true; save(); renderParallelBar(); showInfo(1);
+  } else showInfo("rules");
+};
 
 /* „Dalej”: kliknięcie prawej ćwiartki ekranu (poniżej paska, poza stopką
    i elementami klikalnymi) na stronie zasad/faz i na podsumowaniu walki. */
@@ -97,14 +104,16 @@ document.addEventListener("click", e => {
 
 /* Wyjście z trybu równoległego: osobny przycisk w górnym pasku,
    widoczny tylko, gdy tryb jest włączony. */
-function renderExitParallel() {
+function renderParallelBar() {
+  $("parallelBtn").hidden = settings.parallel;
+  $("phaseSwitch").hidden = !settings.parallel;
   const btn = $("exitParallelBtn");
   btn.hidden = !settings.parallel;
   btn.title = t("exitParallel");
   btn.setAttribute("aria-label", t("exitParallel"));
 }
 $("exitParallelBtn").onclick = () => {
-  settings.parallel = false; save(); renderExitParallel();
+  settings.parallel = false; save(); renderParallelBar();
   if (!$("info").hidden) hideInfo();
   else if (!$("outcome").hidden && outcomeKind) renderOutcome(outcomeKind);
 };

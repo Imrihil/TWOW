@@ -64,7 +64,8 @@ description is read from the large monster card.
 4. A special card revealed during an attack = the special attack with that
    number (regardless of charge/bite); discarded for damage = passive attack.
    The Troll's passive (19 HP): when a special card is discarded for damage,
-   the app asks "Are you fighting the Troll?". On "Yes" a non-special
+   the app asks "Are you fighting the Troll without using a dimeritium bomb?"
+   (the bomb lasts the whole fight, so "No" disables the passive until it ends). On "Yes" a non-special
    discarded card returns to the top of the deck — random when the app
    controls the monster (solo, a setting on the main screen), or picked by
    the player from mini-cards when a player controls it.

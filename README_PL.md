@@ -63,7 +63,8 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
 4. Karta specjalna odkryta przy ataku = atak specjalny o danym numerze
    (niezależnie od szarży/ugryzienia); odrzucona za obrażenia = atak pasywny.
    Pasyw Trolla (19 HP): po odrzuceniu karty specjalnej za obrażenia
-   aplikacja pyta „Czy walczysz z Trollem?”. Po „Tak” na wierzch talii wraca
+   aplikacja pyta „Czy walczysz z Trollem bez użycia bomby dwimerytowej?”
+   (bomba działa przez całą walkę, więc odpowiedź „Nie” wyłącza pasyw do jej końca). Po „Tak” na wierzch talii wraca
    niespecjalna karta spośród odrzuconych — losowa, gdy potwora kontroluje
    aplikacja (solo, ustawienie na ekranie głównym), albo wybrana przez
    gracza z mini-kart, gdy kontroluje go gracz.

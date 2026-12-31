@@ -104,8 +104,9 @@ $("peekConfirmBtn").onclick = () => {
     fight.revealed = { card: dropped[dropped.length - 1], kind: "discard",
                        attack: null, restoreUsed: false };
   fight.lifePool.push(...kept.reverse()); // pierwsza na liście = wierzch talii
-  fight.log.push({ k: "logPeek",
-                   vars: { n: peek.length, d: peek.filter(x => x.discard).length } });
+  fight.series = null;
+  addLogPart("witcher", { k: "peek", n: peek.length,
+                          d: peek.filter(x => x.discard).length });
   peek = null;
   $("peekOverlay").hidden = true;
   if (navigator.vibrate) navigator.vibrate(25);

@@ -49,6 +49,15 @@ ataku specjalnego / atak pasywny, a opis czyta się z dużej karty potwora.
      (eliksiry, szkoła Żmii): kliknięcie zaznacza kartę do odrzucenia
      (maks. 2, bez ataku pasywnego), przeciąganie kart ustawia
      kolejność pozostałych na wierzchu talii.
+   - Kolejne kliknięcia w ten sam lewy róg liczą się jako seria — jej
+     długość pokazuje kółeczko w rogu karty; kliknięcie gdzie indziej
+     kasuje serię, a „Cofnij” przywraca poprzednią. Log pod kartami
+     agreguje zdarzenia w naprzemienne tury wiedźmina i potwora, z sumą
+     obrażeń i szczegółami, np. „Wiedźmin zadał 6 obrażeń: 2 karty
+     odrzucone; 2 obrażenia; 1 karta przywrócona; 2 obrażenia.”
+     Tura potwora też podaje obrażenia ataku, np. „Potwór zadał 3 obrażenia:
+     szarża.” (gdy zależą od atrybutu gracza albo to atak specjalny,
+     log podaje sam efekt).
    - **„+” w dolnej połowie talii** = dodanie karty do puli (losowana
      z rezerwy i wtasowywana w pulę; pomyłkę cofa „Cofnij”).
      Gdy rezerwa jest pusta, „+” jest nieaktywny.

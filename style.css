@@ -195,7 +195,18 @@
   body.focus .zone .zone-label{font-size:clamp(12px,2vh,20px)}
   body.focus .zone.top .zone-label{top:1.2vh}
   body.focus .zone.bottom .zone-label{bottom:1.2vh}
+  .zone .series-badge{position:absolute; width:24px; height:24px; border-radius:50%;
+        background:var(--accent); color:#241a0d; font-size:14px; font-weight:800;
+        display:flex; align-items:center; justify-content:center; pointer-events:none;
+        box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .zone.top .series-badge{top:28px} .zone.bottom .series-badge{bottom:28px}
+  .zone.left .series-badge{left:8px}
+  body.focus .zone .series-badge{width:clamp(26px,4vh,40px); height:clamp(26px,4vh,40px);
+        font-size:clamp(15px,2.4vh,24px)}
+  body.focus .zone.top .series-badge{top:clamp(34px,5.5vh,54px)}
+  body.focus .zone.bottom .series-badge{bottom:clamp(34px,5.5vh,54px)}
   .zone:disabled{cursor:default}
+  .zone:disabled .series-badge{display:none}
   .zone:disabled .zone-label{display:none}
   @media (max-width:600px){
     body.focus .zone .zone-label{writing-mode:vertical-rl; white-space:nowrap}

@@ -103,6 +103,60 @@ function halfHTML(cls, icon, label, effect, level) {
     </div>`;
 }
 
+/* Log agreguje zdarzenia w naprzemienne tury wiedźmina i potwora:
+   kolejne zdarzenia tej samej strony dokładają się do bieżącej tury
+   jako szczegóły (kolejne takie same łączą się w jeden), a zdarzenie
+   drugiej strony zaczyna nową turę. Nagłówek tury wiedźmina podaje
+   sumę obrażeń (karty odrzucone za obrażenia, w tym pasyw). */
+function addLogPart(side, part) {
+  const last = fight.log[fight.log.length - 1];
+  if (!last || last.turn !== side) {
+    fight.log.push({ turn: side, parts: [part] });
+    return;
+  }
+  const prev = last.parts[last.parts.length - 1];
+  if (prev && prev.k === part.k && ["dmg", "discard", "restored", "passive"].includes(part.k))
+    prev.n = (prev.n ?? 1) + (part.n ?? 1);
+  else last.parts.push(part);
+}
+const LOG_PART_KEYS = { dmg: "logPartDamage", discard: "logPartDiscard",
+  restored: "logPartRestored", passive: "logPartPassive",
+  specialDiscard: "logPartSpecialDiscard", peek: "logPartPeek",
+  added: "logPartAdded", charge: "logPartCharge", bite: "logPartBite",
+  special: "logPartSpecial" };
+function logEntryText(entry) {
+  if (!entry.turn) return t(entry.k, entry.vars); // starsze wpisy
+  const details = entry.parts.map(p => {
+    const label = t(LOG_PART_KEYS[p.k], p);
+    // przy ataku potwora dopisujemy krótki efekt, chyba że to same obrażenia
+    // (wtedy ich liczbę podaje nagłówek tury)
+    return p.effect && !p.pureDmg
+      ? `${label} (${effectHTML(p.effect, fight.level).short.replace(/<br>/g, "; ")})` : label;
+  }).join("; ");
+  if (entry.turn === "monster") {
+    const known = entry.parts.reduce((sum, p) => sum + (p.dmg ?? 0), 0);
+    const unknown = entry.parts.some(p =>
+      ["charge", "bite", "special"].includes(p.k) && p.dmg == null);
+    if (!known) return `${t("logTurnMonster")}: ${details}.`;
+    const head = t(unknown ? "logTurnMonsterDamageAtLeast" : "logTurnMonsterDamage",
+                   { n: known });
+    return `${head}: ${details}.`;
+  }
+  // suma w nagłówku obejmuje wszystkie karty usunięte z puli w tej turze
+  const dmg = entry.parts.reduce((sum, p) => sum +
+    (["dmg", "discard", "passive", "specialDiscard"].includes(p.k) ? (p.n ?? 1)
+     : p.k === "peek" ? p.d : 0), 0);
+  if (!dmg) return `${t("logTurnWitcher")}: ${details}.`;
+  const head = t("logTurnWitcherDamage", { n: dmg });
+  return entry.parts.length === 1 ? `${head}.` : `${head}: ${details}.`;
+}
+/* Bieżąca seria kliknięć w ten sam róg (obrażenia / odrzucenie):
+   licznik w kółeczku w rogu karty; kliknięcie gdzie indziej kasuje
+   serię, a „Cofnij” przywraca poprzednią (seria jest w stanie walki). */
+function seriesBadge(zone) {
+  return fight.series?.zone === zone
+    ? `<span class="series-badge">${fight.series.n}</span>` : "";
+}
 function renderFight() {
   $("fightMeta").textContent = fight.trail ? "Monster Trail" : "";
   $("undoBtn").hidden = false;
@@ -163,10 +217,10 @@ function renderFight() {
   const empty = fight.lifePool.length === 0;
   const player = settings.control === "player";
   $("revealedCard").innerHTML = cardFaceHTML() + `
-    <button type="button" class="zone top left" id="zoneDiscard" ${empty ? "disabled" : ""}
-      aria-label="${t("zoneDiscardAria")}"><span class="zone-label">${t("discardLabel")}</span></button>
-    <button type="button" class="zone bottom left" id="zoneDamage" ${empty ? "disabled" : ""}
-      aria-label="${t("zoneDamageAria")}"><span class="zone-label">${t("damageLabel")}</span></button>
+    <button type="button" class="zone top left${fight.series?.zone === "discard" ? " has-series" : ""}" id="zoneDiscard" ${empty ? "disabled" : ""}
+      aria-label="${t("zoneDiscardAria")}">${seriesBadge("discard")}<span class="zone-label">${t("discardLabel")}</span></button>
+    <button type="button" class="zone bottom left${fight.series?.zone === "damage" ? " has-series" : ""}" id="zoneDamage" ${empty ? "disabled" : ""}
+      aria-label="${t("zoneDamageAria")}">${seriesBadge("damage")}<span class="zone-label">${t("damageLabel")}</span></button>
     <button type="button" class="zone top right" id="zoneCharge" ${empty ? "disabled" : ""}
       aria-label="${t(player ? "zoneChargeAria" : "zoneAttackAria")}">
       <span class="zone-label">${player ? "🐾 " + t("charge") : t("randomLabel")}</span></button>
@@ -185,7 +239,19 @@ function renderFight() {
       ? "endWin"
       : fight.lifePool.length <= 1 ? "endDriven" : "end");
   $("log").innerHTML = fight.log.slice(-6).reverse()
-    .map(l => `<div>${typeof l === "string" ? l : t(l.k, l.vars)}</div>`).join("");
+    .map(l => `<div>${typeof l === "string" ? l : logEntryText(l)}</div>`).join("");
+}
+/* Ile obrażeń zadaje efekt ataku potwora: liczba, gdy da się ją ustalić
+   z karty i poziomu potwora; null, gdy zależy od atrybutu gracza.
+   pureDmg = efekt to same obrażenia (bez dodatkowego skutku). */
+function attackDamage(effect, level) {
+  const text = effect.pl;
+  if (/obniża swój poziom/.test(text)) return { dmg: level - 1 };
+  if (/3, 4 albo 5 obrażeń/.test(text)) return { dmg: level + 2, pureDmg: true };
+  if (/tyle obrażeń, ile wynosi/.test(text)) return { dmg: null };
+  const m = text.match(/otrzymuje (\d+) obraż/);
+  if (m) return { dmg: Number(m[1]), pureDmg: true };
+  return { dmg: 0 }; // odrzucanie / usuwanie kart z ręki
 }
 function reveal(kind, chosenAttack = null) {
   if (!fight || fight.lifePool.length === 0) return;
@@ -196,19 +262,18 @@ function reveal(kind, chosenAttack = null) {
   fight.revealed = { card, kind, attack, restoreUsed: false };
   fight.discarded = fight.discarded || [];
   fight.discarded.push(card);
-  const last = fight.log[fight.log.length - 1];
-  const aggKey = kind === "damage" ? "logDamage" : kind === "discard" ? "logDiscard" : null;
-  if (!card.special && aggKey && last && last.k === aggKey) {
-    // kolejne karty odrzucane z rzędu agregujemy w jeden wpis historii
-    last.vars = { n: (last.vars?.n ?? 1) + 1 };
+  if (kind === "attack") {
+    fight.series = null; // kliknięcie w inną część karty kasuje serię
+    addLogPart("monster", card.special
+      ? { k: "special", n: card.special, dmg: null }
+      : { k: attack, effect: card[attack],
+          ...attackDamage(card[attack], fight.level) });
   } else {
-    fight.log.push(
-      card.special
-        ? kind === "attack" ? { k: "logSpecial", vars: { n: card.special } }
-          : kind === "damage" ? { k: "logPassive" } : { k: "logSpecialDiscard" }
-        : kind === "attack"
-          ? { k: attack === "charge" ? "logAttackCharge" : "logAttackBite" }
-          : { k: aggKey, vars: { n: 1 } });
+    fight.series = fight.series?.zone === kind
+      ? { zone: kind, n: fight.series.n + 1 } : { zone: kind, n: 1 };
+    addLogPart("witcher", card.special
+      ? { k: kind === "damage" ? "passive" : "specialDiscard", n: 1 }
+      : { k: kind === "damage" ? "dmg" : "discard", n: 1 });
   }
   if (navigator.vibrate) navigator.vibrate(25);
   renderFight(); save();
@@ -246,7 +311,7 @@ function applyRestore(card) {
   fight.discarded.splice(fight.discarded.indexOf(card), 1);
   fight.lifePool.push(card);
   fight.revealed.restoreUsed = true;
-  fight.log.push({ k: "logRestored" });
+  addLogPart("witcher", { k: "restored", n: 1 });
   if (navigator.vibrate) navigator.vibrate(25);
   renderFight(); save();
 }
@@ -300,7 +365,9 @@ function addCard() {
   const card = fight.reserve.splice(Math.floor(Math.random() * fight.reserve.length), 1)[0];
   const at = Math.floor(Math.random() * (fight.lifePool.length + 1));
   fight.lifePool.splice(at, 0, card);
-  fight.log.push({ k: "logAdded", vars: { n: fight.lifePool.length } });
+  fight.series = null;
+  addLogPart(fight.log[fight.log.length - 1]?.turn || "monster",
+             { k: "added", n: fight.lifePool.length });
   if (navigator.vibrate) navigator.vibrate(25);
   renderFight(); save();
 }

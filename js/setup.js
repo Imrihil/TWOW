@@ -32,7 +32,7 @@ function startFight(hp) {
   fight = {
     lifePool: deck.slice(0, hp),   // wierzch puli = koniec tablicy
     reserve: deck.slice(hp),
-    revealed: null, discarded: [], hp,
+    revealed: null, discarded: [], hp, series: null,
     trail: settings.trail,
     level: levelForHp(hp),
     log: [{ k: "logStart", vars: { hp } }],

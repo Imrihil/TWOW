@@ -50,6 +50,15 @@ description is read from the large monster card.
    - **👁 in the top half of the deck** = peek at 1–4 cards from the top
      (potions, Viper school): tap to mark a card for discarding (max. 2,
      no passive attack), drag the cards to reorder the rest on top.
+   - Repeated taps on the same left corner count as a series — a circled
+     number in the card corner shows its length; tapping elsewhere clears
+     it, and "Undo" restores the previous one. The log below the cards
+     aggregates events into alternating witcher and monster turns, with
+     the damage total and details, e.g. "The witcher dealt 6 damage:
+     2 cards discarded; 2 damage; 1 card returned; 2 damage."
+     The monster's turn also states the attack damage, e.g. "Monster dealt
+     3 damage: charge." (when it depends on the player's attribute or is
+     a special attack, the log states the effect itself).
    - **"+" in the bottom half of the deck** = add a card to the pool
      (drawn from the reserve and shuffled into the pool; "Undo" fixes
      mistakes). When the reserve is empty, "+" is inactive.
